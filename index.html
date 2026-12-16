@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jich KM</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jich KM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14161a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+:root{--bg:#14161a;--card:#1e2128;--line:#2c313b;--fg:#f3f4f6;--dim:#9aa3b2;--amber:#ffc933;--ok:#4cd08a;--bad:#ff6b6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-system,system-ui,sans-serif}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.top{padding:10px 12px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#road{font-size:15px;color:var(--dim)}
+#km{font-size:34px;font-weight:800;color:var(--amber);letter-spacing:-.5px}
+#dir{font-size:17px;font-weight:700}
+#sub{font-size:13px;color:var(--dim)}
+.row{display:flex;gap:8px;padding:0 12px 8px}
+.row input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--fg);font-size:16px;padding:10px}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:600;padding:10px 8px;flex:1}
+button.p{background:var(--amber);color:#1b1b1b;border-color:var(--amber)}
+button:active{opacity:.7}
+#map{flex:1;min-height:180px;background:#222}
+.btns{padding:8px 12px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#results{padding:0 12px;display:flex;flex-direction:column;gap:6px}
+#results button{text-align:left;font-weight:500}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;width:min(92vw,460px);padding:16px}
+dialog::backdrop{background:#000a}
+textarea{width:100%;min-height:90px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-family:inherit}
+#thumbs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#thumbs div{position:relative}
+#thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block}
+#thumbs b{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;font-size:13px;line-height:20px}
+label.file{display:block;text-align:center;background:var(--bg);border:1px dashed var(--dim);border-radius:10px;padding:10px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:20px;font-size:14px;display:none;max-width:90vw;text-align:center}
+.you{width:16px;height:16px;border-radius:50%;background:#2f80ff;border:3px solid #fff;box-shadow:0 0 4px #0008}
+.pin{width:18px;height:18px;border-radius:50%;background:var(--amber);border:3px solid #1b1b1b}
+</style>
+</head>
+<body>
+<div class="top"><div class="card">
+  <div id="road">Buscando tu posición…</div>
+  <div id="km">—</div>
+  <div id="dir">&nbsp;</div>
+  <div id="sub">Activa la ubicación cuando Safari te lo pida.</div>
+</div></div>
+<div class="row">
+  <input id="qroad" placeholder="Vía (A-6)" autocapitalize="characters" autocomplete="off">
+  <input id="qkm" placeholder="Km" inputmode="decimal" style="max-width:90px">
+  <button class="p" id="bsearch" style="flex:0 0 84px">Buscar</button>
+</div>
+<div id="results"></div>
+<div id="map"></div>
+<div class="btns">
+  <button id="bgm">Google Maps</button>
+  <button id="bam">Apple Maps</button>
+  <button id="bwz">Waze</button>
+  <button id="bwa" class="p">WhatsApp</button>
+  <button id="bsh">Compartir</button>
+  <button id="bme">Mi pos.</button>
+</div>
+<div id="toast"></div>
+
+<dialog id="dlg">
+  <div style="font-weight:700;font-size:18px;margin-bottom:8px">Compartir ubicación</div>
+  <label for="reason" style="font-size:14px;color:var(--dim)">Motivo de la actuación</label>
+  <textarea id="reason" placeholder="Escribe el motivo…"></textarea>
+  <label class="file" for="pick">+ Añadir fotos de la galería</label>
+  <input id="pick" type="file" accept="image/*" multiple hidden>
+  <div id="thumbs"></div>
+  <div class="row" style="padding:8px 0 0">
+    <button id="dcancel">Cancelar</button>
+    <button id="dsend" class="p">Enviar</button>
+  </div>
+</dialog>
+
+<script src="leaflet.js"></script>
+<script>
+(function(){
+'use strict';
+var MARKERS='https://api-features.idee.es/collections/markerpost/items';
+var CC='https://www.cartociudad.es/geocoder/api/geocoder/';
+var TILES='https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&format=image/jpeg&layer=IGNBaseTodo&style=default&tilematrixset=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}';
+var $=function(i){return document.getElementById(i)};
+var roadNames={};
+var cur=null;          // punto actual {road,km,lat,lng,asc,place}
+var me=null;           // {lat,lng,acc}
+var target=null;
+
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2600)}
+
+// ---------- geometría
+function mx(lng,lng0,lat0){return (lng-lng0)*Math.cos(lat0*Math.PI/180)*111320}
+function my(lat,lat0){return (lat-lat0)*110540}
+function bearing(a,b,c,d){var x=mx(d,b,a),y=my(c,a);return (Math.atan2(x,y)*180/Math.PI+360)%360}
+function angDiff(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d}
+function dist(a,b,c,d){var x=mx(d,b,a),y=my(c,a);return Math.sqrt(x*x+y*y)}
+function fmtKm(k){return (Math.round(k*10)/10).toFixed(1).replace('.',',')}
+
+// ---------- datos
+async function getJSON(u){var r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function markers(lat,lng,dLat,dLng){
+  var u=MARKERS+'?f=json&limit=600&bbox='+(lng-dLng)+','+(lat-dLat)+','+(lng+dLng)+','+(lat+dLat);
+  var j=await getJSON(u),out=[];
+  (j.features||[]).forEach(function(f){
+    var p=f.properties||{};
+    if(String(p.href_vial||'').indexOf('TN-RO_ROAD')<0||p.numero==null)return;
+    var c=f.geometry.coordinates;
+    out.push({lng:c[0],lat:c[1],num:parseInt(p.numero,10),vial:String(p.localid_vial||'')});
+  });
+  return out;
+}
+async function roadName(m){
+  if(roadNames[m.vial])return roadNames[m.vial];
+  try{
+    var o=await getJSON(CC+'reverseGeocode?lon='+m.lng+'&lat='+m.lat);
+    var a=o.address;
+    if(a&&a!=='null'){roadNames[m.vial]=a;return a}
+  }catch(e){}
+  return 'Carretera';
+}
+async function locate(lat,lng,brg,speed){
+  var ms=await markers(lat,lng,0.02,0.026);
+  if(!ms.length)return null;
+  var bestD=1e18,A=null,B=null,T=0,i,j;
+  for(i=0;i<ms.length;i++)for(j=0;j<ms.length;j++){
+    var a=ms[i],b=ms[j];
+    if(a===b||a.vial!==b.vial||b.num!==a.num+1)continue;
+    var bx=mx(b.lng,a.lng,a.lat),by=my(b.lat,a.lat),l2=bx*bx+by*by;
+    if(l2<1||l2>9e6)continue;
+    var px=mx(lng,a.lng,a.lat),py=my(lat,a.lat);
+    var t=Math.max(0,Math.min(1,(px*bx+py*by)/l2));
+    var dx=px-t*bx,dy=py-t*by,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<bestD){bestD=d;A=a;B=b;T=t}
+  }
+  var f={};
+  if(A){
+    f.km=A.num+T;f.distM=bestD;
+    f.lat=A.lat+(B.lat-A.lat)*T;f.lng=A.lng+(B.lng-A.lng)*T;
+    f.inc=bearing(A.lat,A.lng,B.lat,B.lng);
+    f.road=await roadName(A);
+  }else{
+    var n=null,nd=1e18;
+    ms.forEach(function(m){var d=dist(lat,lng,m.lat,m.lng);if(d<nd){nd=d;n=m}});
+    f.km=n.num;f.distM=nd;f.lat=n.lat;f.lng=n.lng;f.inc=NaN;f.road=await roadName(n);
+  }
+  f.onRoad=f.distM<=120;
+  f.asc=null;
+  if(f.onRoad&&!isNaN(f.inc)&&brg!=null&&!isNaN(brg)&&speed>=2)f.asc=angDiff(brg,f.inc)<90;
+  return f;
+}
+function normRoad(s){
+  s=s.trim().toUpperCase().replace(/[ _]/g,'');
+  var m=/^([A-Z]{1,3})-?(\d+[A-Z]*)$/.exec(s);
+  return m?m[1]+'-'+m[2]:s;
+}
+async function search(roadIn,km){
+  var road=normRoad(roadIn),base=Math.floor(km+1e-9),frac=km-base,cands=[];
+  var qs=[road+' km '+base,road+' '+base];
+  for(var k=0;k<qs.length;k++){
+    try{
+      var r=await fetch(CC+'candidatesJsonp?limit=20&countrycode=es&q='+encodeURIComponent(qs[k]));
+      var t=await r.text(),a=t.indexOf('('),z=t.lastIndexOf(')');
+      cands=cands.concat(JSON.parse(t.substring(a+1,z)));
+    }catch(e){}
+  }
+  var re=new RegExp('^'+road.replace(/[-]/g,'\\-')+'\\s+km\\s+'+base+'\\b.*','i'),out=[];
+  for(var i=0;i<cands.length;i++){
+    var o=cands[i];
+    if(o.type!=='portal'||!re.test(o.address||'')||o.lat==null||o.lng==null)continue;
+    var f={road:road,km:base,lat:o.lat,lng:o.lng,asc:null,inc:NaN};
+    var mu=o.muni||'',pr=o.province||'';
+    f.place=mu?(!pr||pr===mu?mu:mu+' ('+pr+')'):pr;
+    try{await refine(f,base,frac)}catch(e){}
+    var dup=out.some(function(g){return dist(g.lat,g.lng,f.lat,f.lng)<250});
+    if(!dup)out.push(f);
+  }
+  return out;
+}
+async function refine(f,base,frac){
+  var ms=await markers(f.lat,f.lng,0.03,0.04),a=null,ad=1e18;
+  ms.forEach(function(m){if(m.num!==base)return;var d=dist(f.lat,f.lng,m.lat,m.lng);if(d<ad){ad=d;a=m}});
+  if(!a||ad>600)return;
+  var nx=null,pv=null,nd=1e18,pd=1e18;
+  ms.forEach(function(m){
+    if(m.vial!==a.vial)return;
+    var d=dist(a.lat,a.lng,m.lat,m.lng);
+    if(m.num===base+1&&d<nd&&d<3000){nd=d;nx=m}
+    if(m.num===base-1&&d<pd&&d<3000){pd=d;pv=m}
+  });
+  f.lat=a.lat;f.lng=a.lng;
+  if(nx){
+    f.inc=bearing(a.lat,a.lng,nx.lat,nx.lng);
+    if(frac>0.0001){f.lat=a.lat+(nx.lat-a.lat)*frac;f.lng=a.lng+(nx.lng-a.lng)*frac;f.km=base+frac}
+  }else if(pv){f.inc=bearing(pv.lat,pv.lng,a.lat,a.lng)}
+}
+function compass(b){return ['norte','nordeste','este','sudeste','sur','suroeste','oeste','noroeste'][Math.round(b/45)%8]}
+
+// ---------- mapa
+var map=L.map('map',{zoomControl:false,attributionControl:true}).setView([40.4,-3.7],6);
+L.tileLayer(TILES,{maxNativeZoom:19,maxZoom:19,attribution:'© IGN España (CC BY 4.0)'}).addTo(map);
+var meMarker=null,meCircle=null,tgtMarker=null,first=true;
+function setMe(lat,lng,acc){
+  if(!meMarker){
+    meMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="you"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+    meCircle=L.circle([lat,lng],{radius:acc||20,color:'#2f80ff',weight:1,fillOpacity:.12}).addTo(map);
+  }else{meMarker.setLatLng([lat,lng]);meCircle.setLatLng([lat,lng]).setRadius(acc||20)}
+  if(first){map.setView([lat,lng],16);first=false}
+}
+function setTarget(f){
+  target=f;
+  if(tgtMarker)map.removeLayer(tgtMarker);
+  tgtMarker=L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);
+  map.setView([f.lat,f.lng],16);
+  show(f);
+}
+
+// ---------- pantalla
+function show(f){
+  cur=f;
+  $('road').textContent=f.road||'Carretera';
+  $('km').textContent='km '+fmtKm(f.km);
+  var d=$('dir');
+  if(f.asc===true){d.textContent='▲ Ascendente (el km sube)';d.style.color='var(--ok)'}
+  else if(f.asc===false){d.textContent='▼ Descendente (el km baja)';d.style.color='var(--bad)'}
+  else if(!isNaN(f.inc)){d.textContent='El km crece hacia el '+compass(f.inc);d.style.color='var(--fg)'}
+  else{d.innerHTML='&nbsp;'}
+  var s=[];
+  if(f.place)s.push(f.place);
+  if(f.distM>0&&f.onRoad===false)s.push('a '+Math.round(f.distM)+' m de la vía');
+  if(f.asc==null&&f.onRoad!==false&&target===null)s.push('muévete para saber el sentido');
+  $('sub').textContent=s.join(' · ')||'Posición exacta';
+}
+var busy=false,lastFix=0;
+async function onPos(p){
+  var c=p.coords;
+  me={lat:c.latitude,lng:c.longitude,acc:c.accuracy};
+  setMe(me.lat,me.lng,c.accuracy);
+  if(target!==null)return;
+  var now=Date.now();
+  if(busy||now-lastFix<4000)return;
+  busy=true;lastFix=now;
+  try{
+    var f=await locate(c.latitude,c.longitude,c.heading,c.speed||0);
+    if(f){f.place=f.place||'';show(f);if(!f.onRoad)$('sub').textContent='Vía más cercana · a '+Math.round(f.distM)+' m'}
+    else{$('road').textContent='Sin carretera cercana';$('km').textContent='—';$('dir').innerHTML='&nbsp;';$('sub').textContent='No hay puntos kilométricos en la zona.'}
+  }catch(e){$('sub').textContent='No se pudo consultar el IGN: '+e.message}
+  busy=false;
+}
+function onErr(e){
+  $('sub').textContent=e.code===1?'Permiso de ubicación denegado. Ajustes > Safari > Ubicación.':'No se pudo obtener la ubicación.';
+}
+if(navigator.geolocation)navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+else $('sub').textContent='Este navegador no tiene geolocalización.';
+
+$('bme').onclick=function(){
+  target=null;if(tgtMarker){map.removeLayer(tgtMarker);tgtMarker=null}
+  lastFix=0;if(me)map.setView([me.lat,me.lng],16);
+};
+$('bsearch').onclick=async function(){
+  var r=$('qroad').value,k=parseFloat(($('qkm').value||'').replace(',','.'));
+  if(!r.trim()||isNaN(k)){toast('Escribe la vía y el km');return}
+  $('bsearch').disabled=true;$('results').innerHTML='';
+  try{
+    var res=await search(r,k);
+    if(!res.length){toast('No se encontró ese punto kilométrico')}
+    else if(res.length===1)setTarget(res[0]);
+    else{
+      res.forEach(function(f){
+        var b=document.createElement('button');
+        b.textContent=f.road+' km '+fmtKm(f.km)+' — '+(f.place||'');
+        b.onclick=function(){$('results').innerHTML='';setTarget(f)};
+        $('results').appendChild(b);
+      });
+      setTarget(res[0]);
+    }
+  }catch(e){toast('Error: '+e.message)}
+  $('bsearch').disabled=false;
+};
+
+// ---------- compartir
+function point(){
+  if(cur&&target!==null)return cur;
+  if(cur&&cur.lat)return {lat:me?me.lat:cur.lat,lng:me?me.lng:cur.lng,road:cur.road,km:cur.km,asc:cur.asc};
+  if(me)return {lat:me.lat,lng:me.lng};
+  return null;
+}
+function c6(n){return n.toFixed(6)}
+function gm(p){return 'https://www.google.com/maps/search/?api=1&query='+c6(p.lat)+','+c6(p.lng)}
+function am(p){return 'https://maps.apple.com/?ll='+c6(p.lat)+','+c6(p.lng)+'&q=Ubicaci%C3%B3n'}
+function wz(p){return 'https://waze.com/ul?ll='+c6(p.lat)+','+c6(p.lng)+'&navigate=yes'}
+function message(p,reason){
+  var l=[];
+  if(reason)l.push('Motivo de la actuación: '+reason);
+  if(p.road)l.push(p.road+' km '+fmtKm(p.km)+(p.asc===true?' (ascendente)':p.asc===false?' (descendente)':''));
+  l.push('Coordenadas: '+c6(p.lat)+', '+c6(p.lng));
+  l.push('Google Maps: '+gm(p));
+  l.push('Apple Maps: '+am(p));
+  l.push('Waze: '+wz(p));
+  return l.join('\n');
+}
+function need(){var p=point();if(!p)toast('Aún no hay ubicación');return p}
+$('bgm').onclick=function(){var p=need();if(p)location.href=gm(p)};
+$('bam').onclick=function(){var p=need();if(p)location.href=am(p)};
+$('bwz').onclick=function(){var p=need();if(p)location.href=wz(p)};
+
+var mode='wa',photos=[];
+function openDlg(m){if(!need())return;mode=m;$('dlg').showModal()}
+$('bwa').onclick=function(){openDlg('wa')};
+$('bsh').onclick=function(){openDlg('share')};
+$('dcancel').onclick=function(){$('dlg').close()};
+$('pick').onchange=function(e){
+  Array.prototype.forEach.call(e.target.files,function(f){photos.push(f)});
+  e.target.value='';drawThumbs();
+};
+function drawThumbs(){
+  var t=$('thumbs');t.innerHTML='';
+  photos.forEach(function(f,i){
+    var d=document.createElement('div'),im=document.createElement('img'),x=document.createElement('b');
+    im.src=URL.createObjectURL(f);x.textContent='×';
+    x.onclick=function(){photos.splice(i,1);drawThumbs()};
+    d.appendChild(im);d.appendChild(x);t.appendChild(d);
+  });
+}
+$('dsend').onclick=async function(){
+  var p=point(),text=message(p,$('reason').value.trim());
+  $('dlg').close();
+  if(photos.length&&navigator.canShare&&navigator.canShare({files:photos})){
+    try{await navigator.share({files:photos,text:text});return}catch(e){if(e.name==='AbortError')return}
+  }
+  if(mode==='share'&&navigator.share){
+    try{await navigator.share({text:text});return}catch(e){if(e.name==='AbortError')return}
+  }
+  if(photos.length)toast('Este iPhone no permite enviar fotos desde aquí');
+  location.href='https://wa.me/?text='+encodeURIComponent(text);
+};
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
