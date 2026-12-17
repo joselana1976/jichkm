@@ -617,6 +617,7 @@ $('fidel').onclick=function(){
 // 1.7.1 — clave de usuario y datos cifrados, clave del grupo, fichas por
 // enlace cifrado (compatibles con Android), copia cifrada, remitente.
 // =====================================================================
+var CON_FAV=false; // false = versión sin el apartado de Favoritos
 var TE=new TextEncoder(),TD=new TextDecoder();
 var SUB=window.crypto&&window.crypto.subtle;
 var LINK_BASE='https://joselana1976.github.io/jichkm/f/#';
@@ -722,10 +723,10 @@ function renderSetup(){
     '<label class="lbl" for="st">2. TIP</label><input id="st" maxlength="20" placeholder="Tu TIP" autocapitalize="characters" autocomplete="off" spellcheck="false">'+
     '<label class="lbl" for="sk">3. Clave usuario</label><input id="sk" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password">'+
     '<label class="lbl" for="sk2">Repite la clave</label><input id="sk2" type="password" autocomplete="new-password">'+
-    '<label class="lbl" for="sg">4. Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
-    '<p class="lmsg small" style="text-align:left;margin-top:4px">Opcional. Con ella se abren solas las fichas que te envíen. Si no la tienes, puedes ponerla o generarla después en Favoritos → Clave.</p>'+
+    (CON_FAV?'<label class="lbl" for="sg">4. Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
+    '<p class="lmsg small" style="text-align:left;margin-top:4px">Opcional. Con ella se abren solas las fichas que te envíen. Si no la tienes, puedes ponerla o generarla después en Favoritos → Clave.</p>':'')+
     '<div class="warn" id="sw"></div>'+
-    '<p class="lmsg small">Si olvidas la clave no se podrán recuperar los datos guardados. Haz de vez en cuando una copia de seguridad (Favoritos → Copia).</p>'+
+    '<p class="lmsg small">'+(CON_FAV?'Si olvidas la clave no se podrán recuperar los datos guardados. Haz de vez en cuando una copia de seguridad (Favoritos → Copia).':'Si olvidas la clave, tendrás que volver a rellenar estos datos.')+'</p>'+
     '<button class="p" id="sgo" style="width:100%">Guardar y entrar</button><div class="sig" style="padding-top:22px">created by Jich</div>';
   $('su').oninput=function(){this.value=this.value.replace(/\D/g,'')};
   $('sgo').onclick=async function(){
@@ -735,7 +736,7 @@ function renderSetup(){
     if(k.length<MIN_LEN){w.textContent='La clave necesita al menos '+MIN_LEN+' caracteres';return}
     if(k!==k2){w.textContent='Las claves no coinciden';return}
     var gk=null;
-    if($('sg').value.trim()){try{gk=parseCode($('sg').value)}catch(e){w.textContent=e.message;return}}
+    if($('sg')&&$('sg').value.trim()){try{gk=parseCode($('sg').value)}catch(e){w.textContent=e.message;return}}
     this.disabled=true;w.textContent='';
     try{
       var dk=rnd(32);
@@ -800,6 +801,7 @@ function renderUnlock(){
   setTimeout(function(){try{$('lk').focus()}catch(e){}},300);
 }
 function afterUnlock(){
+  if(!CON_FAV){pendingLink=null;return}
   renderFavs();
   var p=pendingLink;pendingLink=null;
   if(p){openReceived(p);return}
@@ -1075,7 +1077,7 @@ function myData(){
         }},{t:'Cancelar',f:myData}]);
     }},
     {t:'Bloquear ahora',f:lockNow},
-    {t:'Volver',f:openFavs}]);
+    {t:'Volver',f:CON_FAV?openFavs:null}]);
 }
 function openFavs(){renderFavs();if(!$('dfav').open)$('dfav').showModal()}
 
@@ -1104,6 +1106,7 @@ shareTarget=function(){
 };
 // enlace abierto directamente en la app (…/jichkm/#1.xxx)
 if(parseLink(location.hash)){pendingLink=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(!CON_FAV){$('bfav').textContent='👤 Mis datos';$('bfav').onclick=myData}
 showLock();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
