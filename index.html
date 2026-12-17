@@ -722,6 +722,8 @@ function renderSetup(){
     '<label class="lbl" for="st">2. TIP</label><input id="st" maxlength="20" placeholder="Tu TIP" autocapitalize="characters" autocomplete="off" spellcheck="false">'+
     '<label class="lbl" for="sk">3. Clave usuario</label><input id="sk" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password">'+
     '<label class="lbl" for="sk2">Repite la clave</label><input id="sk2" type="password" autocomplete="new-password">'+
+    '<label class="lbl" for="sg">4. Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
+    '<p class="lmsg small" style="text-align:left;margin-top:4px">Opcional. Con ella se abren solas las fichas que te envíen. Si no la tienes, puedes ponerla o generarla después en Favoritos → Clave.</p>'+
     '<div class="warn" id="sw"></div>'+
     '<p class="lmsg small">Si olvidas la clave no se podrán recuperar los datos guardados. Haz de vez en cuando una copia de seguridad (Favoritos → Copia).</p>'+
     '<button class="p" id="sgo" style="width:100%">Guardar y entrar</button><div class="sig" style="padding-top:22px">created by Jich</div>';
@@ -732,11 +734,13 @@ function renderSetup(){
     if(!t){w.textContent='Escribe tu TIP';return}
     if(k.length<MIN_LEN){w.textContent='La clave necesita al menos '+MIN_LEN+' caracteres';return}
     if(k!==k2){w.textContent='Las claves no coinciden';return}
+    var gk=null;
+    if($('sg').value.trim()){try{gk=parseCode($('sg').value)}catch(e){w.textContent=e.message;return}}
     this.disabled=true;w.textContent='';
     try{
       var dk=rnd(32);
       S.dk=dk;S.dkKey=await aesKey(dk);
-      S.prof={unidad:u,tip:t};S.keys=[];S.favs=[];
+      S.prof={unidad:u,tip:t};S.keys=gk?[gk]:[];S.favs=[];
       await migrateLegacy();
       await encWrite('prof',S.prof);await encWrite('fav',S.favs);await encWrite('keys',S.keys);
       await writeSec(await wrapDK(dk,k));
@@ -831,7 +835,7 @@ function leftText(k){var d=daysLeft(k);return d<0?'caducada':d===0?'caduca hoy':
 function keyCode(k){var d=new Date(k.exp),s=k.s;return s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16)+'-'+pad(d.getDate())+pad(d.getMonth()+1)}
 function newKey(){
   var r=rnd(15),s='';for(var i=0;i<15;i++)s+=ALPHA[r[i]%32];s+=checkChar(s);
-  var d=new Date();d.setDate(d.getDate()+30);return {s:s,exp:endOfDay(d)};
+  var d=new Date();d.setDate(d.getDate()+90);return {s:s,exp:endOfDay(d)};
 }
 function parseCode(text){
   var s=String(text||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -842,7 +846,7 @@ function parseCode(text){
   if(!/^\d{4}$/.test(date))throw new Error('El último grupo debe ser la fecha de caducidad (día y mes, 4 cifras).');
   var day=+date.slice(0,2),mon=+date.slice(2);
   if(day<1||day>31||mon<1||mon>12)throw new Error('La fecha de caducidad de la clave no es válida.');
-  var tgt=new Date();tgt.setDate(tgt.getDate()+30);var best=0,bd=Infinity,y0=tgt.getFullYear();
+  var tgt=new Date();tgt.setDate(tgt.getDate()+45);var best=0,bd=Infinity,y0=tgt.getFullYear();
   for(var y=y0-1;y<=y0+1;y++){var d=new Date(y,mon-1,day);if(d.getMonth()!==mon-1)continue;var t=endOfDay(d),df=Math.abs(t-tgt.getTime());if(df<bd){bd=df;best=t}}
   if(!best)throw new Error('La fecha de caducidad de la clave no es válida.');
   return {s:sec,exp:best};
@@ -868,8 +872,8 @@ function keyMenu(){
   var st=k?'Activa hasta el '+fmtDate(k.exp)+' ('+leftText(k)+')':S.keys.length?'La clave ha caducado':'No hay ninguna clave puesta';
   var b=[];
   if(k)b.push({t:'Ver la clave activa',f:function(){showCode(k,false)}});
-  b.push({t:'Generar clave nueva (30 días)',f:function(){
-    menu('¿Generar clave nueva?','Se creará una clave del grupo válida durante 30 días. Desde ese momento las fichas que compartas se cifrarán con ella, así que tus compañeros tendrán que ponerla en su Jich KM para abrirlas.<br><br>Las claves anteriores se guardan para poder seguir abriendo los enlaces que ya se enviaron.',
+  b.push({t:'Generar clave nueva (3 meses)',f:function(){
+    menu('¿Generar clave nueva?','Se creará una clave del grupo válida durante 3 meses. Desde ese momento las fichas que compartas se cifrarán con ella, así que tus compañeros tendrán que ponerla en su Jich KM para abrirlas.<br><br>Las claves anteriores se guardan para poder seguir abriendo los enlaces que ya se enviaron.',
       [{t:'Generar',c:'p',f:function(){var nk=newKey();addKey(nk);lsDel(LS.warn);showCode(nk,true)}},{t:'Cancelar',f:keyMenu}]);
   }});
   b.push({t:'Introducir la clave que me han dado',f:function(){enterKey('',null)}});
