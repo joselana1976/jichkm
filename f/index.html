@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Jich KM</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(#0F3A24, #050A07); color: #E8F3EC; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 420px; padding: 24px 16px; text-align: center; }
+  h1 { font-size: 22px; color: #2FBF71; margin: 0 0 8px; }
+  a.btn { display: inline-block; margin: 18px 0; padding: 14px 22px; border-radius: 14px; background: #0D2418;
+          border: 1px solid #1E4D33; color: #2FBF71; font-weight: 700; text-decoration: none; }
+  p.small { color: #8AA595; font-size: 14px; }
+  .sig { margin-top: 28px; color: #2FBF71; opacity: .75; font-style: italic; font-size: 12px; letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ficha cifrada de Jich KM</h1>
+  <div id="android">
+    <p>Esta ficha solo se puede abrir con la app Jich KM.</p>
+    <a class="btn" id="open" href="#">Abrir en Jich KM</a>
+    <p class="small">Si no se abre: vuelve a WhatsApp, mantén pulsado el mensaje, pulsa Copiar y en Jich KM ve a Favoritos → Abrir ficha recibida.</p>
+  </div>
+  <div id="ios" hidden>
+    <p>Esta ficha solo se puede abrir con Jich KM.</p>
+    <a class="btn" id="copy" href="#">Copiar enlace</a>
+    <p class="small">Después abre Jich KM desde tu pantalla de inicio y ve a Favoritos → Abrir ficha recibida.</p>
+  </div>
+  <div class="sig">created by Jich</div>
+</main>
+<script>
+  // Los datos van tras la «#»: el navegador nunca los envía al servidor.
+  var h = location.hash.replace(/^#/, "");
+  var ok = /^1\.[0-9a-f]{8}\./.test(h);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) {
+    document.getElementById("android").hidden = true;
+    document.getElementById("ios").hidden = false;
+    var c = document.getElementById("copy");
+    if (!ok) c.style.display = "none";
+    c.onclick = function (e) {
+      e.preventDefault();
+      navigator.clipboard.writeText(location.href).then(function () { c.textContent = "Copiado ✓"; }, function () { c.textContent = "Mantén pulsada la barra de direcciones para copiar"; });
+    };
+  } else {
+    var btn = document.getElementById("open");
+    if (ok) btn.href = "intent://f/" + h + "#Intent;scheme=jichkm;package=es.km.app;end";
+    else btn.style.display = "none";
+  }
+</script>
+</body>
+</html>
