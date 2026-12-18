@@ -96,11 +96,21 @@ button.pill{border-radius:24px;font-size:14px}
 .lmsg{font-size:14px;color:var(--dim);text-align:center}
 .lmsg.small{font-size:12px}
 .code{font:700 21px ui-monospace,Menlo,monospace;color:var(--acc);text-align:center;margin:10px 0 14px;word-break:break-word}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
-.tabs button{font-size:15px;padding:10px 6px;opacity:.65}
-.tabs button.on{opacity:1;border-color:var(--acc);color:var(--acc)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.grid2 button{font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 8px;background:#0D2418;border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{font-size:15px;padding:10px 6px;border:0;background:transparent;border-radius:10px;color:var(--dim)}
+.tabs button.on{background:#1F8A50;color:#fff}
+.fhead h3{margin:0}
+.sec{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin:16px 4px 2px}
+.tile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:8px;font-weight:400}
+.tile[hidden]{display:none}
+.tile .ti{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.tile .tt{flex:1;min-width:0}
+.tile b{display:block;color:#fff;font-size:16px}
+.tile small{display:block;color:#A9C2B4;font-size:13px;margin-top:2px}
+.tile .tc{color:var(--c);font-size:24px;line-height:1}
+#gbtns .tile{margin-top:6px}
+.grid2x{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid2x button{font-size:14px}
 #gbtns button{text-align:left}
 .pin{width:18px;height:18px;border-radius:50%;background:var(--hi);border:3px solid #050A07}
 </style>
@@ -157,19 +167,19 @@ button.pill{border-radius:24px;font-size:14px}
 
 <!-- favoritos -->
 <dialog id="dfav">
+  <div class="fhead"><h3 id="fhead">★ Favoritos</h3><div id="fstate" class="gsub"></div></div>
   <div class="tabs"><button id="tgen">📍 Genéricos</button><button id="tbio" class="on">★ VIOGEN</button></div>
   <div id="pgen" hidden>
     <h3 id="gent">Genéricos</h3>
     <div id="gsub" class="gsub"></div>
-    <div class="row" style="padding:0">
-      <button id="gadd" class="p pill">＋ Mi posición</button>
-      <button id="gaddt" class="pill" hidden>＋ Punto del mapa</button>
-    </div>
+    <div class="sec">Añadir</div>
+    <button id="gadd" class="tile" style="--c:#2FBF71"><span class="ti">＋</span><span class="tt"><b>Guardar mi posición</b><small>Con su dirección exacta</small></span><span class="tc">›</span></button>
+    <button id="gaddt" class="tile" style="--c:#4FA3FF" hidden><span class="ti">🗺</span><span class="tt"><b>Guardar el punto del mapa</b><small id=gaddtsub></small></span><span class="tc">›</span></button>
+    <div class="sec">Mis sitios</div>
     <div class="col" id="glist"></div>
-    <div class="row" style="padding:12px 0 0">
-      <button id="gshare" class="pill">↗ Compartir lista</button>
-      <button id="gbak" class="pill">💾 Copia de seguridad</button>
-    </div>
+    <div class="sec">Herramientas</div>
+    <button id="gshare" class="tile" style="--c:#B57BFF"><span class="ti">↗</span><span class="tt"><b>Compartir lista</b><small>Envía todos los sitios (nombre, dirección y mapas)</small></span><span class="tc">›</span></button>
+    <button id="gbak" class="tile" style="--c:#2EC4B6"><span class="ti">💾</span><span class="tt"><b>Copia de seguridad</b><small>Exportar o importar los sitios (archivo cifrado)</small></span><span class="tc">›</span></button>
     <input id="gimp" type="file" hidden>
   </div>
   <div id="pbio">
@@ -187,14 +197,16 @@ button.pill{border-radius:24px;font-size:14px}
     <button id="fshare" hidden>Compartir estas</button>
   </div>
   </div>
-  <div class="row" style="padding:10px 0 0">
-    <button id="fclose">Cerrar</button>
-  </div>
   <div class="grid2">
-    <button id="fin" class="g">📥 Abrir ficha recibida</button>
-    <button id="fkey">🔑 Clave</button>
-    <button id="fbak">💾 Copia</button>
-    <button id="fme">👤 Mis datos</button>
+    <div class="sec">VIOGEN</div>
+    <button id="fin" class="tile" style="--c:#4FA3FF"><span class="ti">📥</span><span class="tt"><b>Abrir ficha recibida</b><small>Enlace cifrado que te han enviado</small></span><span class="tc">›</span></button>
+    <button id="fkey" class="tile" style="--c:#F2B035"><span class="ti">🔑</span><span class="tt"><b>Clave del grupo</b><small id=fkeysub>Para compartir fichas cifradas</small></span><span class="tc">›</span></button>
+    <div class="sec">Ajustes</div>
+    <button id="fbak" class="tile" style="--c:#2EC4B6"><span class="ti">💾</span><span class="tt"><b>Copia completa</b><small>Fichas VIOGEN, sitios y claves (archivo cifrado)</small></span><span class="tc">›</span></button>
+    <button id="fme" class="tile" style="--c:#9AA9A0"><span class="ti">🔐</span><span class="tt"><b>Clave de acceso a VIOGEN</b><small>Cambiarla o cerrar VIOGEN ahora</small></span><span class="tc">›</span></button>
+  </div>
+  <div class="row" style="padding:14px 0 0">
+    <button id="fclose">Cerrar</button>
   </div>
   <input id="fimp" type="file" hidden>
 </dialog>
@@ -909,7 +921,7 @@ function menu(title,html,btns){
   $('gt').innerHTML=title;$('gb').innerHTML=html||'';
   var box=$('gbtns');box.innerHTML='';
   (btns||[]).forEach(function(b){
-    var e=document.createElement('button');e.innerHTML=b.t;if(b.c)e.className=b.c;
+    var e=document.createElement('button');e.innerHTML=b.t;if(b.c)e.className=b.c;if(b.s)e.setAttribute('style',b.s);
     e.onclick=function(){if(b.keep){b.f&&b.f();return}d.close();if(b.f)b.f()};
     box.appendChild(e);
   });
@@ -1175,7 +1187,7 @@ $('fkey').onclick=function(){requireViogen(keyMenu)};
 $('fbak').onclick=function(){requireViogen(backupMenu)};
 $('fme').onclick=myData;
 var _render=renderFavs;
-renderFavs=function(){_render();$('fkey').textContent='🔑 Clave'+keyBadge()};
+renderFavs=function(){_render();var k=$('fkeysub');if(k)k.textContent='Para compartir fichas cifradas'+(S.dkKey?keyBadge():'');var st=$('fstate');if(st)st.textContent=CON_FAV?(S.dkKey?'VIOGEN abierto 🔓':'VIOGEN cerrado 🔒 · se pide la clave al entrar'):''};
 $('fshare').onclick=function(){shareSecure(filtered(loadFavs()))};
 $('fish').onclick=function(){var o=getFav(itemId);if(o)shareSecure([o])};
 $('filoc').onclick=function(){var o=getFav(itemId);if(!o)return;via='share';sendText(signText(locationOnly(o)))};
@@ -1195,10 +1207,12 @@ shareTarget=function(){
 // enlace abierto directamente en la app (…/jichkm/#1.xxx)
 if(parseLink(location.hash)){pendingLink=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}}
 $('bfav').onclick=function(){openFavs()};
+if(CON_FAV){var gb=$('gbak');if(gb)gb.querySelector('b').textContent='Copia de los sitios'}
 if(!CON_FAV){
   // versión ligera: Favoritos = solo sitios con nombre y ubicación
   $('bfav').onclick=function(){openFavs()};
   document.querySelector('#dfav .tabs').style.display='none';
+  $('fhead').style.display='none';
   document.querySelector('#dfav .grid2').style.display='none';
 }
 
@@ -1420,6 +1434,7 @@ function renderGen(){
   $('gsub').textContent=a.length?a.length+(a.length===1?' sitio guardado':' sitios guardados')+(me?' · los más cercanos primero':''):'Guarda sitios con un nombre para volver a ellos.';
   $('tbio').textContent=S.dkKey?'★ VIOGEN':'★ VIOGEN 🔒';
   $('gaddt').hidden=!(target&&!target.fav&&!target.gen&&!target.desa);
+  if(target&&$('gaddtsub'))$('gaddtsub').textContent=(target.road||'')+(target.km!=null&&target.road?' km '+fmtKm(target.km):'');
   if(!a.length){$('glist').innerHTML='<div class="empty">Aún no hay sitios. Pulsa «＋ Mi posición» para guardar donde estás con un nombre.</div>';return}
   var items=a.map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.lat,o.lng):-1}});
   if(me)items.sort(function(x,y){return x.d-y.d});else items.reverse();
@@ -1480,18 +1495,19 @@ $('gaddt').onclick=function(){
   if(target.road)o.via=target.road+(target.km!=null?' km '+fmtKm(target.km):'');
   nameGen(o,true);
 };
+function tileBtn(icon,title,sub,color,f,extraClass){return {t:'<span class="ti">'+icon+'</span><span class="tt"><b>'+title+'</b><small>'+(sub||'')+'</small></span><span class="tc">›</span>',c:'tile'+(extraClass?' '+extraClass:''),s:'--c:'+color,f:f}}
 function genItem(id){
   var o=null;S.gen.forEach(function(x){if(x.id===id)o=x});if(!o)return;
   menu('📍 '+esc(genName(o)),'<div style="white-space:pre-line">'+esc(genWhere(o))+'</div>',[
-    {t:'🗺 Ver en el mapa',c:'p',f:function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:'📍 '+genName(o),km:0,gen:o})}},
-    {t:'↗ Compartir',f:function(){via='share';sendText(genShareText(o))}},
-    {t:'🧭 Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.lat)+','+c6(o.lng)}},
-    {t:'🧭 Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+c6(o.lat)+','+c6(o.lng)}},
-    {t:'🧭 Ir con Waze',f:function(){location.href=wz(o)}},
-    {t:'✏ Cambiar nombre',f:function(){nameGen(JSON.parse(JSON.stringify(o)),false)}},
-    {t:'🗑 Borrar',c:'bad',f:function(){
+    tileBtn('🗺','Ver en el mapa','Marca el sitio en el mapa de Jich KM','#2FBF71',function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:'📍 '+genName(o),km:0,gen:o})}),
+    tileBtn('🧭','Ir con Google Maps','Navegación hasta el sitio','#4FA3FF',function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.lat)+','+c6(o.lng)}),
+    tileBtn('🍎','Ir con Apple Maps','Navegación hasta el sitio','#E8E8E8',function(){location.href='https://maps.apple.com/?daddr='+c6(o.lat)+','+c6(o.lng)}),
+    tileBtn('🚗','Ir con Waze','Navegación hasta el sitio','#33CCFF',function(){location.href=wz(o)}),
+    tileBtn('↗','Compartir','Nombre, dirección y enlaces de mapas','#B57BFF',function(){via='share';sendText(genShareText(o))}),
+    tileBtn('✏','Cambiar nombre',esc(genName(o)),'#9AA9A0',function(){nameGen(JSON.parse(JSON.stringify(o)),false)}),
+    tileBtn('🗑','Borrar','No se puede deshacer','#FF5A5F',function(){
       menu('¿Borrar este sitio?',esc(genName(o))+'<br><br>No se puede deshacer.',[{t:'Borrar',c:'bad',f:function(){S.gen=S.gen.filter(function(x){return x.id!==id});persist('gen');toast('Sitio borrado');renderGen()}},{t:'Cancelar'}]);
-    }},
+    }),
     {t:'Volver'}]);
 }
 function genShareText(o){return '📍 '+genName(o)+'\n'+genWhere(o)+'\nCoordenadas: '+c6(o.lat)+', '+c6(o.lng)+'\nGoogle Maps: '+gm(o)+'\nApple Maps: https://maps.apple.com/?ll='+c6(o.lat)+','+c6(o.lng)+'\nWaze: '+wz(o)}
