@@ -44,6 +44,16 @@ button:disabled{opacity:.45}
 .btns .w{grid-column:1/-1}
 .btns .w2{grid-column:span 2}
 button.desa{color:#FF6B6B}
+#drcp{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 20px) 20px 20px;background:linear-gradient(180deg,#3A0F12,#1A0709 50%,#050A07);color:#fff;text-align:center}
+#drcp::backdrop{background:#050A07}
+.rcph{font-size:24px;font-weight:800}
+.rcpsteps{text-align:left;font-size:14px;color:#F3D9D9;padding-left:20px;margin:10px 0}
+#rcpbig{font-size:72px;font-weight:800;color:#FF6B6B;line-height:1.1;margin-top:8px}
+#rcpinfo{font-size:19px;font-weight:700;min-height:26px}
+#rcptime{font-size:15px;color:#C9A9A9;min-height:22px}
+#drcp button{width:100%;margin-top:10px;background:#2A1214;border:1px solid #6B2A2E;color:#fff;font-size:14px}
+#drcp #rcpgo{background:#C62828;font-size:22px;padding:20px;font-weight:800}
+.rcpnote{font-size:12px;color:#C9A9A9;margin-top:10px}
 #results{padding:0 12px;display:flex;flex-direction:column;gap:6px}
 #results button{text-align:left;font-weight:500}
 .sig{text-align:center;font-size:11px;letter-spacing:.12em;color:var(--acc);opacity:.75;font-style:italic;padding:2px 0 8px}
@@ -216,6 +226,24 @@ label.file{display:block;text-align:center;background:var(--card);border:1px das
   <h3 id="gt"></h3>
   <div id="gb" style="font-size:14px;margin-bottom:10px"></div>
   <div class="col" id="gbtns"></div>
+</dialog>
+
+<!-- 1.9.1: metrónomo RCP -->
+<dialog id="drcp">
+  <div class="rcph">🫀 Metrónomo RCP</div>
+  <ol class="rcpsteps">
+    <li>Llama al 112 (o pide a alguien que llame) y que traigan un DESA.</li>
+    <li>Manos en el centro del pecho, brazos rectos.</li>
+    <li>Comprime fuerte, 5–6 cm, al ritmo del pitido. Deja que el pecho suba del todo.</li>
+    <li>Cuando llegue el DESA, enciéndelo y sigue su voz.</li>
+  </ol>
+  <div id="rcpbig">110/min</div>
+  <div id="rcpinfo">Pulsa EMPEZAR</div>
+  <div id="rcptime"></div>
+  <button id="rcpmode"></button>
+  <button id="rcpgo">▶ EMPEZAR</button>
+  <button id="rcpclose">Cerrar</button>
+  <div class="rcpnote">Si no suena, quita el modo silencio y sube el volumen.</div>
 </dialog>
 
 <!-- bloqueo / configuración inicial -->
@@ -1142,7 +1170,7 @@ function desaList(q){
   var nq=norm(q||'');
   var items=DESA.filter(function(o){return !nq||norm(o.n+' '+o.m+' '+o.s+' '+o.t).indexOf(nq)>=0}).map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.la,o.lo):-1}});
   if(me)items.sort(function(x,y){return x.d-y.d});
-  var b=[{t:desaLayer?'🗺 Quitar los DESA del mapa':'🗺 Ver todos los DESA en el mapa ('+DESA.length+')',f:function(){if(desaLayer)desaHide();else desaShowAll()}},
+  var b=[{t:'🫀 Metrónomo RCP con audio (ritmo de compresiones)',c:'p',f:rcpOpen},{t:desaLayer?'🗺 Quitar los DESA del mapa':'🗺 Ver todos los DESA en el mapa ('+DESA.length+')',f:function(){if(desaLayer)desaHide();else desaShowAll()}},
     {t:q?'🔎 Otra búsqueda (ahora: «'+esc(q)+'»)':'🔎 Buscar por concello o sitio',f:function(){desaSearch(q)}}];
   items.slice(0,40).forEach(function(it){
     var o=it.o,dd=desaDist(it.d);
@@ -1175,6 +1203,70 @@ function desaShowAll(quiet){
 }
 function desaHide(){if(desaLayer){map.removeLayer(desaLayer);desaLayer=null}toast('DESA quitados del mapa')}
 $('bdesa').onclick=function(){if(!S.dkKey)return;desaList('')};
+
+// ---------- 1.9.1: metrónomo RCP (guías ERC 2025: 100-120/min, 5-6 cm) ----------
+var RCP={bpm:110,ctx:null,run:false,m302:false,count:0,cycles:0,start:0,next:0,timer:null,wake:null,pauseUntil:0};
+function rcpSay(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=1.1;speechSynthesis.speak(u)}catch(e){}}
+function rcpBeep(at,strong){
+  var c=RCP.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type='square';o.frequency.value=strong?1320:880;
+  g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.6,at+0.005);g.gain.exponentialRampToValueAtTime(0.0001,at+(strong?0.12:0.08));
+  o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+0.15);
+}
+function rcpMode(){$('rcpmode').textContent=RCP.m302?'Modo: 30 compresiones + 2 ventilaciones (cambiar)':'Modo: solo compresiones, sin parar (cambiar)'}
+function rcpOpen(){closeAll();rcpMode();$('rcpbig').textContent='110/min';$('rcpinfo').textContent='Pulsa EMPEZAR';$('rcptime').textContent='';$('rcpgo').textContent='▶ EMPEZAR';$('drcp').showModal()}
+function rcpUI(n,el){
+  $('rcpbig').textContent=String(n);
+  $('rcptime').textContent='Tiempo: '+Math.floor(el/60)+':'+pad(el%60)+' · '+(RCP.m302?'30:2':'solo compresiones');
+}
+function rcpLoop(){
+  if(!RCP.run)return;
+  var c=RCP.ctx,beat=60/RCP.bpm;
+  while(RCP.next<c.currentTime+0.25){
+    var at=RCP.next;
+    RCP.count++;
+    var n=RCP.count,strong=RCP.m302?(n===1||n===30):(n%10===1);
+    rcpBeep(at,strong);
+    (function(n,at){setTimeout(function(){
+      if(!RCP.run)return;
+      var el=Math.floor((Date.now()-RCP.start)/1000);
+      rcpUI(RCP.m302?n:((n-1)%100)+1,el);
+      if(RCP.m302&&n===1)$('rcpinfo').textContent='Comprime · 30';
+      var two=Math.floor(el/120);if(two>RCP.cycles){RCP.cycles=two;rcpSay('Dos minutos. Si hay otra persona, cambiad sin parar.')}
+    },Math.max(0,(at-c.currentTime)*1000))})(RCP.m302?n:n,at);
+    if(RCP.m302&&n>=30){
+      RCP.count=0;
+      (function(at){setTimeout(function(){if(!RCP.run)return;$('rcpinfo').textContent='💨 2 VENTILACIONES';rcpSay('Dos ventilaciones')},Math.max(0,(at-c.currentTime)*1000+150));
+        setTimeout(function(){if(!RCP.run)return;$('rcpinfo').textContent='Comprime · 30';rcpSay('Comprime')},Math.max(0,(at-c.currentTime)*1000+4300))})(at);
+      RCP.next=at+5;
+    }else RCP.next=at+beat;
+  }
+  RCP.timer=setTimeout(rcpLoop,50);
+}
+async function rcpStart(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!RCP.ctx){var AC=window.AudioContext||window.webkitAudioContext;RCP.ctx=new AC()}
+  try{await RCP.ctx.resume()}catch(e){}
+  try{if(navigator.wakeLock)RCP.wake=await navigator.wakeLock.request('screen')}catch(e){}
+  RCP.run=true;RCP.count=0;RCP.cycles=0;RCP.start=Date.now();
+  $('rcpgo').textContent='⏸ PARAR';$('rcpinfo').textContent='Llama al 112 · Comprime fuerte en el centro del pecho';
+  rcpSay('Llama al uno uno dos. Comprime fuerte en el centro del pecho, al ritmo del pitido.');
+  RCP.next=RCP.ctx.currentTime+2.5;
+  rcpLoop();
+}
+function rcpStop(){
+  RCP.run=false;clearTimeout(RCP.timer);
+  try{speechSynthesis.cancel()}catch(e){}
+  try{if(RCP.wake){RCP.wake.release();RCP.wake=null}}catch(e){}
+  try{if(RCP.ctx)RCP.ctx.suspend()}catch(e){}
+  $('rcpgo').textContent='▶ SEGUIR';$('rcpinfo').textContent='En pausa';
+}
+$('rcpgo').onclick=function(){if(RCP.run)rcpStop();else rcpStart()};
+$('rcpmode').onclick=function(){RCP.m302=!RCP.m302;RCP.count=0;rcpMode()};
+$('rcpclose').onclick=function(){rcpStop();$('drcp').close()};
+$('drcp').addEventListener('cancel',function(e){rcpStop()});
+$('drcp').addEventListener('close',function(){if(RCP.run)rcpStop()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&RCP.run&&RCP.wake===null){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){RCP.wake=w})}catch(e){}}});
 var _show3=show;
 show=function(f){
   if(f&&f.desa){$('road').textContent='❤ '+f.desa.n;$('km').textContent='DESA';$('dir').innerHTML='&nbsp;';$('sub').textContent=f.desa.m+' · '+f.desa.t;return}
