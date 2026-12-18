@@ -76,6 +76,14 @@ label.file{display:block;text-align:center;background:var(--card);border:1px das
 .fav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;font-weight:400;display:block;width:100%}
 .fav b{color:var(--hi);font-size:16px}
 .fav span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.gsub{font-size:13px;color:var(--dim);margin:-4px 0 10px}
+button.pill{border-radius:24px;font-size:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;font-weight:400;display:block;width:100%}
+.gcard .gt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.gcard b{color:#fff;font-size:17px}
+.gcard i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.gcard .gw{display:block;font-size:13.5px;color:#CFE3D7;margin-top:4px;white-space:pre-line}
+.gcard .gd{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .empty{color:var(--dim);font-size:14px;text-align:center;padding:14px}
 .warn{color:var(--bad);font-size:13px;min-height:1em;margin-top:4px}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0D2418f2;border:1px solid var(--line);padding:9px 16px;border-radius:20px;font-size:14px;display:none;max-width:90vw;text-align:center;z-index:9999}
@@ -152,11 +160,17 @@ label.file{display:block;text-align:center;background:var(--card);border:1px das
   <div class="tabs"><button id="tgen">📍 Genéricos</button><button id="tbio" class="on">★ VIOGEN</button></div>
   <div id="pgen" hidden>
     <h3 id="gent">Genéricos</h3>
+    <div id="gsub" class="gsub"></div>
     <div class="row" style="padding:0">
-      <button id="gadd" class="p">+ Mi posición</button>
-      <button id="gaddt" hidden>+ Punto buscado</button>
+      <button id="gadd" class="p pill">＋ Mi posición</button>
+      <button id="gaddt" class="pill" hidden>＋ Punto del mapa</button>
     </div>
     <div class="col" id="glist"></div>
+    <div class="row" style="padding:12px 0 0">
+      <button id="gshare" class="pill">↗ Compartir lista</button>
+      <button id="gbak" class="pill">💾 Copia de seguridad</button>
+    </div>
+    <input id="gimp" type="file" hidden>
   </div>
   <div id="pbio">
   <h3 id="favt">Favoritos</h3>
@@ -1398,33 +1412,65 @@ function setTab(t){
 }
 $('tgen').onclick=function(){setTab('gen')};
 $('tbio').onclick=function(){requireViogen(function(){openFavs();setTab('bio')})};
+function genWhere(o){var l=[];if(o.dir)l.push(o.dir);if(o.loc)l.push(o.loc);if(o.via)l.push(o.via);if(!l.length)l.push(c6(o.lat)+', '+c6(o.lng));return l.join('\n')}
+function genDist(d){return d<0?'':d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m'}
 function renderGen(){
   var a=S.gen||[];
-  $('gent').textContent=(CON_FAV?'📍 Genéricos (':'★ Favoritos (')+a.length+')';
+  $('gent').textContent=(CON_FAV?'📍 Genéricos':'★ Favoritos');
+  $('gsub').textContent=a.length?a.length+(a.length===1?' sitio guardado':' sitios guardados')+(me?' · los más cercanos primero':''):'Guarda sitios con un nombre para volver a ellos.';
   $('tbio').textContent=S.dkKey?'★ VIOGEN':'★ VIOGEN 🔒';
-  $('gaddt').hidden=!(target&&!target.fav&&!target.gen);
-  if(!a.length){$('glist').innerHTML='<div class="empty">Aún no hay sitios. Pulsa «+ Mi posición» para guardar donde estás con un nombre.</div>';return}
-  $('glist').innerHTML=a.slice().reverse().map(function(o){
-    return '<button class="fav" data-id="'+esc(o.id)+'"><b>📍 '+esc(genName(o))+'</b><span>'+esc(favPlace(o))+' · '+esc(o.fecha||'')+'</span></button>';
+  $('gaddt').hidden=!(target&&!target.fav&&!target.gen&&!target.desa);
+  if(!a.length){$('glist').innerHTML='<div class="empty">Aún no hay sitios. Pulsa «＋ Mi posición» para guardar donde estás con un nombre.</div>';return}
+  var items=a.map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.lat,o.lng):-1}});
+  if(me)items.sort(function(x,y){return x.d-y.d});else items.reverse();
+  $('glist').innerHTML=items.map(function(it){
+    var o=it.o;
+    return '<button class="gcard" data-id="'+esc(o.id)+'"><span class="gt"><b>📍 '+esc(genName(o))+'</b><i>'+genDist(it.d)+'</i></span><span class="gw">'+esc(genWhere(o))+'</span><span class="gd">'+esc(o.fecha||'')+'</span></button>';
   }).join('');
-  Array.prototype.forEach.call($('glist').querySelectorAll('.fav'),function(b){b.onclick=function(){genItem(b.dataset.id)}});
+  Array.prototype.forEach.call($('glist').querySelectorAll('.gcard'),function(b){b.onclick=function(){genItem(b.dataset.id)}});
+}
+async function genLookup(lat,lng){
+  var dir=null,loc=null;
+  try{
+    var cc=await getJSON('https://www.cartociudad.es/geocoder/api/geocoder/reverseGeocode?lon='+lng.toFixed(6)+'&lat='+lat.toFixed(6));
+    if(cc&&cc.address){
+      var street=(nice(cc.tip_via)+' '+nice(cc.address)).trim(),num=cc.portalNumber>0?', '+cc.portalNumber:'';
+      var d=(cc.lat!=null&&cc.lng!=null)?distM(lat,lng,cc.lat,cc.lng):0;
+      dir=d<=60?street+num:'Cerca de '+street+num+' (a '+genDist(d)+')';
+      var pob=nice(cc.poblacion),mu=nice(cc.muni),pr=nice(cc.province);
+      loc=(((pob&&pob.toLowerCase()!==mu.toLowerCase())?pob+' · ':'')+mu+((pr&&pr.toLowerCase()!==mu.toLowerCase())?' ('+pr+')':'')).trim();
+    }
+  }catch(e){}
+  if(!dir){
+    try{
+      var osm=await getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat.toFixed(6)+'&lon='+lng.toFixed(6)+'&zoom=18&addressdetails=1&accept-language=es');
+      var ad=osm&&osm.address;
+      if(ad){if(ad.road)dir=ad.road+(ad.house_number?', '+ad.house_number:'');var tw=ad.village||ad.town||ad.city||'';if(tw)loc=tw+(ad.province?' ('+ad.province+')':'')}
+    }catch(e){}
+  }
+  return {dir:dir,loc:loc};
 }
 var _renderFavs2=renderFavs;
 renderFavs=function(){_renderFavs2();if($('pgen'))renderGen()};
 function nameGen(o,isNew){
-  menu(isNew?'Guardar sitio':'Cambiar nombre','<label class="lbl" for="gname">Nombre del sitio</label><input id="gname" placeholder="Ej.: Gasolinera del km 12" autocomplete="off" value="'+esc(o.nombre||'')+'"><div class="warn" id="gnw"></div><div style="font-size:12px;color:var(--dim)">📍 '+esc(favPlace(o))+'</div>',
+  var coords=function(){return c6(o.lat)+', '+c6(o.lng)+(o.acc>0?' (±'+Math.round(o.acc)+' m)':'')};
+  var known=!!(o.dir||o.loc);
+  menu(isNew?'Guardar sitio':'Cambiar nombre','<label class="lbl" for="gname">Nombre del sitio</label><input id="gname" placeholder="Ej.: Gasolinera del km 12" autocomplete="off" value="'+esc(o.nombre||'')+'"><div class="warn" id="gnw"></div><div id="gwhere" style="font-size:13.5px;color:#CFE3D7;white-space:pre-line;margin-top:6px"></div>',
     [{t:'Guardar',c:'p',keep:true,f:function(){
       var n=$('gname').value.trim();if(!n){$('gnw').textContent='Escribe el nombre del sitio';return}
       o.nombre=n;
       if(isNew){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.fecha=nowText();S.gen.push(o)}
       else S.gen=S.gen.map(function(x){return x.id===o.id?o:x});
-      persist('gen');$('dgen').close();toast('Sitio guardado');setTab('gen');
+      persist('gen');$('dgen').close();toast('Sitio guardado');openFavs();setTab('gen');
     }},{t:'Cancelar'}]);
+  var draw=function(extra){var e=$('gwhere');if(e)e.textContent='📍 '+genWhere(o)+'\n'+coords()+(extra||'')};
+  draw(known||!isNew?'':'\n\nBuscando la dirección exacta…');
+  if(!known&&isNew)genLookup(o.lat,o.lng).then(function(r){if(r.dir)o.dir=r.dir;if(r.loc)o.loc=r.loc;draw(!r.dir&&!r.loc?'\n\nSin conexión: se guarda con las coordenadas.':'')});
   setTimeout(function(){try{$('gname').focus()}catch(e){}},200);
 }
 $('gadd').onclick=function(){
   if(!me){toast('Aún no tengo señal GPS');return}
-  var o={lat:me.lat,lng:me.lng};
+  var o={lat:me.lat,lng:me.lng,acc:me.acc||0};
   if(roadFix)o.via=roadFix.road+' km '+fmtKm(roadFix.km)+(roadFix.onRoad?'':' (a '+meters(roadFix.distM)+')');
   nameGen(o,true);
 };
@@ -1436,17 +1482,62 @@ $('gaddt').onclick=function(){
 };
 function genItem(id){
   var o=null;S.gen.forEach(function(x){if(x.id===id)o=x});if(!o)return;
-  menu('📍 '+esc(genName(o)),esc(favPlace(o)),[
-    {t:'Ver en el mapa',c:'p',f:function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:'📍 '+genName(o),km:0,gen:o})}},
-    {t:'Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.lat)+','+c6(o.lng)}},
-    {t:'Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+c6(o.lat)+','+c6(o.lng)}},
-    {t:'Ir con Waze',f:function(){location.href=wz(o)}},
-    {t:'Cambiar nombre',f:function(){nameGen(JSON.parse(JSON.stringify(o)),false)}},
-    {t:'Borrar',c:'bad',f:function(){
+  menu('📍 '+esc(genName(o)),'<div style="white-space:pre-line">'+esc(genWhere(o))+'</div>',[
+    {t:'🗺 Ver en el mapa',c:'p',f:function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:'📍 '+genName(o),km:0,gen:o})}},
+    {t:'↗ Compartir',f:function(){via='share';sendText(genShareText(o))}},
+    {t:'🧭 Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.lat)+','+c6(o.lng)}},
+    {t:'🧭 Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+c6(o.lat)+','+c6(o.lng)}},
+    {t:'🧭 Ir con Waze',f:function(){location.href=wz(o)}},
+    {t:'✏ Cambiar nombre',f:function(){nameGen(JSON.parse(JSON.stringify(o)),false)}},
+    {t:'🗑 Borrar',c:'bad',f:function(){
       menu('¿Borrar este sitio?',esc(genName(o))+'<br><br>No se puede deshacer.',[{t:'Borrar',c:'bad',f:function(){S.gen=S.gen.filter(function(x){return x.id!==id});persist('gen');toast('Sitio borrado');renderGen()}},{t:'Cancelar'}]);
     }},
     {t:'Volver'}]);
 }
+function genShareText(o){return '📍 '+genName(o)+'\n'+genWhere(o)+'\nCoordenadas: '+c6(o.lat)+', '+c6(o.lng)+'\nGoogle Maps: '+gm(o)+'\nApple Maps: https://maps.apple.com/?ll='+c6(o.lat)+','+c6(o.lng)+'\nWaze: '+wz(o)}
+$('gshare').onclick=function(){
+  if(!S.gen.length){toast('No hay sitios que compartir');return}
+  via='share';sendText('★ Sitios (Jich KM)\n\n'+S.gen.map(genShareText).join('\n\n'));
+};
+$('gbak').onclick=function(){
+  menu('💾 Copia de seguridad','Sitios guardados, en un archivo cifrado con contraseña. Sirve también para pasarlos entre iPhone y Android.',[
+    {t:'Exportar copia',c:'p',f:function(){
+      if(!S.gen.length){toast('No hay sitios que copiar');return}
+      menu('Exportar copia','<label class="lbl" for="gq1">Contraseña de la copia</label><input id="gq1" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><label class="lbl" for="gq2">Repite la contraseña</label><input id="gq2" type="password" autocomplete="new-password"><div class="warn" id="gqw"></div><div style="font-size:12px;color:var(--dim)">Se guardan '+S.gen.length+' sitios. Necesitarás la contraseña para recuperarlos.</div>',
+        [{t:'Crear copia',c:'p',keep:true,f:async function(){
+          var a1=$('gq1').value,a2=$('gq2').value;
+          if(a1.length<6){$('gqw').textContent='Mínimo 6 caracteres';return}
+          if(a1!==a2){$('gqw').textContent='Las contraseñas no coinciden';return}
+          $('dgen').close();
+          try{
+            var root={app:'Jich KM',v:1,fecha:nowText(),genericos:S.gen.map(function(g){var c=JSON.parse(JSON.stringify(g));delete c.id;return c})};
+            var bytes=await backupEncrypt(a1,TE.encode(JSON.stringify(root)));
+            var name='JichKM_sitios_'+new Date().toISOString().slice(0,10)+'.jkb';
+            var file=new File([bytes],name,{type:'application/octet-stream'});
+            if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});toast('Guárdala en Archivos o en tu ordenador');return}catch(e){if(e.name==='AbortError')return}}
+            var u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
+          }catch(e){toast('No se pudo crear la copia: '+e.message)}
+        }},{t:'Cancelar'}]);
+    }},
+    {t:'Importar copia',f:function(){$('gimp').click()}},
+    {t:'Volver'}]);
+};
+$('gimp').onchange=async function(e){
+  var f=e.target.files[0];e.target.value='';if(!f)return;
+  var bytes=new Uint8Array(await f.arrayBuffer());
+  if(bytes.length<48||TD.decode(bytes.subarray(0,4))!=='JKB1'){toast('Ese archivo no es una copia de Jich KM');return}
+  menu('Importar copia','<label class="lbl" for="gip2">Contraseña de la copia</label><input id="gip2" type="password" autocomplete="off"><div class="warn" id="giw2"></div>',
+    [{t:'Importar',c:'p',keep:true,f:async function(){
+      var pw=$('gip2').value;if(!pw)return;
+      try{
+        var root=JSON.parse(TD.decode(await backupDecrypt(pw,bytes)));
+        var gh={},gn=0;S.gen.forEach(function(x){gh[genSig(x)]=1});
+        (root.genericos||[]).forEach(function(o){if(!o||typeof o.lat!=='number')return;var k=genSig(o);if(gh[k])return;gh[k]=1;var c=JSON.parse(JSON.stringify(o));c.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6)+gn;S.gen.push(c);gn++});
+        if(gn)persist('gen');
+        $('dgen').close();toast(gn?'Importados '+gn+' sitios':'No había sitios nuevos en la copia');renderGen();
+      }catch(err){$('giw2').textContent=err&&err.name==='OperationError'?'Contraseña incorrecta':'La copia está dañada'}
+    }},{t:'Cancelar'}]);
+};
 var _show=show;
 show=function(f){
   if(f&&f.gen){
