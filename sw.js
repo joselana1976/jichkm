@@ -1,4 +1,4 @@
-// Jich KM web 1.9.3 sin favoritos VIOGEN — la app se actualiza sola (red primero) y las teselas del mapa se guardan para usarlas sin cobertura
+// Jich KM web 1.9.3 con favoritos — la app se actualiza sola (red primero) y las teselas del mapa se guardan para usarlas sin cobertura
 const SHELL='jichkm-shell-v14',TILES='jichkm-tiles-v1';
 const FILES=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
