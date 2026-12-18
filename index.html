@@ -684,7 +684,7 @@ var TE=new TextEncoder(),TD=new TextDecoder();
 var SUB=window.crypto&&window.crypto.subtle;
 var LINK_BASE='https://joselana1976.github.io/jichkm/f/#';
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-var LS={sec:'jichkm.v2.sec',fav:'jichkm.v2.fav',gen:'jichkm.v2.gen',keys:'jichkm.v2.claves',prof:'jichkm.v2.perfil',fails:'jichkm.v2.fallos',wait:'jichkm.v2.espera',warn:'jichkm.v2.aviso',tip:'jichkm.v2.consejo'};
+var LS={sec:'jichkm.v2.sec',fav:'jichkm.v2.fav',gen:'jichkm.v2.gen',gen2:'jichkm.v2.gen2',keys:'jichkm.v2.claves',prof:'jichkm.v2.perfil',fails:'jichkm.v2.fallos',wait:'jichkm.v2.espera',warn:'jichkm.v2.aviso',tip:'jichkm.v2.consejo'};
 var LEGACY='jichkm.favoritos';
 var LOCK_AFTER=2*60*1000,MIN_LEN=6,USER_ITER=120000,GROUP_ITER=20000,BACKUP_ITER=150000;
 var S={dk:null,dkKey:null,favs:[],gen:[],keys:[],prof:{}},hiddenAt=0,writeChain=Promise.resolve(),groupCache={};
@@ -749,9 +749,21 @@ async function encRead(name,def){
   var s=lsGet(LS[name]);if(!s)return def;
   var b=unb64(s);return JSON.parse(TD.decode(await gcmDec(S.dkKey,b.subarray(0,12),TE.encode('JKE1|'+name),b.subarray(12))));
 }
+// 1.9.3: los genéricos van con la clave del propio iPhone (no piden contraseña)
+async function devWrite(name,obj){
+  var plain=TE.encode(JSON.stringify(obj));
+  try{var dk=await deviceKey(true),iv=rnd(12);lsSet(LS[name],'1:'+b64(cat(iv,await gcmEnc(dk,iv,TE.encode('JKD1|'+name),plain))));return}catch(e){}
+  lsSet(LS[name],'0:'+JSON.stringify(obj));
+}
+async function devRead(name,def){
+  var s=lsGet(LS[name]);if(!s)return def;
+  if(s.slice(0,2)==='0:')return JSON.parse(s.slice(2));
+  var dk=await deviceKey(false);if(!dk)return def;
+  var b=unb64(s.slice(2));return JSON.parse(TD.decode(await gcmDec(dk,b.subarray(0,12),TE.encode('JKD1|'+name),b.subarray(12))));
+}
 function persist(name){
   var snap=name==='fav'?S.favs:name==='gen'?S.gen:name==='keys'?S.keys:S.prof;
-  writeChain=writeChain.then(function(){return encWrite(name,snap)}).catch(function(e){toast('No se pudo guardar: '+e.message)});
+  writeChain=writeChain.then(function(){return name==='gen'?devWrite('gen2',snap):encWrite(name,snap)}).catch(function(e){toast('No se pudo guardar: '+e.message)});
   return writeChain;
 }
 // los favoritos viven descifrados solo en memoria mientras la app está desbloqueada
@@ -760,13 +772,16 @@ saveFavs=function(a){if(!S.dkKey){toast('La app está bloqueada');return false}S
 
 // ---------- bloqueo ----------
 function closeAll(){Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'),function(d){if(d.id!=='dlock')d.close()})}
-function lockNow(){S.dk=null;S.dkKey=null;S.favs=[];S.gen=[];S.keys=[];S.prof={};groupCache={};closeAll();showLock()}
+// 1.9.3: solo VIOGEN va con clave; «cerrar» VIOGEN no bloquea el resto de la app
+function lockNow(){S.dk=null;S.dkKey=null;S.favs=[];S.keys=[];S.prof={};groupCache={};if($('dfav').open&&favTab==='bio')setTab('gen');if($('dlock').open)$('dlock').close()}
+var pendingThen=null;
+function requireViogen(then){if(S.dkKey){if(then)then();return}pendingThen=then||null;showLock()}
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){hiddenAt=Date.now();return}
   if(S.dkKey&&hiddenAt&&Date.now()-hiddenAt>LOCK_AFTER)lockNow();
   hiddenAt=0;
 });
-$('dlock').addEventListener('cancel',function(e){e.preventDefault()});
+$('dlock').addEventListener('close',function(){if(!S.dkKey)pendingThen=null});
 function lockHead(){return '<div class="lhead">Jich KM</div>'}
 function showLock(){
   var d=$('dlock');
@@ -777,24 +792,22 @@ function showLock(){
   if(lsGet(LS.sec))renderUnlock();else renderSetup();
   if(!d.open)d.showModal();
 }
+function cancelBtn(){return '<button id="lcancel" style="width:100%;margin-top:10px;background:none;border:0;color:var(--dim);font-weight:400">Cancelar</button>'}
+function wireCancel(){var c=$('lcancel');if(c)c.onclick=function(){pendingThen=null;$('dlock').close()}}
 function renderSetup(){
   $('dlock').innerHTML=lockHead()+
-    '<div class="lsub">Configuración inicial</div>'+
-    '<p class="lmsg">Rellena tus datos y crea tu clave de usuario. Con ella se cifra todo lo que Jich KM guarda en este iPhone.</p>'+
-    '<label class="lbl" for="su">1. Código unidad</label><input id="su" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Normalmente 4 cifras" autocomplete="off">'+
-    '<label class="lbl" for="st">2. TIP</label><input id="st" maxlength="20" placeholder="Tu TIP" autocapitalize="characters" autocomplete="off" spellcheck="false">'+
-    '<label class="lbl" for="sk">3. Clave usuario</label><input id="sk" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password">'+
+    '<div class="lsub">Clave de acceso a VIOGEN</div>'+
+    '<p class="lmsg">Crea la clave para entrar en VIOGEN. Con ella se cifran las fichas, las claves del grupo y lo recibido.</p>'+
+    '<label class="lbl" for="sk">Clave de acceso</label><input id="sk" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password">'+
     '<label class="lbl" for="sk2">Repite la clave</label><input id="sk2" type="password" autocomplete="new-password">'+
-    (CON_FAV?'<label class="lbl" for="sg">4. Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
+    (CON_FAV?'<label class="lbl" for="sg">Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
     '<p class="lmsg small" style="text-align:left;margin-top:4px">Opcional. Con ella se abren solas las fichas que te envíen. Si no la tienes, puedes ponerla o generarla después en Favoritos → Clave.</p>':'')+
     '<div class="warn" id="sw"></div>'+
     '<p class="lmsg small">'+(CON_FAV?'Si olvidas la clave no se podrán recuperar los datos guardados. Haz de vez en cuando una copia de seguridad (Favoritos → Copia).':'Si olvidas la clave, tendrás que volver a rellenar estos datos.')+'</p>'+
-    '<button class="p" id="sgo" style="width:100%">Guardar y entrar</button><div class="sig" style="padding-top:22px">created by Jich</div>';
-  $('su').oninput=function(){this.value=this.value.replace(/\D/g,'')};
+    '<button class="p" id="sgo" style="width:100%">Guardar y entrar</button>'+cancelBtn()+'<div class="sig" style="padding-top:22px">created by Jich</div>';
+  wireCancel();
   $('sgo').onclick=async function(){
-    var u=$('su').value.trim(),t=$('st').value.trim().toUpperCase(),k=$('sk').value,k2=$('sk2').value,w=$('sw');
-    if(!u){w.textContent='Escribe el código de unidad';return}
-    if(!t){w.textContent='Escribe tu TIP';return}
+    var k=$('sk').value,k2=$('sk2').value,w=$('sw');
     if(k.length<MIN_LEN){w.textContent='La clave necesita al menos '+MIN_LEN+' caracteres';return}
     if(k!==k2){w.textContent='Las claves no coinciden';return}
     var gk=null;
@@ -803,12 +816,12 @@ function renderSetup(){
     try{
       var dk=rnd(32);
       S.dk=dk;S.dkKey=await aesKey(dk);
-      S.prof={unidad:u,tip:t};S.keys=gk?[gk]:[];S.favs=[];S.gen=[];
+      S.prof={};S.keys=gk?[gk]:[];S.favs=[];
       await migrateLegacy();
-      await encWrite('prof',S.prof);await encWrite('fav',S.favs);await encWrite('gen',S.gen);await encWrite('keys',S.keys);
+      await encWrite('fav',S.favs);await encWrite('keys',S.keys);
       await writeSec(await wrapDK(dk,k));
       lsSet(LS.fails,'0');lsSet(LS.wait,'0');
-      $('dlock').close();toast('Listo. Tus datos quedan cifrados con tu clave.');afterUnlock();
+      $('dlock').close();toast('Clave creada. VIOGEN queda cifrado con ella.');afterUnlock();
     }catch(e){S.dk=null;S.dkKey=null;lsDel(LS.sec);w.textContent='No se pudo guardar: '+e.message;this.disabled=false}
   };
 }
@@ -821,12 +834,13 @@ function renderUnlock(){
   var num=false;
   readSec().then(function(j){num=!!j.num;var i=$('lk');if(i&&num)i.setAttribute('inputmode','numeric')}).catch(function(){});
   $('dlock').innerHTML=lockHead()+
-    '<p class="lmsg" style="color:var(--fg);font-size:17px">Introduce tu clave de usuario</p>'+
+    '<p class="lmsg" style="color:var(--fg);font-size:17px">Clave de acceso a VIOGEN</p>'+
     '<input id="lk" type="password" autocomplete="current-password" style="text-align:center;font-size:20px">'+
     '<div class="warn" id="lw" style="text-align:center"></div>'+
     '<button class="p" id="lgo" style="width:100%;margin-top:14px">Entrar</button>'+
     '<button id="lforgot" style="width:100%;margin-top:10px;background:none;border:0;color:var(--dim);font-weight:400">He olvidado la clave</button>'+
-    '<div class="sig" style="padding-top:22px">created by Jich</div>';
+    cancelBtn()+'<div class="sig" style="padding-top:22px">created by Jich</div>';
+  wireCancel();
   var go=async function(){
     var w=$('lw'),k=$('lk').value,wait=+(lsGet(LS.wait)||0)-Date.now();
     if(wait>0){w.textContent='Demasiados intentos. Espera '+Math.ceil(wait/1000)+' segundos.';return}
@@ -835,8 +849,8 @@ function renderUnlock(){
     try{
       var j=await readSec(),dk=await unwrapDK(j,k);
       S.dk=dk;S.dkKey=await aesKey(dk);
-      S.favs=await encRead('fav',[]);S.gen=await encRead('gen',[]);S.keys=await encRead('keys',[]);S.prof=await encRead('prof',{});
-      await migrateLegacy();
+      S.favs=await encRead('fav',[]);S.keys=await encRead('keys',[]);S.prof=await encRead('prof',{});
+      await migrateLegacy();await migrateGen();
       lsSet(LS.fails,'0');lsSet(LS.wait,'0');
       $('dlock').close();afterUnlock();
     }catch(e){
@@ -853,21 +867,25 @@ function renderUnlock(){
   $('lgo').onclick=go;
   $('lk').onkeydown=function(e){if(e.key==='Enter')go()};
   $('lforgot').onclick=function(){
-    menu('¿Has olvidado la clave?','La clave no se puede recuperar, porque solo la sabes tú.<br><br>Puedes empezar de cero: se borrarán de este iPhone tus favoritos, las claves del grupo y tus datos. Si tienes una copia de seguridad, después podrás importarla con su contraseña.<br><label class="lbl" for="gconf">Escribe BORRAR para confirmar</label><input id="gconf" autocapitalize="characters" autocomplete="off">',
+    menu('¿Has olvidado la clave?','La clave no se puede recuperar, porque solo la sabes tú.<br><br>Puedes empezar de cero: se borrarán de este iPhone las fichas de VIOGEN y las claves del grupo (los sitios genéricos se quedan). Si tienes una copia de seguridad, después podrás importarla con su contraseña.<br><label class="lbl" for="gconf">Escribe BORRAR para confirmar</label><input id="gconf" autocapitalize="characters" autocomplete="off">',
       [{t:'Borrar todo',c:'bad',f:async function(){
         if(($('gconf').value||'').trim().toUpperCase()!=='BORRAR'){toast('No se ha borrado nada');return}
-        Object.keys(LS).forEach(function(k){lsDel(LS[k])});lsDel(LEGACY);await idbClear();
+        ['sec','fav','gen','keys','prof','fails','wait','warn'].forEach(function(k){lsDel(LS[k])});lsDel(LEGACY);
         $('dgen').close();renderSetup();
       }},{t:'Cancelar'}]);
   };
   setTimeout(function(){try{$('lk').focus()}catch(e){}},300);
 }
+async function migrateGen(){
+  var old=lsGet(LS.gen);if(!old||!S.dkKey)return;
+  try{var a=await encRead('gen',[]),h={};S.gen.forEach(function(x){h[genSig(x)]=1});a.forEach(function(o){if(o&&!h[genSig(o)]){h[genSig(o)]=1;S.gen.push(o)}});await devWrite('gen2',S.gen);lsDel(LS.gen)}catch(e){}
+}
 function afterUnlock(){
   startGeo();
   if(!CON_FAV){pendingLink=null;return}
   renderFavs();
-  var p=pendingLink;pendingLink=null;
-  if(p){openReceived(p);return}
+  var t=pendingThen;pendingThen=null;
+  if(t){t();return}
   keyReminder();
 }
 
@@ -886,7 +904,7 @@ function menu(title,html,btns){
 
 // ---------- remitente ----------
 function senderLine(){var u=S.prof.unidad||'',t=S.prof.tip||'';return (u?'Unidad '+u:'')+(u&&t?' · ':'')+(t?'TIP '+t:'')}
-function signText(text){var s=senderLine();return s?text+'\n\nEnviado por: '+s:text}
+function signText(text){return text} // 1.9.3: no se añade quién envía
 function senderText(o){var f=o&&o.enviadoPor;if(!f)return '';var s=(f.unidad?'Unidad '+f.unidad:'')+(f.unidad&&f.tip?' · ':'')+(f.tip?'TIP '+f.tip:'');return s&&f.fecha?s+' ('+f.fecha+')':s}
 function locationOnly(o){return '📍 Ubicación (Jich KM)\n'+(o.via?o.via+'\n':'')+links(o).replace(/^\n/,'')}
 
@@ -990,10 +1008,7 @@ async function openLink(p,k){
   var plain=await gcmDec(await groupBytes(k),b.subarray(0,12),TE.encode('1.'+p.id+'.'+p.hb),b.subarray(12));
   return JSON.parse(TD.decode(await inflate(plain)));
 }
-function withSender(list){
-  var from={unidad:S.prof.unidad||'',tip:S.prof.tip||'',fecha:nowText()};
-  return list.map(function(o){var c=JSON.parse(JSON.stringify(o));c.enviadoPor=from;return c});
-}
+function withSender(list){return list.map(function(o){var c=JSON.parse(JSON.stringify(o));delete c.enviadoPor;return c})}
 function shareSecure(list){
   if(!list||!list.length){toast('No hay fichas que compartir');return}
   var k=activeKey();
@@ -1123,34 +1138,27 @@ $('fimp').onchange=async function(e){
 
 // ---------- mis datos ----------
 function myData(){
-  menu('👤 Mis datos','Unidad: <b>'+esc(S.prof.unidad||'—')+'</b> · TIP: <b>'+esc(S.prof.tip||'—')+'</b>',[
-    {t:'Cambiar código de unidad y TIP',f:function(){
-      menu('Código de unidad y TIP','<label class="lbl" for="gu">Código unidad</label><input id="gu" inputmode="numeric" maxlength="8" value="'+esc(S.prof.unidad||'')+'"><label class="lbl" for="gt2">TIP</label><input id="gt2" maxlength="20" autocapitalize="characters" autocomplete="off" value="'+esc(S.prof.tip||'')+'"><div class="warn" id="guw"></div>',
-        [{t:'Guardar',c:'p',keep:true,f:function(){
-          var u=$('gu').value.replace(/\D/g,''),t=$('gt2').value.trim().toUpperCase();
-          if(!u||!t){$('guw').textContent='Rellena los dos datos';return}
-          S.prof={unidad:u,tip:t};persist('prof');$('dgen').close();toast('Datos guardados');myData();
-        }},{t:'Cancelar',f:myData}]);
-    }},
-    {t:'Cambiar clave de usuario',f:function(){
-      menu('Cambiar clave de usuario','<label class="lbl" for="gc0">Clave actual</label><input id="gc0" type="password" autocomplete="current-password"><label class="lbl" for="gc1">Clave nueva</label><input id="gc1" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password"><label class="lbl" for="gc2">Repite la clave nueva</label><input id="gc2" type="password" autocomplete="new-password"><div class="warn" id="gcw"></div>',
+  if(!lsGet(LS.sec)){requireViogen(null);return}
+  menu('🔐 Clave de acceso a VIOGEN','',[
+    {t:'Cambiar clave de acceso',f:function(){
+      menu('Cambiar clave de acceso','<label class="lbl" for="gc0">Clave actual</label><input id="gc0" type="password" autocomplete="current-password"><label class="lbl" for="gc1">Clave nueva</label><input id="gc1" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password"><label class="lbl" for="gc2">Repite la clave nueva</label><input id="gc2" type="password" autocomplete="new-password"><div class="warn" id="gcw"></div>',
         [{t:'Cambiar',c:'p',keep:true,f:async function(){
           var o=$('gc0').value,n1=$('gc1').value,n2=$('gc2').value,w=$('gcw');
           if(n1.length<MIN_LEN){w.textContent='La clave nueva necesita al menos '+MIN_LEN+' caracteres';return}
           if(n1!==n2){w.textContent='Las claves nuevas no coinciden';return}
-          try{var dk=await unwrapDK(await readSec(),o);await writeSec(await wrapDK(dk,n1));$('dgen').close();toast('Clave de usuario cambiada')}
+          try{var dk=await unwrapDK(await readSec(),o);await writeSec(await wrapDK(dk,n1));$('dgen').close();toast('Clave de acceso cambiada')}
           catch(e){w.textContent=e&&e.name==='OperationError'?'La clave actual no es correcta':'No se pudo cambiar: '+e.message}
         }},{t:'Cancelar',f:myData}]);
     }},
-    {t:'Bloquear ahora',f:lockNow},
-    {t:'Volver',f:CON_FAV?openFavs:null}]);
+    {t:S.dkKey?'Cerrar VIOGEN ahora':'VIOGEN ya está cerrado',f:function(){lockNow();toast('VIOGEN cerrado')}},
+    {t:'Volver',f:openFavs}]);
 }
-function openFavs(){renderFavs();if(!$('dfav').open)$('dfav').showModal()}
+function openFavs(){renderFavs();if(!S.dkKey||!CON_FAV)setTab('gen');if(!$('dfav').open)$('dfav').showModal()}
 
 // ---------- botones nuevos y cambios en los existentes ----------
-$('fin').onclick=receivePrompt;
-$('fkey').onclick=keyMenu;
-$('fbak').onclick=backupMenu;
+$('fin').onclick=function(){requireViogen(receivePrompt)};
+$('fkey').onclick=function(){requireViogen(keyMenu)};
+$('fbak').onclick=function(){requireViogen(backupMenu)};
 $('fme').onclick=myData;
 var _render=renderFavs;
 renderFavs=function(){_render();$('fkey').textContent='🔑 Clave'+keyBadge()};
@@ -1172,7 +1180,13 @@ shareTarget=function(){
 };
 // enlace abierto directamente en la app (…/jichkm/#1.xxx)
 if(parseLink(location.hash)){pendingLink=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}}
-if(!CON_FAV){$('bfav').textContent='👤 Mis datos';$('bfav').onclick=myData}
+$('bfav').onclick=function(){openFavs()};
+if(!CON_FAV){
+  // versión ligera: Favoritos = solo sitios con nombre y ubicación
+  $('bfav').onclick=function(){openFavs()};
+  document.querySelector('#dfav .tabs').style.display='none';
+  document.querySelector('#dfav .grid2').style.display='none';
+}
 
 // ---------- 1.9.0: DESA de la provincia de Lugo ----------
 // Fuente: Rexistro de Desfibriladores Externos de Galicia (Xunta, datos abertos), noviembre de 2026.
@@ -1227,7 +1241,7 @@ function desaShowAll(quiet){
   if(!quiet){closeAll();if(me)map.setView([me.lat,me.lng],13);else map.fitBounds([[42.46,-7.93],[43.74,-7.02]]);toast('DESA en el mapa (puntos rojos). Toca uno para ver qué es.')}
 }
 function desaHide(){if(desaLayer){map.removeLayer(desaLayer);desaLayer=null}toast('DESA quitados del mapa')}
-$('bdesa').onclick=function(){if(!S.dkKey)return;desaList('')};
+$('bdesa').onclick=function(){desaList('')};
 
 // ---------- 1.9.1: metrónomo RCP (guías ERC 2025: 100-120/min, 5-6 cm) ----------
 var RCP={bpm:110,ctx:null,run:false,m302:false,count:0,cycles:0,start:0,next:0,timer:null,wake:null,pauseUntil:0};
@@ -1356,7 +1370,6 @@ async function getJSON(u){
   finally{clearTimeout(tm)}
 }
 async function showPlace(){
-  if(!S.dkKey)return;
   if(!me){menu('📍 Mi posición',geoDenied?esc(GEO_HELP):'Aún no hay señal GPS. Espera unos segundos, mejor al aire libre, y vuelve a pulsar «Mi pos.».<br><br>Si no llega nunca, revisa en el iPhone: Ajustes → Privacidad y seguridad → Localización → Sitios web de Safari → «Al usar la app».',[{t:'Reintentar',c:'p',f:function(){startGeo();toast('Buscando señal GPS…')}},{t:'Cerrar'}]);return}
   var lat=me.lat,lng=me.lng,acc=Math.round(me.acc||0),when=nowText();
   var rv=roadFix?roadFix.road+' km '+fmtKm(roadFix.km)+(roadFix.onRoad?'':' (a '+meters(roadFix.distM)+')'):'';
@@ -1384,10 +1397,11 @@ function setTab(t){
   if(t==='gen')renderGen();
 }
 $('tgen').onclick=function(){setTab('gen')};
-$('tbio').onclick=function(){setTab('bio')};
+$('tbio').onclick=function(){requireViogen(function(){openFavs();setTab('bio')})};
 function renderGen(){
   var a=S.gen||[];
-  $('gent').textContent='📍 Genéricos ('+a.length+')';
+  $('gent').textContent=(CON_FAV?'📍 Genéricos (':'★ Favoritos (')+a.length+')';
+  $('tbio').textContent=S.dkKey?'★ VIOGEN':'★ VIOGEN 🔒';
   $('gaddt').hidden=!(target&&!target.fav&&!target.gen);
   if(!a.length){$('glist').innerHTML='<div class="empty">Aún no hay sitios. Pulsa «+ Mi posición» para guardar donde estás con un nombre.</div>';return}
   $('glist').innerHTML=a.slice().reverse().map(function(o){
@@ -1398,10 +1412,9 @@ function renderGen(){
 var _renderFavs2=renderFavs;
 renderFavs=function(){_renderFavs2();if($('pgen'))renderGen()};
 function nameGen(o,isNew){
-  menu(isNew?'Guardar sitio genérico':'Cambiar nombre','<label class="lbl" for="gname">Nombre del sitio</label><input id="gname" placeholder="Ej.: Gasolinera del km 12" autocomplete="off" value="'+esc(o.nombre||'')+'"><div class="warn" id="gnw"></div><div style="font-size:12px;color:var(--dim)">📍 '+esc(favPlace(o))+'</div>',
+  menu(isNew?'Guardar sitio':'Cambiar nombre','<label class="lbl" for="gname">Nombre del sitio</label><input id="gname" placeholder="Ej.: Gasolinera del km 12" autocomplete="off" value="'+esc(o.nombre||'')+'"><div class="warn" id="gnw"></div><div style="font-size:12px;color:var(--dim)">📍 '+esc(favPlace(o))+'</div>',
     [{t:'Guardar',c:'p',keep:true,f:function(){
       var n=$('gname').value.trim();if(!n){$('gnw').textContent='Escribe el nombre del sitio';return}
-      if(!S.dkKey){toast('La app está bloqueada');return}
       o.nombre=n;
       if(isNew){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.fecha=nowText();S.gen.push(o)}
       else S.gen=S.gen.map(function(x){return x.id===o.id?o:x});
@@ -1451,7 +1464,13 @@ shareTarget=function(){
   if(f&&f.gen)return {lat:f.lat,lng:f.lng,label:'📍 '+genName(f.gen)+(f.gen.via?'\n'+f.gen.via:'')};
   return _shareTarget2();
 };
-showLock();
+// 1.9.3: se entra directamente. Los genéricos se cargan con la clave del iPhone.
+(async function(){
+  if(!SUB||typeof CompressionStream==='undefined'){showLock();return}
+  try{S.gen=await devRead('gen2',[])}catch(e){S.gen=[]}
+  if($('dfav').open)renderGen();
+  if(pendingLink){var pl=pendingLink;pendingLink=null;requireViogen(function(){openReceived(pl)})}
+})();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
