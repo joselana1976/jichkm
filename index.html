@@ -168,7 +168,7 @@ button.pill{border-radius:24px;font-size:14px}
 <!-- favoritos -->
 <dialog id="dfav">
   <div class="fhead"><h3 id="fhead">★ Favoritos</h3><div id="fstate" class="gsub"></div></div>
-  <div class="tabs"><button id="tgen">📍 Genéricos</button><button id="tbio" class="on">★ VIOGEN</button></div>
+  <div class="tabs"><button id="tgen">📍 Genéricos</button><button id="tbio" class="on">★ Especiales</button></div>
   <div id="pgen" hidden>
     <h3 id="gent">Genéricos</h3>
     <div id="gsub" class="gsub"></div>
@@ -198,12 +198,12 @@ button.pill{border-radius:24px;font-size:14px}
   </div>
   </div>
   <div class="grid2">
-    <div class="sec">VIOGEN</div>
+    <div class="sec">Fichas especiales</div>
     <button id="fin" class="tile" style="--c:#4FA3FF"><span class="ti">📥</span><span class="tt"><b>Abrir ficha recibida</b><small>Enlace cifrado que te han enviado</small></span><span class="tc">›</span></button>
     <button id="fkey" class="tile" style="--c:#F2B035"><span class="ti">🔑</span><span class="tt"><b>Clave del grupo</b><small id=fkeysub>Para compartir fichas cifradas</small></span><span class="tc">›</span></button>
     <div class="sec">Ajustes</div>
-    <button id="fbak" class="tile" style="--c:#2EC4B6"><span class="ti">💾</span><span class="tt"><b>Copia completa</b><small>Fichas VIOGEN, sitios y claves (archivo cifrado)</small></span><span class="tc">›</span></button>
-    <button id="fme" class="tile" style="--c:#9AA9A0"><span class="ti">🔐</span><span class="tt"><b>Clave de acceso a VIOGEN</b><small>Cambiarla o cerrar VIOGEN ahora</small></span><span class="tc">›</span></button>
+    <button id="fbak" class="tile" style="--c:#2EC4B6"><span class="ti">💾</span><span class="tt"><b>Copia completa</b><small>Fichas especiales, sitios y claves (archivo cifrado)</small></span><span class="tc">›</span></button>
+    <button id="fme" class="tile" style="--c:#9AA9A0"><span class="ti">🔐</span><span class="tt"><b>Clave de acceso</b><small>Cambiarla o cerrar las fichas especiales ahora</small></span><span class="tc">›</span></button>
   </div>
   <div class="row" style="padding:14px 0 0">
     <button id="fclose">Cerrar</button>
@@ -219,12 +219,9 @@ button.pill{border-radius:24px;font-size:14px}
   <input id="fpuesto" list="puestos" placeholder="Ej.: Puesto 3, control norte…" autocomplete="off">
   <label class="lbl" for="fnombre">2. Nombre</label>
   <input id="fnombre" placeholder="Nombre y apellidos" autocapitalize="words" autocomplete="off">
-  <label class="lbl" for="fdni">3. DNI / NIE</label>
-  <input id="fdni" placeholder="12345678Z" autocapitalize="characters" autocomplete="off" spellcheck="false">
-  <div class="warn" id="fdniw"></div>
-  <label class="lbl" for="ftel">4. Teléfono</label>
-  <input id="ftel" type="tel" inputmode="tel" placeholder="600 000 000" autocomplete="off">
-  <label class="lbl" for="fevento">5. Evento</label>
+  <label class="lbl" for="fhechos">3. Hechos</label>
+  <textarea id="fhechos" rows="3" placeholder="Qué ha pasado"></textarea>
+  <label class="lbl" for="fevento">4. Evento</label>
   <textarea id="fevento" placeholder="Ej.: accidente, retirada de animal…" style="min-height:70px"></textarea>
   <div class="row" style="padding:12px 0 0">
     <button id="fecancel">Cancelar</button>
@@ -425,7 +422,7 @@ function show(f){
     $('road').textContent='★ '+favTitle(f.fav);
     $('km').textContent=f.fav.road?f.fav.road+' km '+fmtKm(f.fav.km):'Favorito';
     $('dir').innerHTML='&nbsp;';
-    $('sub').textContent=[f.fav.nombre,f.fav.dni?'DNI '+f.fav.dni:'',f.fav.fecha].filter(Boolean).join(' · ');
+    $('sub').textContent=[f.fav.nombre,f.fav.fecha].filter(Boolean).join(' · ');
     return;
   }
   if(f.onRoad===false&&target===null){
@@ -605,7 +602,7 @@ function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/
 function favTitle(o){var t=o.puesto||o.nombre||'(sin puesto)';if(o.puesto&&o.nombre)t+=' · '+o.nombre;if(o.evento)t+=' · '+o.evento;return t}
 function favPlace(o){return o.via||(c6(o.lat)+', '+c6(o.lng))}
 function favText(o){
-  return '★ Favorito Jich KM\nPuesto: '+(o.puesto||'—')+'\nNombre: '+(o.nombre||'—')+'\nDNI: '+(o.dni||'—')+'\nTeléfono: '+(o.telefono||'—')+'\nEvento: '+(o.evento||'—')+
+  return '★ Favorito Jich KM\nPuesto: '+(o.puesto||'—')+'\nNombre: '+(o.nombre||'—')+'\nHechos: '+(o.hechos||'—')+'\nEvento: '+(o.evento||'—')+
     (o.via?'\nLugar: '+o.via:'')+'\nFecha: '+o.fecha+(o.prec?'\nPrecisión: ±'+o.prec+' m':'');
 }
 function dniWarn(d){
@@ -625,7 +622,7 @@ function filtered(a){
 }
 function renderFavs(){
   var a=loadFavs(),ps=puestos(a),list=filtered(a);
-  $('favt').textContent='★ VIOGEN ('+a.length+')';
+  $('favt').textContent='★ Fichas especiales ('+a.length+')';
   $('faddt').hidden=!(target&&!target.fav);
   $('puestos').innerHTML=ps.map(function(p){return '<option value="'+esc(p.name)+'">'}).join('');
   $('fchips').innerHTML=ps.map(function(p,i){return '<button data-i="'+i+'" class="'+(favExact&&norm(favQuery)===norm(p.name)?'on':'')+'">'+esc(p.name)+' ('+p.n+')</button>'}).join('');
@@ -633,7 +630,7 @@ function renderFavs(){
   if(!a.length)$('flist').innerHTML='<div class="empty">Aún no hay favoritos. Pulsa «+ Mi posición» para guardar el sitio donde estás.</div>';
   else if(!list.length)$('flist').innerHTML='<div class="empty">No hay fichas del puesto «'+esc(favQuery)+'».</div>';
   else $('flist').innerHTML=list.map(function(o){
-    return '<button class="fav" data-id="'+esc(o.id)+'"><b>'+esc(o.puesto||'(sin puesto)')+'</b><span>'+esc(o.nombre||'—')+(o.dni?' · DNI '+esc(o.dni):'')+(o.telefono?' · Tel. '+esc(o.telefono):'')+'</span>'+(o.evento?'<span>'+esc(o.evento)+'</span>':'')+'<span>'+esc(favPlace(o))+' · '+esc(o.fecha)+'</span></button>';
+    return '<button class="fav" data-id="'+esc(o.id)+'"><b>'+esc(o.puesto||'(sin puesto)')+'</b><span>'+esc(o.nombre||'—')+'</span>'+(o.hechos?'<span>Hechos: '+esc(o.hechos)+'</span>':'')+(o.evento?'<span>'+esc(o.evento)+'</span>':'')+'<span>'+esc(favPlace(o))+' · '+esc(o.fecha)+'</span></button>';
   }).join('');
   Array.prototype.forEach.call($('flist').querySelectorAll('.fav'),function(b){b.onclick=function(){openItem(b.dataset.id)}});
   var sh=$('fshare');sh.hidden=!(favQuery.trim()&&list.length);sh.textContent='Compartir estas ('+list.length+')';
@@ -662,17 +659,15 @@ function fillEdit(){
   $('fet').textContent=editing.isNew?'Nuevo favorito':'Editar favorito';
   $('fewhere').textContent='Sitio: '+favPlace(o);
   $('fpuesto').value=o.puesto||(editing.isNew&&favExact?favQuery:'');
-  $('fnombre').value=o.nombre||'';$('fdni').value=o.dni||'';$('ftel').value=o.telefono||'';$('fevento').value=o.evento||'';
-  $('fdniw').textContent='';
+  $('fnombre').value=o.nombre||'';$('fhechos').value=o.hechos||'';$('fevento').value=o.evento||'';
   $('dfedit').showModal();
 }
-$('fdni').oninput=function(){$('fdniw').textContent=dniWarn($('fdni').value.toUpperCase().replace(/[\s-]/g,''))};
 $('fecancel').onclick=function(){$('dfedit').close()};
 $('fesave').onclick=function(){
   var o=editing.o;
   o.puesto=$('fpuesto').value.trim();o.nombre=$('fnombre').value.trim();
-  o.dni=$('fdni').value.toUpperCase().replace(/[\s-]/g,'');o.evento=$('fevento').value.trim();o.telefono=$('ftel').value.trim();
-  if(!o.puesto&&!o.nombre&&!o.dni&&!o.telefono&&!o.evento){toast('Rellena al menos un dato');return}
+  o.hechos=$('fhechos').value.trim();o.evento=$('fevento').value.trim();delete o.dni;delete o.telefono;
+  if(!o.puesto&&!o.nombre&&!o.hechos&&!o.evento){toast('Rellena al menos un dato');return}
   var a=loadFavs();
   if(editing.isNew){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.fecha=nowText();a.push(o)}
   else{a=a.map(function(x){return x.id===o.id?o:x})}
@@ -822,8 +817,8 @@ function cancelBtn(){return '<button id="lcancel" style="width:100%;margin-top:1
 function wireCancel(){var c=$('lcancel');if(c)c.onclick=function(){pendingThen=null;$('dlock').close()}}
 function renderSetup(){
   $('dlock').innerHTML=lockHead()+
-    '<div class="lsub">Clave de acceso a VIOGEN</div>'+
-    '<p class="lmsg">Crea la clave para entrar en VIOGEN. Con ella se cifran las fichas, las claves del grupo y lo recibido.</p>'+
+    '<div class="lsub">Clave de acceso a fichas especiales</div>'+
+    '<p class="lmsg">Crea la clave para entrar en las fichas especiales. Con ella se cifran las fichas, las claves del grupo y lo recibido.</p>'+
     '<label class="lbl" for="sk">Clave de acceso</label><input id="sk" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password">'+
     '<label class="lbl" for="sk2">Repite la clave</label><input id="sk2" type="password" autocomplete="new-password">'+
     (CON_FAV?'<label class="lbl" for="sg">Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
@@ -847,7 +842,7 @@ function renderSetup(){
       await encWrite('fav',S.favs);await encWrite('keys',S.keys);
       await writeSec(await wrapDK(dk,k));
       lsSet(LS.fails,'0');lsSet(LS.wait,'0');
-      $('dlock').close();toast('Clave creada. VIOGEN queda cifrado con ella.');afterUnlock();
+      $('dlock').close();toast('Clave creada. Las fichas especiales quedan cifradas con ella.');afterUnlock();
     }catch(e){S.dk=null;S.dkKey=null;lsDel(LS.sec);w.textContent='No se pudo guardar: '+e.message;this.disabled=false}
   };
 }
@@ -860,7 +855,7 @@ function renderUnlock(){
   var num=false;
   readSec().then(function(j){num=!!j.num;var i=$('lk');if(i&&num)i.setAttribute('inputmode','numeric')}).catch(function(){});
   $('dlock').innerHTML=lockHead()+
-    '<p class="lmsg" style="color:var(--fg);font-size:17px">Clave de acceso a VIOGEN</p>'+
+    '<p class="lmsg" style="color:var(--fg);font-size:17px">Clave de acceso a fichas especiales</p>'+
     '<input id="lk" type="password" autocomplete="current-password" style="text-align:center;font-size:20px">'+
     '<div class="warn" id="lw" style="text-align:center"></div>'+
     '<button class="p" id="lgo" style="width:100%;margin-top:14px">Entrar</button>'+
@@ -893,7 +888,7 @@ function renderUnlock(){
   $('lgo').onclick=go;
   $('lk').onkeydown=function(e){if(e.key==='Enter')go()};
   $('lforgot').onclick=function(){
-    menu('¿Has olvidado la clave?','La clave no se puede recuperar, porque solo la sabes tú.<br><br>Puedes empezar de cero: se borrarán de este iPhone las fichas de VIOGEN y las claves del grupo (los sitios genéricos se quedan). Si tienes una copia de seguridad, después podrás importarla con su contraseña.<br><label class="lbl" for="gconf">Escribe BORRAR para confirmar</label><input id="gconf" autocapitalize="characters" autocomplete="off">',
+    menu('¿Has olvidado la clave?','La clave no se puede recuperar, porque solo la sabes tú.<br><br>Puedes empezar de cero: se borrarán de este iPhone las fichas especiales y las claves del grupo (los sitios genéricos se quedan). Si tienes una copia de seguridad, después podrás importarla con su contraseña.<br><label class="lbl" for="gconf">Escribe BORRAR para confirmar</label><input id="gconf" autocapitalize="characters" autocomplete="off">',
       [{t:'Borrar todo',c:'bad',f:async function(){
         if(($('gconf').value||'').trim().toUpperCase()!=='BORRAR'){toast('No se ha borrado nada');return}
         ['sec','fav','gen','keys','prof','fails','wait','warn'].forEach(function(k){lsDel(LS[k])});lsDel(LEGACY);
@@ -1034,7 +1029,7 @@ async function openLink(p,k){
   var plain=await gcmDec(await groupBytes(k),b.subarray(0,12),TE.encode('1.'+p.id+'.'+p.hb),b.subarray(12));
   return JSON.parse(TD.decode(await inflate(plain)));
 }
-function withSender(list){return list.map(function(o){var c=JSON.parse(JSON.stringify(o));delete c.enviadoPor;return c})}
+function withSender(list){return list.map(function(o){var c=JSON.parse(JSON.stringify(o));delete c.enviadoPor;delete c.dni;delete c.telefono;return c})}
 function shareSecure(list){
   if(!list||!list.length){toast('No hay fichas que compartir');return}
   var k=activeKey();
@@ -1067,7 +1062,7 @@ async function openReceived(text){
     var b=[{t:'Introducir clave',c:'p',f:function(){enterKey('',function(){openReceived(text)})}}];
     if(first)b.push({t:'Ver ubicación',f:function(){closeAll();setTarget({lat:first.lat,lng:first.lng,road:'Ficha cifrada',km:0})}});
     b.push({t:'Cerrar'});
-    menu('Ficha cifrada','No tienes la clave del grupo con la que se cifró, así que el puesto, el nombre, el DNI y el evento no se pueden ver.<br><br>Pide la clave a tus compañeros (en persona o por llamada) e introdúcela.'+(first?'<br><br>Ubicación: '+esc(favPlace(first))+(pts.length>1?' (y '+(pts.length-1)+' más)':''):''),b);
+    menu('Ficha cifrada','No tienes la clave del grupo con la que se cifró, así que el puesto, el nombre, los hechos y el evento no se pueden ver.<br><br>Pide la clave a tus compañeros (en persona o por llamada) e introdúcela.'+(first?'<br><br>Ubicación: '+esc(favPlace(first))+(pts.length>1?' (y '+(pts.length-1)+' más)':''):''),b);
     return;
   }
   try{showReceived(await openLink(p,k),p.exp)}
@@ -1084,7 +1079,7 @@ function showReceived(arr,exp){
   var from=arr.length?senderText(arr[0]):'';
   var head=(from?'De: '+esc(from)+'<br>':'')+'Enlace válido hasta '+fmtDateTime(exp);
   var b=arr.map(function(o,i){
-    return {t:'★ '+esc(favTitle(o))+'<small style="display:block;font-weight:400;color:var(--dim)">'+(o.dni?'DNI '+esc(o.dni)+' · ':'')+esc(favPlace(o))+'</small>',f:function(){receivedItem(arr,i,exp)}};
+    return {t:'★ '+esc(favTitle(o))+'<small style="display:block;font-weight:400;color:var(--dim)">'+(o.hechos?esc(o.hechos)+' · ':'')+esc(favPlace(o))+'</small>',f:function(){receivedItem(arr,i,exp)}};
   });
   b.push({t:arr.length===1?'Guardar en favoritos':'Guardar todas',c:'p',f:function(){
     var n=0;arr.forEach(function(o){if(saveReceived(o))n++});
@@ -1119,7 +1114,7 @@ function backupMenu(){
 }
 function exportBackup(){
   if(!S.favs.length&&!S.gen.length&&!S.keys.length){toast('No hay favoritos ni claves que copiar');return}
-  menu('Exportar copia','<label class="lbl" for="gp1">Contraseña de la copia</label><input id="gp1" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><label class="lbl" for="gp2">Repite la contraseña</label><input id="gp2" type="password" autocomplete="new-password"><div class="warn" id="gpw"></div><div style="font-size:12px;color:var(--dim)">La copia ('+S.favs.length+' fichas VIOGEN, '+S.gen.length+' sitios genéricos y '+S.keys.length+' claves) se guarda cifrada. Necesitarás esta contraseña para recuperarla: si la olvidas, la copia no se podrá abrir.</div>',
+  menu('Exportar copia','<label class="lbl" for="gp1">Contraseña de la copia</label><input id="gp1" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><label class="lbl" for="gp2">Repite la contraseña</label><input id="gp2" type="password" autocomplete="new-password"><div class="warn" id="gpw"></div><div style="font-size:12px;color:var(--dim)">La copia ('+S.favs.length+' fichas especiales, '+S.gen.length+' sitios genéricos y '+S.keys.length+' claves) se guarda cifrada. Necesitarás esta contraseña para recuperarla: si la olvidas, la copia no se podrá abrir.</div>',
     [{t:'Crear copia',c:'p',keep:true,f:async function(){
       var a=$('gp1').value,b=$('gp2').value;
       if(a.length<6){$('gpw').textContent='Mínimo 6 caracteres';return}
@@ -1155,7 +1150,7 @@ $('fimp').onchange=async function(e){
           if(gn)persist('gen');
           (root.claves||[]).forEach(function(k){if(k&&k.s&&k.exp&&addKey({s:k.s,exp:k.exp}))kn++});
           renderFavs();
-          menu('Copia importada','Fichas VIOGEN nuevas: '+add+(dup?'<br>Ya las tenías: '+dup:'')+'<br>Sitios genéricos nuevos: '+gn+'<br>Claves nuevas: '+kn+'<br><br>Copia hecha el '+esc(root.fecha||'—')+'.',[{t:'Vale',f:openFavs}]);
+          menu('Copia importada','Fichas especiales nuevas: '+add+(dup?'<br>Ya las tenías: '+dup:'')+'<br>Sitios genéricos nuevos: '+gn+'<br>Claves nuevas: '+kn+'<br><br>Copia hecha el '+esc(root.fecha||'—')+'.',[{t:'Vale',f:openFavs}]);
         }catch(err){$('giw').textContent=err&&err.name==='OperationError'?'Contraseña incorrecta':'La copia está dañada'}
       }},{t:'Cancelar'}]);
   };
@@ -1165,7 +1160,7 @@ $('fimp').onchange=async function(e){
 // ---------- mis datos ----------
 function myData(){
   if(!lsGet(LS.sec)){requireViogen(null);return}
-  menu('🔐 Clave de acceso a VIOGEN','',[
+  menu('🔐 Clave de acceso a fichas especiales','',[
     {t:'Cambiar clave de acceso',f:function(){
       menu('Cambiar clave de acceso','<label class="lbl" for="gc0">Clave actual</label><input id="gc0" type="password" autocomplete="current-password"><label class="lbl" for="gc1">Clave nueva</label><input id="gc1" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password"><label class="lbl" for="gc2">Repite la clave nueva</label><input id="gc2" type="password" autocomplete="new-password"><div class="warn" id="gcw"></div>',
         [{t:'Cambiar',c:'p',keep:true,f:async function(){
@@ -1176,7 +1171,7 @@ function myData(){
           catch(e){w.textContent=e&&e.name==='OperationError'?'La clave actual no es correcta':'No se pudo cambiar: '+e.message}
         }},{t:'Cancelar',f:myData}]);
     }},
-    {t:S.dkKey?'Cerrar VIOGEN ahora':'VIOGEN ya está cerrado',f:function(){lockNow();toast('VIOGEN cerrado')}},
+    {t:S.dkKey?'Cerrar las fichas especiales ahora':'Las fichas especiales ya están cerradas',f:function(){lockNow();toast('Fichas especiales cerradas')}},
     {t:'Volver',f:openFavs}]);
 }
 function openFavs(){renderFavs();if(!S.dkKey||!CON_FAV)setTab('gen');if(!$('dfav').open)$('dfav').showModal()}
@@ -1187,7 +1182,7 @@ $('fkey').onclick=function(){requireViogen(keyMenu)};
 $('fbak').onclick=function(){requireViogen(backupMenu)};
 $('fme').onclick=myData;
 var _render=renderFavs;
-renderFavs=function(){_render();var k=$('fkeysub');if(k)k.textContent='Para compartir fichas cifradas'+(S.dkKey?keyBadge():'');var st=$('fstate');if(st)st.textContent=CON_FAV?(S.dkKey?'VIOGEN abierto 🔓':'VIOGEN cerrado 🔒 · se pide la clave al entrar'):''};
+renderFavs=function(){_render();var k=$('fkeysub');if(k)k.textContent='Para compartir fichas cifradas'+(S.dkKey?keyBadge():'');var st=$('fstate');if(st)st.textContent=CON_FAV?(S.dkKey?'Fichas especiales abiertas 🔓':'Fichas especiales cerradas 🔒 · se pide la clave al entrar'):''};
 $('fshare').onclick=function(){shareSecure(filtered(loadFavs()))};
 $('fish').onclick=function(){var o=getFav(itemId);if(o)shareSecure([o])};
 $('filoc').onclick=function(){var o=getFav(itemId);if(!o)return;via='share';sendText(signText(locationOnly(o)))};
@@ -1208,6 +1203,33 @@ shareTarget=function(){
 if(parseLink(location.hash)){pendingLink=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}}
 $('bfav').onclick=function(){openFavs()};
 if(CON_FAV){var gb=$('gbak');if(gb)gb.querySelector('b').textContent='Copia de los sitios'}
+$('bwz').style.display='none';$('bme').style.gridColumn='span 2'; // 1.9.8: sin botón Waze; «Mi pos.» ocupa su hueco
+// 1.9.8 (especial): banderita de España ondeando arriba a la derecha
+(function(){
+  var cv=document.createElement('canvas'),W=54,H=38,R=window.devicePixelRatio||2;
+  cv.width=W*R;cv.height=H*R;cv.setAttribute('aria-label','Bandera de España');
+  cv.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:'+W+'px;height:'+H+'px;z-index:500;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))';
+  document.body.appendChild(cv);
+  var c=cv.getContext('2d'),t0=performance.now();
+  function band(left,w,y0,y1,amp,ph){var n=24,i,x;c.beginPath();for(i=0;i<=n;i++){x=left+w*i/n;c[i?'lineTo':'moveTo'](x,y0+wv(x-left,w,amp,ph))}for(i=n;i>=0;i--){x=left+w*i/n;c.lineTo(x,y1+wv(x-left,w,amp,ph))}c.closePath()}
+  function wv(x,w,amp,ph){return amp*Math.sin(2*Math.PI*(x/w)*1.1+ph)*(0.35+0.65*x/w)}
+  function draw(now){
+    var ph=(now-t0)/650;c.setTransform(R,0,0,R,0,0);c.clearRect(0,0,W,H);
+    var pw=W*0.05,left=pw+W*0.02,w=W-left-W*0.04,top=H*0.12,h=H*0.70,amp=h*0.06,y1=top+h*0.25,y2=top+h*0.75,y3=top+h;
+    c.fillStyle='#D9D9D9';c.fillRect(0,H*0.04,pw,H*0.94);c.beginPath();c.arc(pw/2,H*0.05,pw*0.9,0,7);c.fill();
+    band(left,w,top,y1,amp,ph);c.fillStyle='#AA151B';c.fill();
+    band(left,w,y1,y2,amp,ph);c.fillStyle='#F1BF00';c.fill();
+    band(left,w,y2,y3,amp,ph);c.fillStyle='#AA151B';c.fill();
+    band(left,w,top,y3,amp,ph);
+    var k=(ph/(2*Math.PI))%1,g=c.createLinearGradient(left-w*k,0,left+w*(2-k),0);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.17,'rgba(0,0,0,.2)');g.addColorStop(.33,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(255,255,255,.22)');g.addColorStop(.67,'rgba(0,0,0,0)');g.addColorStop(.83,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=g;c.fill();
+    var g2=c.createLinearGradient(0,top,0,y3);g2.addColorStop(0,'rgba(255,255,255,.27)');g2.addColorStop(.45,'rgba(255,255,255,0)');g2.addColorStop(1,'rgba(0,0,0,.12)');
+    c.fillStyle=g2;c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=0.8;c.stroke();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
 if(!CON_FAV){
   // versión ligera: Favoritos = solo sitios con nombre y ubicación
   $('bfav').onclick=function(){openFavs()};
@@ -1432,7 +1454,7 @@ function renderGen(){
   var a=S.gen||[];
   $('gent').textContent=(CON_FAV?'📍 Genéricos':'★ Favoritos');
   $('gsub').textContent=a.length?a.length+(a.length===1?' sitio guardado':' sitios guardados')+(me?' · los más cercanos primero':''):'Guarda sitios con un nombre para volver a ellos.';
-  $('tbio').textContent=S.dkKey?'★ VIOGEN':'★ VIOGEN 🔒';
+  $('tbio').textContent=S.dkKey?'★ Especiales':'★ Especiales 🔒';
   $('gaddt').hidden=!(target&&!target.fav&&!target.gen&&!target.desa);
   if(target&&$('gaddtsub'))$('gaddtsub').textContent=(target.road||'')+(target.km!=null&&target.road?' km '+fmtKm(target.km):'');
   if(!a.length){$('glist').innerHTML='<div class="empty">Aún no hay sitios. Pulsa «＋ Mi posición» para guardar donde estás con un nombre.</div>';return}
