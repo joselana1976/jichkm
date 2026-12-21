@@ -132,7 +132,7 @@ button.pill{border-radius:24px;font-size:14px}
 <div class="btns">
   <button id="bgm">Google Maps</button>
   <button id="bam">Apple Maps</button>
-  <button id="bwz">Waze</button>
+  <button id="bwz">MAPS.ME</button>
   <button id="bwa" class="g">WhatsApp</button>
   <button id="bsh">Compartir</button>
   <button id="bme" class="a">Mi pos.</button>
@@ -235,7 +235,7 @@ button.pill{border-radius:24px;font-size:14px}
   <div id="fid" style="font-size:14px;white-space:pre-line;color:var(--dim);margin-bottom:10px"></div>
   <div class="col">
     <button id="fimap" class="p">Ver en el mapa</button>
-    <div class="row" style="padding:0"><button id="figm">Google Maps</button><button id="fiam">Apple Maps</button><button id="fiwz">Waze</button></div>
+    <div class="row" style="padding:0"><button id="figm">Google Maps</button><button id="fiam">Apple Maps</button><button id="fiwz">MAPS.ME</button></div>
     <button id="fish" class="g">Compartir ficha (enlace cifrado)</button>
     <button id="filoc">Compartir solo la ubicación</button>
     <button id="fied">Editar</button>
@@ -524,7 +524,19 @@ function viewPoint(){
 function go(fn){var p=viewPoint();if(!p){toast('Aún no hay ubicación');return}location.href=fn(p)}
 $('bgm').onclick=function(){go(gm)};
 $('bam').onclick=function(){go(am)};
-$('bwz').onclick=function(){go(wz)};
+// 1.9.9: MAPS.ME (la app abre el punto; si no está instalada, se avisa)
+function mme(lat,lng,n){
+  var u='mapswithme://map?v=1&ll='+c6(lat)+','+c6(lng)+'&n='+encodeURIComponent(n||'Jich KM')+'&appname='+encodeURIComponent('Jich KM');
+  var left=false,mark=function(){left=true};
+  window.addEventListener('pagehide',mark,{once:true});window.addEventListener('blur',mark,{once:true});
+  document.addEventListener('visibilitychange',function v(){if(document.hidden){left=true;document.removeEventListener('visibilitychange',v)}});
+  try{location.href=u}catch(e){}
+  setTimeout(function(){if(left||document.hidden)return;
+    menu('MAPS.ME no está instalada','<div style="font-size:14px">Para usar este botón instala la app MAPS.ME desde el App Store.</div>',[
+      {t:'Instalar MAPS.ME',c:'p',f:function(){closeAll();location.href='https://apps.apple.com/app/id510623322'}},
+      {t:'Cerrar',f:function(){closeAll()}}])},1600);
+}
+$('bwz').onclick=function(){var p=viewPoint();if(!p){toast('Aún no hay ubicación');return}mme(p.lat,p.lng,target?'Punto marcado':'Mi posición')};
 
 // ---------- compartir: 1) elegir  2) motivo + fotos
 var via='wa',share=null,photos=[];
@@ -684,7 +696,7 @@ $('fiback').onclick=function(){$('dfitem').close()};
 $('fimap').onclick=function(){var o=getFav(itemId);if(!o)return;$('dfitem').close();$('dfav').close();setTarget({lat:o.lat,lng:o.lng,road:o.road,km:o.km,fav:o})};
 $('figm').onclick=function(){var o=getFav(itemId);if(o)location.href=gm(o)};
 $('fiam').onclick=function(){var o=getFav(itemId);if(o)location.href=am(o)};
-$('fiwz').onclick=function(){var o=getFav(itemId);if(o)location.href=wz(o)};
+$('fiwz').onclick=function(){var o=getFav(itemId);if(o)mme(o.lat,o.lng,o.puesto||o.name||'Jich KM')};
 $('fish').onclick=function(){var o=getFav(itemId);if(!o)return;via='share';sendText(favText(o)+links(o))};
 $('fied').onclick=function(){var o=getFav(itemId);if(!o)return;editing={isNew:false,o:o};fillEdit()};
 $('fidel').onclick=function(){
@@ -1092,7 +1104,7 @@ function receivedItem(arr,i,exp){
   var o=arr[i];
   menu('★ '+esc(o.puesto||'(sin puesto)'),'<div style="white-space:pre-line;font-size:14px">'+esc(favText(o).replace('★ Favorito Jich KM\n',''))+'</div>',[
     {t:'Ver en el mapa',c:'p',f:function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:o.road,km:o.km,fav:o})}},
-    {t:'Google Maps',f:function(){location.href=gm(o)}},{t:'Apple Maps',f:function(){location.href=am(o)}},{t:'Waze',f:function(){location.href=wz(o)}},
+    {t:'Google Maps',f:function(){location.href=gm(o)}},{t:'Apple Maps',f:function(){location.href=am(o)}},{t:'MAPS.ME',f:function(){mme(o.lat,o.lng,o.puesto)}},
     {t:'Guardar en mis favoritos',f:function(){toast(saveReceived(o)?'Guardada en tus favoritos':'Ya estaba en tus favoritos');receivedItem(arr,i,exp)}},
     {t:'Volver',f:function(){showReceived(arr,exp)}}]);
 }
@@ -1203,7 +1215,7 @@ shareTarget=function(){
 if(parseLink(location.hash)){pendingLink=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}}
 $('bfav').onclick=function(){openFavs()};
 if(CON_FAV){var gb=$('gbak');if(gb)gb.querySelector('b').textContent='Copia de los sitios'}
-$('bwz').style.display='none';$('bme').style.gridColumn='span 2'; // 1.9.8: sin botón Waze; «Mi pos.» ocupa su hueco
+// 1.9.9: el hueco de Waze es ahora el botón «MAPS.ME»
 // 1.9.8 (especial): banderita de España ondeando arriba a la derecha
 (function(){
   var cv=document.createElement('canvas'),W=54,H=38,R=window.devicePixelRatio||2;
@@ -1280,7 +1292,7 @@ function desaItem(it,q){
     {t:'Ver en el mapa',c:'p',f:function(){closeAll();if(!desaLayer)desaShowAll(true);setTarget({lat:o.la,lng:o.lo,road:'❤ DESA',km:0,desa:o})}},
     {t:'Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.la)+','+c6(o.lo)+'&travelmode=walking'}},
     {t:'Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+c6(o.la)+','+c6(o.lo)+'&dirflg=w'}},
-    {t:'Ir con Waze',f:function(){location.href=wz(p)}},
+    {t:'Ir con MAPS.ME',f:function(){mme(o.la,o.lo,'DESA '+o.n)}},
     {t:'Compartir ubicación del DESA',f:function(){via='share';sendText(signText('❤ DESA (desfibrilador)\n'+o.n+'\n'+o.m+' (Lugo)\nResponsable: '+o.s+'\nTipo: '+o.t+'\nCoordenadas: '+c6(o.la)+', '+c6(o.lo)+'\nGoogle Maps: '+gm(p)+'\nWaze: '+wz(p)))}},
     {t:'Volver',f:function(){desaList(q)}}]);
 }
@@ -1524,7 +1536,7 @@ function genItem(id){
     tileBtn('🗺','Ver en el mapa','Marca el sitio en el mapa de Jich KM','#2FBF71',function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:'📍 '+genName(o),km:0,gen:o})}),
     tileBtn('🧭','Ir con Google Maps','Navegación hasta el sitio','#4FA3FF',function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.lat)+','+c6(o.lng)}),
     tileBtn('🍎','Ir con Apple Maps','Navegación hasta el sitio','#E8E8E8',function(){location.href='https://maps.apple.com/?daddr='+c6(o.lat)+','+c6(o.lng)}),
-    tileBtn('🚗','Ir con Waze','Navegación hasta el sitio','#33CCFF',function(){location.href=wz(o)}),
+    tileBtn('🗺','Ir con MAPS.ME','Abre el sitio en MAPS.ME (sin conexión)','#1FB58F',function(){mme(o.lat,o.lng,genName(o))}),
     tileBtn('↗','Compartir','Nombre, dirección y enlaces de mapas','#B57BFF',function(){via='share';sendText(genShareText(o))}),
     tileBtn('✏','Cambiar nombre',esc(genName(o)),'#9AA9A0',function(){nameGen(JSON.parse(JSON.stringify(o)),false)}),
     tileBtn('🗑','Borrar','No se puede deshacer','#FF5A5F',function(){
