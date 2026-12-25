@@ -1,6 +1,6 @@
-// Jich KM web 2.0.0 con favoritos — la app se actualiza sola (red primero) y las teselas del mapa se guardan para usarlas sin cobertura
-const SHELL='jichkm-shell-v20',TILES='jichkm-tiles-v1';
-const FILES=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'];
+// Jich KM web 2.1.0 con favoritos — la app se actualiza sola (red primero) y las teselas del mapa se guardan para usarlas sin cobertura
+const SHELL='jichkm-shell-v21',TILES='jichkm-tiles-v1';
+const FILES=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','lugares_lugo.tsv'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('jichkm-shell')&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
