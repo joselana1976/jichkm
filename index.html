@@ -47,8 +47,8 @@ button.desa{color:#FF6B6B}
 button.lug{color:#7FD3FF}
 button.cat{color:#E8C26A}
 .rcbig{font-size:22px;font-weight:800;letter-spacing:.5px;color:#E8C26A;word-break:break-all;margin:4px 0 8px;user-select:all;-webkit-user-select:all}
-#lres button{text-align:left;width:100%;margin:0 0 6px;padding:10px 12px;font-size:15px}
-#lres small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:2px}
+#lres button,#cres button{text-align:left;width:100%;margin:0 0 6px;padding:10px 12px;font-size:15px}
+#lres small,#cres small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:2px}
 #drcp{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 20px) 20px 20px;background:linear-gradient(180deg,#3A0F12,#1A0709 50%,#050A07);color:#fff;text-align:center}
 #drcp::backdrop{background:#050A07}
 .rcph{font-size:24px;font-weight:800}
@@ -138,7 +138,7 @@ button.pill{border-radius:24px;font-size:14px}
   <button id="bgm">Google Maps</button>
   <button id="bam">Apple Maps</button>
   <button id="bwz">MAPS.ME</button>
-  <button id="bwa" class="g">WhatsApp</button>
+  <button id="bwa" class="g">⚖️ Codificado</button>
   <button id="bsh">Compartir</button>
   <button id="bme" class="a">Mi pos.</button>
   <button id="bfav" class="a">★ Favoritos</button>
@@ -569,7 +569,7 @@ function startShare(v){
   if(!me&&!roadFix){toast('Aún no hay ubicación');return}
   $('dchoose').showModal();
 }
-$('bwa').onclick=function(){startShare('wa')};
+$('bwa').onclick=function(){codOpen()}; // 2.3.0: el botón de WhatsApp pasa a ser «Codificado» (WhatsApp sigue en «Compartir»)
 $('bsh').onclick=function(){startShare('share')};
 $('cno').onclick=function(){$('dchoose').close()};
 $('cexact').onclick=function(){var s=shareExact();if(!s){toast('Aún no tengo señal GPS');return}$('dchoose').close();openDlg(s)};
@@ -1727,6 +1727,65 @@ function catPick(){
   $('cpc').onclick=function(e){e.stopPropagation();var c=map.getCenter();catPickEnd();catQuery(c.lat,c.lng,'el centro del mapa')};
   catPickH=function(e){if(catPM)map.removeLayer(catPM);catPM=L.circleMarker(e.latlng,{radius:9,color:'#FFFFFF',weight:3,fillColor:'#E8C26A',fillOpacity:1}).addTo(map);catPickEnd();catQuery(e.latlng.lat,e.latlng.lng,'el punto elegido')};
   map.on('click',catPickH);
+}
+
+// ---------- 2.3.0: Codificado de infracciones de tráfico (fichero ARCI de la DGT) ----------
+// codificado.json va en la app (funciona sin cobertura) y se actualiza solo: con conexión se descarga la copia publicada más nueva.
+var COD=null,CODhay=null,codQ='',codMsg='';
+var COD_NORMA={LSV:'Ley de Tráfico (RDL 6/2015)',CIR:'Reglamento General de Circulación',CON:'Reglamento General de Conductores',VEH:'Reglamento General de Vehículos',SOA:'Seguro obligatorio',SDA:'Seguro de vehículos personales ligeros',EPC:'Escuelas particulares de conductores',CRC:'Centros de reconocimiento de conductores'};
+async function codLoad(){
+  var r=await fetch('codificado.json?h='+Math.floor(Date.now()/3600000));if(!r.ok)throw new Error('http');
+  var fresh=false;try{var d=new Date(r.headers.get('date'));fresh=!isNaN(d)&&Math.abs(Date.now()-d.getTime())<3*3600000}catch(e){}
+  var j=await r.json(),prev='';try{prev=localStorage.getItem('jichkm.codv')||''}catch(e){}
+  var hoy=new Date(),hs=('0'+hoy.getDate()).slice(-2)+'/'+('0'+(hoy.getMonth()+1)).slice(-2)+'/'+hoy.getFullYear();
+  if(fresh){try{localStorage.setItem('jichkm.codchk',hs);localStorage.setItem('jichkm.codv',j.fecha)}catch(e){}
+    codMsg=prev&&j.fecha>prev?'✅ Codificado actualizado ahora a la versión de la DGT del '+j.v+'.':'✓ Es la última versión publicada (comprobado hoy, '+hs+').'}
+  else{var last='';try{last=localStorage.getItem('jichkm.codchk')||''}catch(e){}codMsg='Sin conexión: no se ha podido comprobar si hay versión nueva'+(last?' (última comprobación: '+last+').':'.')}
+  COD=j;CODhay=j.x.map(function(o){return ' '+lnorm([o.c,o.a,o.h,o.ma,o.ob,o.g,o.r].join(' '))+' '});
+}
+function codFecha(){return COD?'📅 Actualizado a '+COD.vig+' (fichero DGT del '+COD.v+')':''}
+function codSearch(q){
+  var nq=lnorm(q);if(!nq)return COD.x.slice();
+  var toks=nq.split(' ').filter(function(t){return t&&!LUG_STOP[t]});if(!toks.length)toks=[nq];
+  var sc=[];
+  for(var i=0;i<COD.x.length;i++){var h=CODhay[i],ok=true;
+    for(var j=0;j<toks.length;j++)if(h.indexOf(' '+toks[j])<0){ok=false;break}
+    if(!ok)continue;
+    var o=COD.x[i],hm=' '+lnorm((o.h||'')+' '+(o.ma||''))+' ',s=0;
+    toks.forEach(function(t){s+=hm.indexOf(' '+t+' ')>=0?6:hm.indexOf(' '+t)>=0?3:h.indexOf(' '+t+' ')>=0?2:1});
+    sc.push([i,s])}
+  sc.sort(function(a,b){return b[1]-a[1]||a[0]-b[0]});
+  return sc.map(function(e){return COD.x[e[0]]});
+}
+function codLabel(o){var h=o.h||'';if(h.length>140)h=h.slice(0,137)+'…';
+  return '<b>'+esc(o.c)+'</b> · '+esc(o.g)+' · '+esc(String(o.m||'').replace(/\s*\(.*\)/,''))+(o.pt?' · '+o.pt+' pt':'')+'<small>'+esc(h)+'</small>'}
+function codDetail(o){
+  var s=(COD_NORMA[o.n]||o.n)+(o.a?', art. '+String(o.a).replace(/^0+/,''):'')+(o.p?', apdo. '+o.p:'')+', opción '+o.o;
+  s+='\n\n'+o.g+' · '+o.m+' · '+(o.pt?o.pt+' puntos':'sin puntos');
+  s+='\n\nHecho:\n'+o.h;if(o.ob)s+='\n\nObservaciones:\n'+o.ob;if(o.co)s+='\n\nComentario DGT:\n'+o.co;
+  if(o.r)s+='\n\nResponsable: '+o.r;if(o.ma)s+='\nMateria: '+o.ma;
+  return s+'\n\n'+codFecha();
+}
+var codShown=[];
+function codRender(){
+  var q=($('cq')||{}).value||'';codQ=q;var box=$('cres'),st=$('cst');if(!box||!COD)return;
+  var r=codSearch(q),lim=Math.min(300,r.length);codShown=r.slice(0,lim);
+  box.innerHTML=codShown.map(function(o,i){return '<button data-i="'+i+'">'+codLabel(o)+'</button>'}).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){codItem(codShown[+b.getAttribute('data-i')])}});
+  st.textContent=!q.trim()?COD.x.length+' infracciones. Escribe una palabra para buscar (todas las palabras deben aparecer).':r.length?r.length+' resultado(s)'+(r.length>lim?' (se muestran '+lim+')':'')+'.':'Nada con «'+q+'». Prueba con otra palabra (ej.: «cinturon», «neumatico», «ITV»).';
+}
+function codOpen(){
+  menu('⚖️ Codificado de infracciones','<div id="cbadge" style="background:#E8C26A;color:#04140B;font-weight:800;font-size:13px;border-radius:10px;padding:6px 10px">Cargando…</div><div id="cupd" style="font-size:12px;color:var(--dim);margin:4px 0 6px"></div><input id="cq" placeholder="Buscar: cinturón, ruedas, móvil, alcohol, 117…" autocomplete="off" value="'+esc(codQ)+'"><div id="cst" style="font-size:12.5px;color:var(--dim);margin:6px 0"></div><div id="cres" style="max-height:50vh;overflow:auto"></div>',[{t:'Cerrar'}]);
+  var inp=$('cq'),tm=null;inp.oninput=function(){clearTimeout(tm);tm=setTimeout(codRender,200)};
+  codLoad().then(function(){if(!$('cq'))return;$('cbadge').textContent=codFecha();$('cupd').textContent=codMsg;codRender()})
+    .catch(function(){var b=$('cbadge');if(b)b.textContent='No se pudo cargar el codificado. Abre la app una vez con conexión.'});
+}
+function codItem(o){
+  var txt=o.c+'\n'+codDetail(o);
+  menu('⚖️ '+esc(o.c),'<div style="white-space:pre-line;font-size:14px;user-select:text;-webkit-user-select:text">'+esc(codDetail(o))+'</div>',[
+    {t:'📋 Copiar',c:'p',keep:true,f:function(){try{navigator.clipboard.writeText(txt).then(function(){toast('Copiado')},function(){toast('No se pudo copiar')})}catch(e){}}},
+    {t:'📤 Compartir',f:function(){via='share';sendText('⚖️ '+txt)}},
+    {t:'Volver',f:codOpen}]);
 }
 function catOpen(){
   var b=[{t:'📍 Finca o inmueble en mi posición',c:'p',f:function(){if(!me){toast('Aún no hay ubicación');startGeo();return}catQuery(me.lat,me.lng,'tu posición')}}];

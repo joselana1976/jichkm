@@ -1,6 +1,6 @@
-// Jich KM web 2.2.3 con favoritos — la app se actualiza sola (red primero); los datos grandes (lugares de España y DESA) se guardan para usarlos sin cobertura
-const SHELL='jichkm-shell-v23',TILES='jichkm-tiles-v1',DATA='jichkm-data-v1';
-const FILES=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','lugares/index.json'];
+// Jich KM web 2.3.0 con favoritos — la app se actualiza sola (red primero); los datos grandes (lugares de España y DESA) se guardan para usarlos sin cobertura
+const SHELL='jichkm-shell-v24',TILES='jichkm-tiles-v1',DATA='jichkm-data-v1';
+const FILES=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','lugares/index.json','codificado.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('jichkm-shell')&&k!==SHELL)||(k.startsWith('jichkm-data')&&k!==DATA)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
