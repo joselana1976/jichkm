@@ -45,6 +45,8 @@ button:disabled{opacity:.45}
 .btns .w2{grid-column:span 2}
 button.desa{color:#FF6B6B}
 button.lug{color:#7FD3FF}
+button.cat{color:#E8C26A}
+.rcbig{font-size:22px;font-weight:800;letter-spacing:.5px;color:#E8C26A;word-break:break-all;margin:4px 0 8px;user-select:all;-webkit-user-select:all}
 #lres button{text-align:left;width:100%;margin:0 0 6px;padding:10px 12px;font-size:15px}
 #lres small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:2px}
 #drcp{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 20px) 20px 20px;background:linear-gradient(180deg,#3A0F12,#1A0709 50%,#050A07);color:#fff;text-align:center}
@@ -142,6 +144,7 @@ button.pill{border-radius:24px;font-size:14px}
   <button id="bfav" class="a">★ Favoritos</button>
   <button id="bdesa" class="desa">❤ DESA</button>
   <button id="blug" class="lug">🔎 Lugares</button>
+  <button id="bcat" class="cat w">🏛 Catastro · referencia catastral de fincas e inmuebles</button>
 </div>
 <div class="sig">created by Jich</div>
 <div id="toast"></div>
@@ -1263,14 +1266,15 @@ if(!CON_FAV){
   document.querySelector('#dfav .grid2').style.display='none';
 }
 
-// ---------- 1.9.0: DESA de la provincia de Lugo ----------
+// ---------- DESA de toda España (2.2.0) ----------
 // Fuente: Rexistro de Desfibriladores Externos de Galicia (Xunta, datos abertos), noviembre de 2026.
-var DESA=[{"n":"Albergue \"Casa Pasarín\"","s":"Axencia de Turismo de Galicia","m":"A Fonsagrada","la":43.1254,"lo":-7.0677,"t":"Albergue de peregrinos"},{"n":"Centro de Atención a Maiores (CAM)","s":"Deputación Provincial de Lugo","m":"A Fonsagrada","la":43.1246,"lo":-7.069,"t":"Administración pública"},{"n":"Residencia-Apartamentos tutelados A Pastoriza (en vestíbulo)","s":"Fundación San Rosendo","m":"A Pastoriza","la":43.3328,"lo":-7.3137,"t":"Residencia de mayores"},{"n":"Campo de fútbol da Pontenova (xunto aos vestiarios)","s":"Concello de a Pontenova","m":"A Pontenova","la":43.3467,"lo":-7.1916,"t":"Otros"},{"n":"Casa da Cultura (planta baja)","s":"Concello de a Pontenova","m":"A Pontenova","la":43.348,"lo":-7.1911,"t":"Otros"},{"n":"Tanatorio Lourido (entrada)","s":"Servicios Funerarios Lourido, SL","m":"A Pontenova","la":43.3556,"lo":-7.1956,"t":"Otros"},{"n":"Vivienda Comunitaria Villaoudrid (entrada principal)","s":"Vivienda Comunitaria Villaoudrid (Entrada Principal)","m":"A Pontenova","la":43.3389,"lo":-7.1887,"t":"Otros"},{"n":"Albergue de Gontán","s":"Axencia de Turismo de Galicia","m":"Abadin","la":43.3677,"lo":-7.4684,"t":"Albergue de peregrinos"},{"n":"Concello de Alfoz (despacho Alcaldía)","s":"Concello de Alfoz","m":"Alfoz","la":43.5283,"lo":-7.4144,"t":"Administración pública"},{"n":"IES Alfoz Valadouro (conserxería)","s":"IES Alfoz Valadouro","m":"Alfoz","la":43.5439,"lo":-7.422,"t":"Centro docente"},{"n":"Albergue de \"O Cádavo\"","s":"Axencia de Turismo de Galicia","m":"Baleira","la":43.0172,"lo":-7.2451,"t":"Albergue de peregrinos"},{"n":"Canteira do Penedo, S.A.","s":"Asociación Galega de Aridos","m":"Baralla","la":42.8813,"lo":-7.2657,"t":"Empresa privada"},{"n":"Excansa","s":"Asociación Galega de Aridos","m":"Baralla","la":42.9168,"lo":-7.285,"t":"Empresa privada"},{"n":"Residencia y Apartamentos Tutelados San Vitorio (despacho médico)","s":"Fundación San Rosendo","m":"Baralla","la":42.8956,"lo":-7.2605,"t":"Otros"},{"n":"Parque bomberos de Barreiros","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Barreiros","la":43.5402,"lo":-7.2511,"t":"Administración pública"},{"n":"Parque bomberos de Barreiros","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Barreiros","la":43.5402,"lo":-7.2511,"t":"Administración pública"},{"n":"Playa de COTO (puesto socorrismo)","s":"Concello de Barreiros","m":"Barreiros","la":43.5633,"lo":-7.2194,"t":"Playa"},{"n":"Praia de Fontela (puesto socorrismo)","s":"Concello de Barreiros","m":"Barreiros","la":43.5613,"lo":-7.1992,"t":"Playa"},{"n":"Sala de Enfermeria","s":"Concello de Barreiros","m":"Barreiros","la":43.5459,"lo":-7.2294,"t":"Instalación deportiva"},{"n":"Hornos San Fiz - Parc. 57-49 - Pol. Ind. Begonte","s":"Grupo Ingapan","m":"Begonte","la":43.1584,"lo":-7.6942,"t":"Empresa privada"},{"n":"Mina LADRA (C.E. Villalba nº 5511)","s":"Grupo Erimsa- Begonte","m":"Begonte","la":43.1736,"lo":-7.7044,"t":"Empresa privada"},{"n":"Pavillón Municipal de Baamonde (corredor acceso a vestiarios)","s":"Concello de Begonte","m":"Begonte","la":43.175,"lo":-7.7538,"t":"Instalación deportiva"},{"n":"Ximnasio Municipal de Begonte","s":"Concello de Begonte","m":"Begonte","la":43.15,"lo":-7.683,"t":"Instalación deportiva"},{"n":"Casa do Concello de Bóveda (vestíbulo)","s":"Concello de Boveda","m":"Boveda","la":42.6236,"lo":-7.4848,"t":"Administración pública"},{"n":"DomusVi Bóveda (sala despacho médico)","s":"Asistencia Integral Personalizada SLU","m":"Boveda","la":42.6307,"lo":-7.48,"t":"Otros"},{"n":"Astilleros Armon Burela","s":"Astilleros Armpn Burela SA","m":"Burela","la":43.6588,"lo":-7.3557,"t":"Empresa privada"},{"n":"Base Salvamento Marítimo de Cruz Roja","s":"Cruz Roja Española","m":"Burela","la":43.6606,"lo":-7.3563,"t":"Cruz Roja"},{"n":"Base de Proteccion Civil","s":"Concello de Burela","m":"Burela","la":43.6605,"lo":-7.3574,"t":"Protección Civil"},{"n":"Casa da Cultura","s":"Concello de Burela","m":"Burela","la":43.6606,"lo":-7.3632,"t":"Otros"},{"n":"Casa do Concello","s":"Concello de Burela","m":"Burela","la":43.6591,"lo":-7.3579,"t":"Otros"},{"n":"Centro Ocupacional Fundación Eu Son (frente al despacho de personal)","s":"Fundación Eu Son","m":"Burela","la":43.6564,"lo":-7.3569,"t":"Otros"},{"n":"Clínica Virxe da Mariña, S.l.","s":"Clinica Virxe da Mariña SL","m":"Burela","la":43.6553,"lo":-7.3574,"t":"Empresa privada"},{"n":"IES Monte Castelo (conserxería)","s":"IES Monte Castelo","m":"Burela","la":43.6511,"lo":-7.3567,"t":"Centro docente"},{"n":"Oficina ABANCA","s":"Abanca Corporación Bancaria","m":"Burela","la":43.6597,"lo":-7.3616,"t":"Empresa privada"},{"n":"Pabellón Polideportivo","s":"Concello de Burela","m":"Burela","la":43.6507,"lo":-7.356,"t":"Instalación deportiva"},{"n":"Porto de Burela (control de accesos)","s":"Prosegur Soluciones Integrales de Seguridad España, SL","m":"Burela","la":43.657,"lo":-7.3477,"t":"Administración pública"},{"n":"Clinica dental El Castro","s":"Clínica Dental el Castro","m":"Carballedo","la":42.5396,"lo":-7.8141,"t":"Empresa privada"},{"n":"AEROCLUB LUGO (caseta da piscina)","s":"Real Aeroclub Lugo","m":"Castro de Rei","la":43.1123,"lo":-7.4607,"t":"Instalación deportiva"},{"n":"Edificio FUDACE (Fundación DAÑO CEREBRAL)","s":"Fundación Daño Cerebral","m":"Castro de Rei","la":43.1906,"lo":-7.4912,"t":"Administración pública"},{"n":"Granxa Gayoso","s":"Deputación Provincial de Lugo","m":"Castro de Rei","la":43.1553,"lo":-7.4877,"t":"Otros"},{"n":"MEGARO FOODS Suministros S.L. (oficinas, primer piso)","s":"Megaro Foods Suministros, S. L.","m":"Castro de Rei","la":43.1397,"lo":-7.5103,"t":"Empresa privada"},{"n":"Residencia San Xoán de Castro de Rei (vestíbulo)","s":"Troncoso Servicios Sociosanitarios, S.l.","m":"Castro de Rei","la":43.2055,"lo":-7.3949,"t":"Otros"},{"n":"Residencia afectados dano cerebral","s":"Cruz Roja Española","m":"Castro de Rei","la":43.1596,"lo":-7.4864,"t":"Cruz Roja"},{"n":"Albergue de Castroverde","s":"Axencia de Turismo de Galicia","m":"Castroverde","la":43.0296,"lo":-7.32,"t":"Albergue de peregrinos"},{"n":"Centro de Atención a Maiores \"O Castro\" (CAM) - na entrada","s":"Deputación Provincial de Lugo","m":"Castroverde","la":43.0302,"lo":-7.3251,"t":"Administración pública"},{"n":"Aluminio Español, S.L. - Departamento de Electrodos (oficina de encargados)","s":"Alcoa (Aluminio Español)","m":"Cervo","la":43.6972,"lo":-7.4641,"t":"Empresa privada"},{"n":"CEIP de Cervi (pasillo frente a sala de profesores)","s":"Colegio Público de Cervo","m":"Cervo","la":43.6716,"lo":-7.413,"t":"Centro docente"},{"n":"Casa do Mar de San Ciprián","s":"Concello de Cervo","m":"Cervo","la":43.694,"lo":-7.4432,"t":"Otros"},{"n":"Centro residencial de la Asociación Saúde Mental \"A Mariña\"","s":"Asociación de Saúde Mental \"a Mariña\"","m":"Cervo","la":43.67,"lo":-7.4083,"t":"Otros"},{"n":"Concello de Cervo","s":"Concello de Cervo","m":"Cervo","la":43.6716,"lo":-7.4109,"t":"Administración pública"},{"n":"Edificio de la Asociación Saúde Mental \"A Mariña\"","s":"Asociación de Saúde Mental \"a Mariña\"","m":"Cervo","la":43.667,"lo":-7.4101,"t":"Otros"},{"n":"Museo Provincial do Mar (entrada)","s":"Deputación Provincial de Lugo","m":"Cervo","la":43.6955,"lo":-7.4418,"t":"Otros"},{"n":"Pabellon Deportes de San Cibrao","s":"Concello de Cervo","m":"Cervo","la":43.6919,"lo":-7.4386,"t":"Instalación deportiva"},{"n":"Piscina Olímpica Municipal de Lieiro","s":"Concello de Cervo","m":"Cervo","la":43.6948,"lo":-7.4585,"t":"Piscina"},{"n":"Centro Ocupacional Asdeme (1ª planta-entrada principal)","s":"Anek S-3, S.l.","m":"Chantada","la":42.6056,"lo":-7.7838,"t":"Otros"},{"n":"Clínica Dental Doctor Otero - Recepción","s":"Doctor Otero, S.l.","m":"Chantada","la":42.6071,"lo":-7.7677,"t":"Empresa privada"},{"n":"Customdrinks (entrada al edificio principal)","s":"Customdrinks, S.l.u.","m":"Chantada","la":42.5868,"lo":-7.7765,"t":"Empresa privada"},{"n":"Delegación de Aira SCG","s":"Aira Sociedad Cooperativa Galega","m":"Chantada","la":42.6223,"lo":-7.7869,"t":"Empresa privada"},{"n":"En la planta baja del centro de trabajo","s":"Citadel SL","m":"Chantada","la":42.6096,"lo":-7.7764,"t":"Hotel / alojamiento"},{"n":"Mirta Properties SL","s":"Mirta Properties SL","m":"Chantada","la":42.6092,"lo":-7.7732,"t":"Hotel / alojamiento"},{"n":"Parque bomberos de Chantada","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Chantada","la":42.5888,"lo":-7.7755,"t":"Administración pública"},{"n":"Residencia DOMUSVI  CHANTADA (En Recepción)","s":"Geriatros S.a.u.","m":"Chantada","la":42.6106,"lo":-7.7665,"t":"Residencia de mayores"},{"n":"Almacén Estrella Galicia (en la entrada)","s":"Hijos de Rivera S. A. U.","m":"Foz","la":43.587,"lo":-7.2903,"t":"Empresa privada"},{"n":"Begasa (1ª planta - sala puesto de trabajo)","s":"Barras Eléctricas Galaico-asturianas, S.a (Begasa)","m":"Foz","la":43.5712,"lo":-7.2561,"t":"Empresa privada"},{"n":"CPR Plurilingüe Martínez Otero (ximnasio)","s":"CPR Plurilingüe Martínez Otero","m":"Foz","la":43.5697,"lo":-7.2575,"t":"Centro docente"},{"n":"Campo de Fútbol Municipal Foz (almacén material)","s":"Concello de Foz","m":"Foz","la":43.5627,"lo":-7.2653,"t":"Instalación deportiva"},{"n":"Centro Social Foz (2ª planta)","s":"Concello de Foz","m":"Foz","la":43.5669,"lo":-7.2551,"t":"Administración pública"},{"n":"Colexio Nosa Señora do Pilar (planta baja, frente a escaleras)","s":"Colexio Nosa Señora do Pilar","m":"Foz","la":43.5688,"lo":-7.26,"t":"Centro docente"},{"n":"EDP Sucursal e España (primera planta)","s":"Edp Sucursal en España, SA","m":"Foz","la":43.6012,"lo":-7.3015,"t":"Empresa privada"},{"n":"IES de Foz","s":"IES Foz","m":"Foz","la":43.5652,"lo":-7.268,"t":"Centro docente"},{"n":"Museo Cenima (entrada)","s":"Concello de Foz","m":"Foz","la":43.5676,"lo":-7.2534,"t":"Administración pública"},{"n":"Pabellón Municipal Foz (acceso a pista)","s":"Concello de Foz","m":"Foz","la":43.5765,"lo":-7.2697,"t":"Instalación deportiva"},{"n":"Quenlla Crossfit, SL","s":"Quenlla Crossfit, SL","m":"Foz","la":43.5862,"lo":-7.2916,"t":"Instalación deportiva"},{"n":"Albergue de \"A Cabana\"","s":"Axencia de Turismo de Galicia","m":"Friol","la":43.0665,"lo":-7.9207,"t":"Albergue de peregrinos"},{"n":"Asociación Familiares Enfermos Alzheimer","s":"Cruz Roja Española","m":"Friol","la":43.0283,"lo":-7.7995,"t":"Cruz Roja"},{"n":"Museo Fortaleza San Paio de Narla","s":"Deputación Provincial de Lugo","m":"Friol","la":43.0024,"lo":-7.8205,"t":"Administración pública"},{"n":"Campo de maniobras y tiro de Parga","s":"Campo de Maniobras y Tiro de Parga","m":"Guitiriz","la":43.2041,"lo":-7.7997,"t":"Otros"},{"n":"Pabellon polideportivo municipal","s":"Concello de Guitiriz","m":"Guitiriz","la":43.1818,"lo":-7.8918,"t":"Instalación deportiva"},{"n":"Albergue de San Román de Retorta","s":"Axencia de Turismo de Galicia","m":"Guntin","la":42.9515,"lo":-7.7465,"t":"Albergue de peregrinos"},{"n":"Canteras de Muro, S.L.","s":"Asociación Galega de Aridos","m":"Lancara","la":42.8527,"lo":-7.4201,"t":"Empresa privada"},{"n":"Albergue de Lourenzá","s":"Axencia de Turismo de Galicia","m":"Lourenza","la":43.4694,"lo":-7.3008,"t":"Albergue de peregrinos"},{"n":"Canteras Isidro Otero, S.L. (Cantera Valiño)","s":"Asociación Galega de Aridos","m":"Lourenza","la":43.4756,"lo":-7.3124,"t":"Empresa privada"},{"n":"ADACE Lugo (Asoc. de Dano Cerebral Adquirido Sobrevido)","s":"Asociación de Dano Cerebral Adquirido Sobrevido Adace Lugo","m":"Lugo","la":43.0161,"lo":-7.5504,"t":"Otros"},{"n":"ASPANAIS (entrada)","s":"Aspnais - Asociación de Padres o Tutores de Personas con Discapacidad Intelectual de Lugo","m":"Lugo","la":43.008,"lo":-7.5601,"t":"Otros"},{"n":"Acuartelamiento Guardia Civil Lugo(planta baja - pasillo monitores)","s":"Comandancia Guardia Civil Lugo","m":"Lugo","la":43.0067,"lo":-7.5541,"t":"Otros"},{"n":"Albergue de Lugo","s":"Axencia de Turismo de Galicia","m":"Lugo","la":43.011,"lo":-7.554,"t":"Albergue de peregrinos"},{"n":"Almacén BIDAFARMA LUGO","s":"Bidafarma Cooperativa Farmacéutica","m":"Lugo","la":43.0322,"lo":-7.5336,"t":"Empresa privada"},{"n":"Almacén Estrella Galicia (en la entrada)","s":"Hijos de Rivera S. A. U.","m":"Lugo","la":43.0518,"lo":-7.5621,"t":"Empresa privada"},{"n":"Alta Cocina - Rua dos Carpinteiros","s":"Grupo Ingapan","m":"Lugo","la":43.0483,"lo":-7.5704,"t":"Empresa privada"},{"n":"Arenal Perfumerias S.L. (ALMACÉN)","s":"Arenal Perfumerias S.l.u.","m":"Lugo","la":43.0447,"lo":-7.5631,"t":"Empresa privada"},{"n":"Arenal Perfumerias S.L. (CAMIÑO)","s":"Arenal Perfumerias S.l.u.","m":"Lugo","la":43.0146,"lo":-7.5611,"t":"Empresa privada"},{"n":"Arenal Perfumerias S.L. (CASH OUTLET)","s":"Arenal Perfumerias S.l.u.","m":"Lugo","la":43.0481,"lo":-7.568,"t":"Empresa privada"},{"n":"Arenal Perfumerias S.L.(PALLARES)","s":"Arenal Perfumerias S.l.u.","m":"Lugo","la":43.0112,"lo":-7.5528,"t":"Empresa privada"},{"n":"Arenal Perfumerias S.L.(RONDA MURALLA)","s":"Arenal Perfumerias S.l.u.","m":"Lugo","la":43.0112,"lo":-7.5528,"t":"Empresa privada"},{"n":"Arquivo Provincial","s":"Deputación Provincial de Lugo","m":"Lugo","la":42.9885,"lo":-7.5362,"t":"Administración pública"},{"n":"Balneario y Termas de Lugo","s":"Balneario y Termas de Lugo S. L.","m":"Lugo","la":43.0012,"lo":-7.5608,"t":"Empresa privada"},{"n":"Begasa (1ª planta - sala de puestos de trabajo)","s":"Barras Eléctricas Galaico-asturianas, S.a (Begasa)","m":"Lugo","la":43.0366,"lo":-7.5554,"t":"Empresa privada"},{"n":"Biblioteca Intercentros* + Vicexerencia - UXA + CACTUS (Vestibulo da conserxería)","s":"USC (Campus Lugo)","m":"Lugo","la":42.9924,"lo":-7.5458,"t":"Centro docente"},{"n":"Bricomart","s":"Bricolaje Bricoman, SLU Lugo","m":"Lugo","la":43.0363,"lo":-7.5496,"t":"Empresa privada"},{"n":"CALFENSA proyectos S.L.","s":"Cruz Roja Española","m":"Lugo","la":42.9538,"lo":-7.4972,"t":"Empresa privada"},{"n":"CAMPUS DE LUGO: Facultade de Veterinaria (Vestibulo da conserxería)","s":"Universidade de Santiago de Compostela (USC)","m":"Lugo","la":42.9949,"lo":-7.5463,"t":"Centro docente"},{"n":"CIFP POLITECNICO LUGO (Vestíbulo de entrada)","s":"CIFP Politecnico Lugo","m":"Lugo","la":43.005,"lo":-7.5582,"t":"Administración pública"},{"n":"CONCELLO LUGO - Ascensor Fontiñas (tótem)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0086,"lo":-7.5484,"t":"Otros"},{"n":"CONCELLO LUGO - Auditorio Municipal Gustavo Freire (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0228,"lo":-7.5615,"t":"Administración pública"},{"n":"CONCELLO LUGO - Biblioteca Pública (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0045,"lo":-7.5536,"t":"Administración pública"},{"n":"CONCELLO LUGO - Bomberos (sala de guardia)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0331,"lo":-7.5723,"t":"Administración pública"},{"n":"CONCELLO LUGO - Campo de Fútbol Luis López Gorgoso (vestuario árbitro 2)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0254,"lo":-7.5602,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Campo de Fútbol Polvorín (oficina conserjería)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0021,"lo":-7.549,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Campo de fútbol de A Cheda (vestuario)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0044,"lo":-7.5718,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Casa Clara Campoamor (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0269,"lo":-7.5603,"t":"Administración pública"},{"n":"CONCELLO LUGO - Casa Consistorial (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.01,"lo":-7.5557,"t":"Administración pública"},{"n":"CONCELLO LUGO - Casa da Muller (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.022,"lo":-7.5639,"t":"Administración pública"},{"n":"CONCELLO LUGO - Casa da Xuventude (recepción)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9989,"lo":-7.5449,"t":"Administración pública"},{"n":"CONCELLO LUGO - Casa das Linguas","s":"Anek S-3, S.l.","m":"Lugo","la":42.9952,"lo":-7.5493,"t":"Administración pública"},{"n":"CONCELLO LUGO - Cento Social Benade","s":"Anek S-3, S.l.","m":"Lugo","la":43.0688,"lo":-7.5165,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro Cultural O Vello Cárcere (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0083,"lo":-7.5546,"t":"Otros"},{"n":"CONCELLO LUGO - Centro Dinamización Social Santa María de Bóveda","s":"Anek S-3, S.l.","m":"Lugo","la":42.9968,"lo":-7.4898,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro Social Díaz Castro (recepción)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0178,"lo":-7.572,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro Social Lamas de Prado (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.022,"lo":-7.5639,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro Social O Burgo","s":"Anek S-3, S.l.","m":"Lugo","la":42.969,"lo":-7.6461,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro Social Sagrado Corazón (recepción)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0175,"lo":-7.5504,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro Social San Pedro Nebuliña","s":"Anek S-3, S.l.","m":"Lugo","la":42.9623,"lo":-7.7172,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Convivencia Fingoi (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9985,"lo":-7.5545,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Convivencia Maruja Mallo (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.011,"lo":-7.5503,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Convivencia María Balteira (entrada)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0256,"lo":-7.5701,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Convivencia Uxío Novoneyra (pasillo segunda planta)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0121,"lo":-7.5584,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Convivencia a Milagrosa (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0228,"lo":-7.5639,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Dinamización de Rubiás","s":"Anek S-3, S.l.","m":"Lugo","la":43.0621,"lo":-7.499,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Dinamización de Santiago de Saa","s":"Anek S-3, S.l.","m":"Lugo","la":42.9417,"lo":-7.5726,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Empresas e Innovación CEI Nodus (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0323,"lo":-7.5724,"t":"Administración pública"},{"n":"CONCELLO LUGO - Centro de Servicios Municipales (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0085,"lo":-7.5561,"t":"Otros"},{"n":"CONCELLO LUGO - Centro de dinamización social de Calde","s":"Anek S-3, S.l.","m":"Lugo","la":42.9533,"lo":-7.6189,"t":"Administración pública"},{"n":"CONCELLO LUGO - Complejo Municipal Daniel Cordido (conserjería)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0251,"lo":-7.5702,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Deportivo As Pedreiras","s":"Anek S-3, S.l.","m":"Lugo","la":42.9916,"lo":-7.5437,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Fonte dos Ranchos (tótem)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0121,"lo":-7.5664,"t":"Otros"},{"n":"CONCELLO LUGO - Hogar del transeúnte (planta baja)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0101,"lo":-7.5632,"t":"Administración pública"},{"n":"CONCELLO LUGO - IES Leiras Pulpeiro (entrada - pasillo derecha)","s":"Anek S-3, S.l.","m":"Lugo","la":43.013,"lo":-7.5738,"t":"Centro docente"},{"n":"CONCELLO LUGO - Local Social Bosende","s":"Anek S-3, S.l.","m":"Lugo","la":42.9941,"lo":-7.5256,"t":"Administración pública"},{"n":"CONCELLO LUGO - Local Social Pias","s":"Anek S-3, S.l.","m":"Lugo","la":43.0621,"lo":-7.5642,"t":"Administración pública"},{"n":"CONCELLO LUGO - Mercado Quiroga Ballesteros","s":"Anek S-3, S.l.","m":"Lugo","la":43.0119,"lo":-7.5579,"t":"Administración pública"},{"n":"CONCELLO LUGO - Museo Interactivo Historia de Lugo (entrada junto botiquín)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0237,"lo":-7.5604,"t":"Administración pública"},{"n":"CONCELLO LUGO - Oficina de Turismo (pasillo aseos)","s":"Anek S-3, S.l.","m":"Lugo","la":43.01,"lo":-7.5585,"t":"Administración pública"},{"n":"CONCELLO LUGO - Parque Rosalía de Castro (Totem entrada Parque)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0064,"lo":-7.5595,"t":"Otros"},{"n":"CONCELLO LUGO - Pista de atletismo Gregorio Pérez (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9909,"lo":-7.5429,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Policía Local (entrada oficinas)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9997,"lo":-7.543,"t":"Otros"},{"n":"CONCELLO LUGO - Policía Local (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9996,"lo":-7.5429,"t":"Administración pública"},{"n":"CONCELLO LUGO - Polideportivo El Palomar (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0041,"lo":-7.5728,"t":"Instalación deportiva"},{"n":"CONCELLO LUGO - Ponte Vella (totem)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0025,"lo":-7.5637,"t":"Otros"},{"n":"CONCELLO LUGO - Praza do Castiñeiro (totem entrada parque)","s":"Anek S-3, S.l.","m":"Lugo","la":43.017,"lo":-7.5706,"t":"Otros"},{"n":"CONCELLO LUGO - Protección Civil","s":"Anek S-3, S.l.","m":"Lugo","la":42.9941,"lo":-7.5256,"t":"Protección Civil"},{"n":"CONCELLO LUGO - Protección Civil","s":"Anek S-3, S.l.","m":"Lugo","la":42.9996,"lo":-7.543,"t":"Protección Civil"},{"n":"CONCELLO LUGO - Protección Civil (oficina)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9997,"lo":-7.5429,"t":"Protección Civil"},{"n":"CONCELLO LUGO - Sala de Exposiciones Porta Miña (recepción)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0098,"lo":-7.5609,"t":"Administración pública"},{"n":"CONCELLO LUGO - Tótem Estación de Tren (entrada principal)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0149,"lo":-7.5519,"t":"Administración pública"},{"n":"CUALTIS S.L.U. (sala de espera)","s":"Cualtis S. L. U.","m":"Lugo","la":42.9959,"lo":-7.5494,"t":"Empresa privada"},{"n":"Campo O Ceao-José Carballido Cerceda (Vestuarios)","s":"Club Deportivo Lugo SA Deportiva","m":"Lugo","la":43.0035,"lo":-7.5704,"t":"Instalación deportiva"},{"n":"Ceao 1 - Laboratorio Planta baja","s":"Grupo Ingapan","m":"Lugo","la":43.0483,"lo":-7.5704,"t":"Empresa privada"},{"n":"Ceao 2 - Pl.baja Oficina Camaristas","s":"Grupo Ingapan","m":"Lugo","la":43.0483,"lo":-7.5704,"t":"Empresa privada"},{"n":"Centro Asistencial Maz Lugo  (en la SALA DE CURAS)","s":"Mutua Maz Matepss Nº 11","m":"Lugo","la":43.0073,"lo":-7.5531,"t":"Empresa privada"},{"n":"Centro Médico Adeslas Lugo (planta 0, consulta enfermería, sbre carro de paradas)","s":"Asunción Josefa Yañez Lopez","m":"Lugo","la":43.0078,"lo":-7.5527,"t":"Empresa privada"},{"n":"Centro Social O Castro de Coeses","s":"Anek S-3, S.l.","m":"Lugo","la":42.9469,"lo":-7.5304,"t":"Administración pública"},{"n":"Centro Social de San Xoan del Campo","s":"Anek S-3, S.l.","m":"Lugo","la":42.923,"lo":-7.5734,"t":"Otros"},{"n":"Centro comercial as Termas (en puesto de control de seguridad)","s":"Securitas Seguridad España SLU","m":"Lugo","la":43.0376,"lo":-7.5683,"t":"Empresa privada"},{"n":"Centro de Día de Alzheimer Afalu (recepción)","s":"Asociación de Familiares de Enfermos de Alzheimer e Outras Demencias (Afalu)","m":"Lugo","la":43.0182,"lo":-7.5713,"t":"Otros"},{"n":"Centro deportivo BeOne Lugo (cerca recepción)","s":"Serviocio Beone Lugo, SL","m":"Lugo","la":43.0012,"lo":-7.5524,"t":"Instalación deportiva"},{"n":"Clinica Concepción Arenal","s":"Clinica Medica Concepcion Arenal","m":"Lugo","la":43.0153,"lo":-7.56,"t":"Empresa privada"},{"n":"Clinica Dental Arias López","s":"Gema Arias López","m":"Lugo","la":43.0065,"lo":-7.5512,"t":"Empresa privada"},{"n":"Clinica de Fisioterapia Roberto Cordeiro","s":"Clinica de Fisioterapia Roberto Cordeiro","m":"Lugo","la":43.0453,"lo":-7.5694,"t":"Empresa privada"},{"n":"Club Fluvial de Lugo","s":"Club Fluvial de Lugo","m":"Lugo","la":43.0008,"lo":-7.5699,"t":"Piscina"},{"n":"Club Fluvial de Lugo 01","s":"Club Fluvial de Lugo","m":"Lugo","la":43.0006,"lo":-7.5695,"t":"Otros"},{"n":"Club Kung Fu Lugo","s":"Kung Fu Lugo","m":"Lugo","la":43.0196,"lo":-7.5668,"t":"Empresa privada"},{"n":"Club Star Dance (al final pasillo entrada)","s":"Club Star Dance","m":"Lugo","la":43.0273,"lo":-7.5698,"t":"Instalación deportiva"},{"n":"Clínica Dental Dra. María","s":"Clínica Dental Dra. María","m":"Lugo","la":43.0154,"lo":-7.5643,"t":"Empresa privada"},{"n":"Clínica Dental Mosquera Otero - Armario de entrada pasado el despacho","s":"Clínica Dental Mosquera Otero, S.l.","m":"Lugo","la":43.0185,"lo":-7.5673,"t":"Empresa privada"},{"n":"Clínica GAIAS (en sala de Resonancia Magnética)","s":"Gerosalud S. L.","m":"Lugo","la":43.0124,"lo":-7.5584,"t":"Empresa privada"},{"n":"Clínica dental GARCÍA RIELO","s":"Clínica Dental García Rielo","m":"Lugo","la":43.013,"lo":-7.5602,"t":"Empresa privada"},{"n":"Clínica dental Millenium Sanitas","s":"Cardiosos Global Protection S. L.","m":"Lugo","la":43.0114,"lo":-7.558,"t":"Empresa privada"},{"n":"Cogami - Recepción entrada principal","s":"Cogami (Confederación Gallega de Persoas con Discapacidade)","m":"Lugo","la":42.9963,"lo":-7.5467,"t":"Otros"},{"n":"Colegio Diocesano San Lorenzo (en salida ppal. al patio desde edificio-inmediaciones campo fútbol)","s":"Seminario Menor del Sacratísimo Corazón de Jesús y la Inmaculada Virgen María","m":"Lugo","la":43.0071,"lo":-7.5549,"t":"Centro docente"},{"n":"Colegio Maristas La Inmaculada (conserjeria)","s":"Sanitaria Lucense de Transportes, S.l. (Salutrans)","m":"Lugo","la":43.008,"lo":-7.5552,"t":"Centro docente"},{"n":"Colegio María Auxiliadora (Salesianas) - en portería","s":"Colegio María Auxiliadora (Salesianas Lugo)","m":"Lugo","la":43.0028,"lo":-7.5522,"t":"Centro docente"},{"n":"Colegio Plurilingüe Divina Pastora (conserjeria)","s":"Colegio Salesianos-divina Pastora","m":"Lugo","la":43.0193,"lo":-7.5649,"t":"Centro docente"},{"n":"Colegio oficial de médicos","s":"Colegio Médico de Lugo","m":"Lugo","la":43.0118,"lo":-7.5618,"t":"Otros"},{"n":"Colexio Padres Franciscanos (primer piso)","s":"Colexio Padres Franciscanos","m":"Lugo","la":43.009,"lo":-7.5562,"t":"Centro docente"},{"n":"Comandancia GUARDIA CIVIL (hall principal)","s":"Comandancia Guardia Civil Lugo","m":"Lugo","la":43.0066,"lo":-7.5538,"t":"Otros"},{"n":"Comisaria Provincial de Lugo de Policia Nacional (Planta Baja a la derecha)","s":"Comisaria Policia Nacional de Lugo","m":"Lugo","la":43.0113,"lo":-7.5635,"t":"Administración pública"},{"n":"DITRAM (sala espera taller)","s":"Ditram Automoción S. L. U.","m":"Lugo","la":43.0349,"lo":-7.5324,"t":"Empresa privada"},{"n":"Dachser Spain, SA (entrada almacén)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0514,"lo":-7.5651,"t":"Empresa privada"},{"n":"Decathlon Lugo","s":"Decathlon España SAU","m":"Lugo","la":43.0373,"lo":-7.5528,"t":"Empresa privada"},{"n":"Delegación Agencia Tributaria Lugo (vestíbulo principal-junto escaleras)","s":"Instituto de Cardioprotección, S.l.","m":"Lugo","la":43.0105,"lo":-7.5558,"t":"Administración pública"},{"n":"Delegación Provincial de Economía y Hacienda","s":"Seyvi Seguridad S. L.","m":"Lugo","la":43.0122,"lo":-7.5554,"t":"Administración pública"},{"n":"Diario El Progreso","s":"Cruz Roja Española","m":"Lugo","la":43.0069,"lo":-7.5582,"t":"Empresa privada"},{"n":"Dirección Provincipal del SEPE (en recepción)","s":"Rojo Medical Export S. L.","m":"Lugo","la":43.0016,"lo":-7.5478,"t":"Administración pública"},{"n":"Don Leon Bakery - Fua Torneiros s/n","s":"Grupo Ingapan","m":"Lugo","la":42.9953,"lo":-7.5555,"t":"Empresa privada"},{"n":"Down Lugo","s":"Federación Down Galicia","m":"Lugo","la":43.0145,"lo":-7.5526,"t":"Otros"},{"n":"Edificio Administrativo Lugo Xunta (acceso edificio)","s":"Xunta de Galicia","m":"Lugo","la":43.0086,"lo":-7.5593,"t":"Administración pública"},{"n":"Edificio Intercentros (Servizo Vixilancia Saude)","s":"USC (Campus Lugo)","m":"Lugo","la":42.9941,"lo":-7.5472,"t":"Otros"},{"n":"Edificio da Deputación Provincial LUGO","s":"Deputación Provincial de Lugo","m":"Lugo","la":43.013,"lo":-7.5567,"t":"Administración pública"},{"n":"Edificio da Xefatura Territorial Consellería de Sanidades (conserxería)","s":"Xefatura Territorial da Consellería de Sanidade","m":"Lugo","la":43.012,"lo":-7.5607,"t":"Administración pública"},{"n":"Entrada edificio principal","s":"Deputación Provincial de Lugo","m":"Lugo","la":43.013,"lo":-7.5567,"t":"Otros"},{"n":"Escola Oficial de Idiomas de Lugo","s":"Escola Oficial de Idiomas de Lugo","m":"Lugo","la":42.9998,"lo":-7.5456,"t":"Centro docente"},{"n":"Escola PoliTécnica Superior (Vestibulo da conserxería)","s":"USC (Campus Lugo)","m":"Lugo","la":42.9944,"lo":-7.5447,"t":"Centro docente"},{"n":"Escola de Arte e Superior de Deseño Ramón Falcón (junto a Secretaría)","s":"Escola de Arte e Superior de Deseño Ramón Falcón","m":"Lugo","la":42.9984,"lo":-7.5427,"t":"Centro docente"},{"n":"Escola de Imaxe e Son de Lugo (pasillo despacho dirección)","s":"Deputación Provincial de Lugo","m":"Lugo","la":43.007,"lo":-7.5607,"t":"Centro docente"},{"n":"Espacio  + 60 Lugo","s":"Fundación Galicia Obra Social Abanca","m":"Lugo","la":43.0123,"lo":-7.5578,"t":"Empresa privada"},{"n":"Estadio Anxo Carro","s":"Cruz Roja Española","m":"Lugo","la":43.0032,"lo":-7.571,"t":"Cruz Roja"},{"n":"Estadio Ángel Carro (Equipo móvil: se desplaza con el equio Genuine)","s":"Club Deportivo Lugo SA Deportiva","m":"Lugo","la":43.0036,"lo":-7.5706,"t":"Instalación deportiva"},{"n":"Estadio Ángel Carro (Equipo móvil: se desplaza con el equipo femenino)","s":"Club Deportivo Lugo SA Deportiva","m":"Lugo","la":43.0036,"lo":-7.5706,"t":"Instalación deportiva"},{"n":"Estadio Ángel Carro (Equipo móvil: se desplaza con el primer equipo)","s":"Club Deportivo Lugo SA Deportiva","m":"Lugo","la":43.0036,"lo":-7.5706,"t":"Instalación deportiva"},{"n":"Facultade de Administración e Dirección de Empresas (Vestibulo da conserxería)","s":"USC (Campus Lugo)","m":"Lugo","la":42.9916,"lo":-7.5491,"t":"Centro docente"},{"n":"Facultade de Ciencias (Conserxería)","s":"USC (Campus Lugo)","m":"Lugo","la":42.9916,"lo":-7.5491,"t":"Centro docente"},{"n":"Facultade de Formación do Profesorado (Vestibulo da conserxería)","s":"USC (Campus Lugo)","m":"Lugo","la":43.0052,"lo":-7.5555,"t":"Centro docente"},{"n":"Facultade de Humanidades (Vestibulo da conserxería)","s":"USC (Campus Lugo)","m":"Lugo","la":42.9924,"lo":-7.543,"t":"Centro docente"},{"n":"Federación Galega de Baloncesto - Delegación Lugo","s":"Federación Galega de Baloncesto","m":"Lugo","la":43.025,"lo":-7.56,"t":"Otros"},{"n":"Fundación Laboral Construcción (oficinas)","s":"Fundación Laboral Construcción","m":"Lugo","la":42.9846,"lo":-7.5901,"t":"Empresa privada"},{"n":"Fundación TIC","s":"Deputación Provincial de Lugo","m":"Lugo","la":43.0345,"lo":-7.5713,"t":"Administración pública"},{"n":"Galmán Lugo","s":"Cruz Roja Española","m":"Lugo","la":43.0398,"lo":-7.573,"t":"Empresa privada"},{"n":"Grupo Bascuas 2008, S.L.","s":"Asociación Galega de Aridos","m":"Lugo","la":43.0145,"lo":-7.4433,"t":"Empresa privada"},{"n":"Hall de Entrada Sepe","s":"Dirección Provincial Sepe (Lugo)","m":"Lugo","la":43.0013,"lo":-7.548,"t":"Otros"},{"n":"Hospital Veterinario Universitario \"Rof Codina\" (en recepción)","s":"Fundación Rof Codina","m":"Lugo","la":42.9927,"lo":-7.5496,"t":"Centro docente"},{"n":"ISSGA LUGO (Hall de entrada)","s":"Issga Lugo","m":"Lugo","la":43.0022,"lo":-7.5547,"t":"Otros"},{"n":"Instituto Lucense de Implantología Oral, S.L","s":"Instituto Lucense de Implantología Oral, SL","m":"Lugo","la":43.0008,"lo":-7.5425,"t":"Administración pública"},{"n":"Museo Provincial","s":"Deputación Provincial de Lugo","m":"Lugo","la":43.0114,"lo":-7.561,"t":"Administración pública"},{"n":"NOVAFRIGSA SA (Pasillo acceso a planta desde aparcamiento o desde industria)","s":"Novafrigsa SA","m":"Lugo","la":42.9642,"lo":-7.5326,"t":"Empresa privada"},{"n":"Oficina de Punto limpio (concello de Lugo)","s":"Anek S-3, S.l.","m":"Lugo","la":43.0476,"lo":-7.5587,"t":"Administración pública"},{"n":"Oficinas Centrales Grupo Monbus Lugo","s":"Empresa Monforte SA","m":"Lugo","la":42.9909,"lo":-7.5816,"t":"Administración pública"},{"n":"Parque de Bomberos","s":"Concello de Lugo","m":"Lugo","la":43.0326,"lo":-7.5726,"t":"Otros"},{"n":"Pazo provincial dos Deportes","s":"Deputación Provincial de Lugo","m":"Lugo","la":42.9911,"lo":-7.5475,"t":"Instalación deportiva"},{"n":"Policía Local","s":"Concello de Lugo Dup","m":"Lugo","la":42.9995,"lo":-7.5429,"t":"Otros"},{"n":"Prebetong Lugo SA","s":"Anek S-3, S.l.","m":"Lugo","la":43.0033,"lo":-7.4773,"t":"Empresa privada"},{"n":"Prebetong Áridos, S.L.U. (Cantera Bertita)","s":"Asociación Galega de Aridos","m":"Lugo","la":43.0031,"lo":-7.4774,"t":"Empresa privada"},{"n":"Prointec S. L.","s":"Proitec Gestion S. L.","m":"Lugo","la":43.0194,"lo":-7.57,"t":"Empresa privada"},{"n":"Recalvi (pasillo entrada oficinas)","s":"Grupo Recalvi, SL","m":"Lugo","la":43.0468,"lo":-7.5633,"t":"Empresa privada"},{"n":"Residencia San Roque (despacho médico - 1ª planta)","s":"Hermanitas de los Ancianos Desamparados de Lugo","m":"Lugo","la":43.0078,"lo":-7.5522,"t":"Residencia de mayores"},{"n":"Residencia de Mayores San Antonio de Padua","s":"Fundacion de Estudios e Analises","m":"Lugo","la":43.0125,"lo":-7.5699,"t":"Residencia de mayores"},{"n":"S.e. Correos y Telégrafos S.a. , S.m.e.","s":"Anek S-3, S.l.","m":"Lugo","la":43.0469,"lo":-7.5515,"t":"Empresa privada"},{"n":"SEDE A FUNDACIÓN ABANCA (planta Baja)","s":"Abanca Corporación Bancaria","m":"Lugo","la":43.0097,"lo":-7.5595,"t":"Empresa privada"},{"n":"Sede Policía Autonómia Lugo (planta baixa-control de seguridade)","s":"Dirección Xeral de Emerxencias e Interior","m":"Lugo","la":42.9997,"lo":-7.5486,"t":"Administración pública"},{"n":"Synergym Lugo Muralla (entrada principal)","s":"Synergym Holding, SL","m":"Lugo","la":43.0139,"lo":-7.5559,"t":"Instalación deportiva"},{"n":"Torre de Núñez de Conturiz, S.L.","s":"Salvando Vidas SL","m":"Lugo","la":42.9775,"lo":-7.5159,"t":"Empresa privada"},{"n":"Tótem Augas Férreas (al lado buzón de correos)","s":"Anek S-3, S.l.","m":"Lugo","la":42.9977,"lo":-7.5473,"t":"Tótem en la calle (24 h)"},{"n":"Tótem Avda de A Coruña","s":"Anek S-3, S.l.","m":"Lugo","la":43.0264,"lo":-7.5667,"t":"Tótem en la calle (24 h)"},{"n":"Tótem Plaza Milagrosa","s":"Anek S-3, S.l.","m":"Lugo","la":43.0195,"lo":-7.5649,"t":"Tótem en la calle (24 h)"},{"n":"Tótem ascensor Sagrado Corazón","s":"Anek S-3, S.l.","m":"Lugo","la":43.0163,"lo":-7.5499,"t":"Tótem en la calle (24 h)"},{"n":"UTE Eco Lugo (visible al entrar en la nave)","s":"UTE Eco Lugo","m":"Lugo","la":43.0482,"lo":-7.5691,"t":"Empresa privada"},{"n":"Xenética Fontao, SA (planta baja)","s":"Xenética Fontao, S.a.","m":"Lugo","la":42.9738,"lo":-7.5823,"t":"Empresa privada"},{"n":"Centro de atención a Maiores de Meira (na entrada)","s":"Deputación Provincial de Lugo","m":"Meira","la":43.2163,"lo":-7.2968,"t":"Otros"},{"n":"Naturleite, SL (sala de primeros auxilios)","s":"Naturleite, SL","m":"Meira","la":43.2208,"lo":-7.2972,"t":"Empresa privada"},{"n":"Albergue de Mondoñedo","s":"Axencia de Turismo de Galicia","m":"Mondoñedo","la":43.4277,"lo":-7.3662,"t":"Albergue de peregrinos"},{"n":"Centro de Antención e Información de la S.S. de Mondoñedo (seguridad)","s":"Instituto Nacional de la Seguridad Social","m":"Mondoñedo","la":43.4289,"lo":-7.3677,"t":"Administración pública"},{"n":"IES Plurilingüe San Rosendo (planta baja-entrada)","s":"IES Plurilingüe San Rosendo","m":"Mondoñedo","la":43.4277,"lo":-7.3683,"t":"Centro docente"},{"n":"Asimédica Virgen de la Luz (recepción)","s":"Asimédica Virgen de la Luz","m":"Monforte","la":42.5205,"lo":-7.5206,"t":"Residencia de mayores"},{"n":"Asociación Prodeme","s":"Cruz Roja Española","m":"Monforte","la":42.537,"lo":-7.5248,"t":"Cruz Roja"},{"n":"Campo Municipal de Fútbol Luis Bodegas","s":"Concello de Monforte","m":"Monforte","la":42.5044,"lo":-7.5397,"t":"Instalación deportiva"},{"n":"Campo Municipal de Fútbol de Pinguela","s":"Concello de Monforte","m":"Monforte","la":42.5135,"lo":-7.5249,"t":"Instalación deportiva"},{"n":"Casa da cultura Poeta Lois Pereiro (entrada principal)","s":"Concello de Monforte","m":"Monforte","la":42.5222,"lo":-7.513,"t":"Administración pública"},{"n":"Casa do Concello (hall)","s":"Concello de Monforte","m":"Monforte","la":42.5227,"lo":-7.5166,"t":"Instalación deportiva"},{"n":"Centro Cívico","s":"Concello de Monforte","m":"Monforte","la":42.5285,"lo":-7.5122,"t":"Administración pública"},{"n":"Centro de Antención e Información de la S.S. de Monforte de Lemos (seguridad)","s":"Instituto Nacional de la Seguridad Social","m":"Monforte","la":42.5216,"lo":-7.5142,"t":"Administración pública"},{"n":"Clinica Dental Maria Jose Martín","s":"Clinica Dental Maria Jose Martín","m":"Monforte","la":42.5202,"lo":-7.5147,"t":"Empresa privada"},{"n":"Clínica Doctor Matías (Sala de Técnico de Rayos)","s":"Neurocoruña, SL","m":"Monforte","la":42.549,"lo":-7.5123,"t":"Empresa privada"},{"n":"Colegio de los Padres Escolapios (entrada despacho Dirección)","s":"Casa de Escuelas Pias de Monforte (Padres Escolapios)","m":"Monforte","la":42.5188,"lo":-7.517,"t":"Centro docente"},{"n":"Edificio Multisos de Monforte (hall entrada principal)","s":"Concello de Monforte","m":"Monforte","la":42.5291,"lo":-7.5119,"t":"Administración pública"},{"n":"El Espacio  60 de Monfore","s":"Fundación Galicia Obra Social Abanca","m":"Monforte","la":42.5217,"lo":-7.514,"t":"Empresa privada"},{"n":"Farmacia San Antonio","s":"Farmacia San Antonio","m":"Monforte","la":42.5216,"lo":-7.5182,"t":"Empresa privada"},{"n":"IES A Pinguela","s":"IES a Pinguela","m":"Monforte","la":42.5112,"lo":-7.5259,"t":"Centro docente"},{"n":"IES Francisco Daviña Rey","s":"IES Francisco Daviña Rey","m":"Monforte","la":42.5252,"lo":-7.5122,"t":"Centro docente"},{"n":"Museo Pazo de Tor (entrada)","s":"Deputación Provincial de Lugo","m":"Monforte","la":42.5687,"lo":-7.5677,"t":"Otros"},{"n":"Oviganic Ibérica (escaleras acceso al concentrador)","s":"Oviganic Iberica, SL","m":"Monforte","la":42.4908,"lo":-7.5344,"t":"Empresa privada"},{"n":"Parque bomberos de Monforte de Lemos","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Monforte","la":42.5399,"lo":-7.5225,"t":"Administración pública"},{"n":"Pavillón Municipal da Pinguela","s":"Concello de Monforte","m":"Monforte","la":42.5105,"lo":-7.5252,"t":"Instalación deportiva"},{"n":"Piscina Municipal de Monforte","s":"Tecnologías y Servicios Agrarios, S.a. Sme (Tragsatec)","m":"Monforte","la":42.5132,"lo":-7.5237,"t":"Piscina"},{"n":"Residencia DOMUSVI MONFORTE (En Recepción)","s":"Geriatros S.a.u.","m":"Monforte","la":42.5424,"lo":-7.5007,"t":"Residencia de mayores"},{"n":"Residencia de Maiores de Monforte de Lemos (enfermería)","s":"Residencia de Maiores de Monforte de Lemos","m":"Monforte","la":42.526,"lo":-7.5119,"t":"Otros"},{"n":"Residencia-Hogar San José (en recepción)","s":"Hermanitas Ancianos Desamparados (Hogar San José)","m":"Monforte","la":42.5306,"lo":-7.5105,"t":"Residencia de mayores"},{"n":"Unidade Asistencial de Drogodependencias Monforte (entrada)","s":"Concello de Monforte","m":"Monforte","la":42.5288,"lo":-7.5036,"t":"Administración pública"},{"n":"Albergue de \"Eirexe\"","s":"Axencia de Turismo de Galicia","m":"Monterroso","la":42.8654,"lo":-7.787,"t":"Albergue de peregrinos"},{"n":"BASE do G.E.S.","s":"Concello de Monterroso","m":"Monterroso","la":42.7979,"lo":-7.8168,"t":"Protección Civil"},{"n":"IES de MONTERROSO","s":"IES de Monterroso","m":"Monterroso","la":42.7978,"lo":-7.8346,"t":"Centro docente"},{"n":"Nave de producción TEPSA","s":"T.e.p.s.a (Técnica de Envases Pesqueros)","m":"Muras","la":43.4634,"lo":-7.7267,"t":"Empresa privada"},{"n":"Torre de Núñez de Conturiz, S.L.","s":"Salvando Vidas SL","m":"O Corgo","la":42.9418,"lo":-7.4004,"t":"Empresa privada"},{"n":"Torre de Núñez de Conturiz, S.L.","s":"Salvando Vidas SL","m":"O Corgo","la":42.9418,"lo":-7.4004,"t":"Empresa privada"},{"n":"Campo de fútbol Municipal Carboeiro (fora dos vestiarios)","s":"Concello de o Incio","m":"O Incio","la":42.6527,"lo":-7.37,"t":"Instalación deportiva"},{"n":"Magnesitas De Rubian S A","s":"Magnesitas Rubian SA","m":"O Incio","la":42.6986,"lo":-7.4557,"t":"Empresa privada"},{"n":"Residencia 3º Idade Fundación San Rosendo (despacho médico)","s":"Fundación San Rosendo","m":"O Incio","la":42.6577,"lo":-7.358,"t":"Otros"},{"n":"Albergue de Diomondi (en Recepción)","s":"Ricarsat S.l.","m":"O Saviñao","la":42.5945,"lo":-7.712,"t":"Albergue de peregrinos"},{"n":"Centro Sociocultural Xuvenil e da Terceira Idade \"Manuel Lourenzo\" (entrada)","s":"Concello de Valadouro","m":"O Valadouro","la":43.5525,"lo":-7.4436,"t":"Administración pública"},{"n":"Residencia Santa María de Valadouro (en vestíbulo)","s":"Fundación San Rosendo","m":"O Valadouro","la":43.553,"lo":-7.4439,"t":"Residencia de mayores"},{"n":"Centro Sociocultural do Vicedo (entrada principal Salón de Actos)","s":"Concello de o Vicedo","m":"O Vicedo","la":43.7339,"lo":-7.6702,"t":"Administración pública"},{"n":"Casa do Concello (2ª planta)","s":"Concello de Ourol","m":"Ourol","la":43.5647,"lo":-7.6422,"t":"Administración pública"},{"n":"Pavillón Polideportivo Municipal (conserxería)","s":"Concello de Ourol","m":"Ourol","la":43.5645,"lo":-7.6412,"t":"Instalación deportiva"},{"n":"Almacen bloque 3, Oficinas","s":"Corporación Alimentaria Peñasanta (Capsa)","m":"Outeiro de Rei","la":43.0839,"lo":-7.6071,"t":"Empresa privada"},{"n":"CEIP Laverde Ruiz","s":"Concello de Outeiro de Rei","m":"Outeiro de Rei","la":43.1053,"lo":-7.6144,"t":"Centro docente"},{"n":"Campo de futbol (sala de trofeos)","s":"Concello de Outeiro de Rei","m":"Outeiro de Rei","la":43.1049,"lo":-7.6044,"t":"Instalación deportiva"},{"n":"Casa do Concello (entrada principal)","s":"Concello de Outeiro de Rei","m":"Outeiro de Rei","la":43.1019,"lo":-7.6135,"t":"Otros"},{"n":"Escola Infantil Municipal","s":"Concello de Outeiro de Rei","m":"Outeiro de Rei","la":43.0985,"lo":-7.6171,"t":"Centro docente"},{"n":"Gimnasio D10","s":"Centro Deportivo D10","m":"Outeiro de Rei","la":43.0876,"lo":-7.5463,"t":"Instalación deportiva"},{"n":"Outeiro de Rey - Ctra. Ximarey s/n","s":"Grupo Ingapan","m":"Outeiro de Rei","la":43.1076,"lo":-7.6044,"t":"Empresa privada"},{"n":"Pabellon polideportivo municipal","s":"Concello de Outeiro de Rei","m":"Outeiro de Rei","la":43.1058,"lo":-7.6158,"t":"Instalación deportiva"},{"n":"Residencia DomusVI (en recepción; 8-22h)","s":"Geriatros S.a.u","m":"Outeiro de Rei","la":43.1013,"lo":-7.6111,"t":"Residencia de mayores"},{"n":"Albergue de \"As Seixas\"","s":"Axencia de Turismo de Galicia","m":"Palas de Rei","la":42.9436,"lo":-7.8814,"t":"Albergue de peregrinos"},{"n":"Albergue de \"Os Chacotes\"","s":"Axencia de Turismo de Galicia","m":"Palas de Rei","la":42.874,"lo":-7.8571,"t":"Albergue de peregrinos"},{"n":"Albergue de Mato Casanova","s":"Axencia de Turismo de Galicia","m":"Palas de Rei","la":42.8788,"lo":-7.9289,"t":"Albergue de peregrinos"},{"n":"Albergue de Palas de Rei","s":"Axencia de Turismo de Galicia","m":"Palas de Rei","la":42.874,"lo":-7.8571,"t":"Albergue de peregrinos"},{"n":"Centro de Salud PALAS de REI","s":"Concello de Palas de Rei","m":"Palas de Rei","la":42.8744,"lo":-7.8604,"t":"Otros"},{"n":"Concello de Paradela (entrada principal)","s":"Concello de Paradela","m":"Paradela","la":42.7614,"lo":-7.5652,"t":"Administración pública"},{"n":"Residencia de mayores de Paradela (vestíbulo)","s":"Troncoso Servicios Sociosanitarios S. L.","m":"Paradela","la":42.7663,"lo":-7.5682,"t":"Residencia de mayores"},{"n":"Albergue de \"Hospital da Condesa\"","s":"Axencia de Turismo de Galicia","m":"Pedrafita","la":42.7048,"lo":-7.1,"t":"Otros"},{"n":"Albergue de O Cebreiro","s":"Axencia de Turismo de Galicia","m":"Pedrafita","la":42.712,"lo":-7.0456,"t":"Otros"},{"n":"Centro de Atención de Maiores de Pedrafita do Cebreiro (na entrada)","s":"Deputación Provincial de Lugo","m":"Pedrafita","la":42.7267,"lo":-7.0215,"t":"Administración pública"},{"n":"Clínica Ortega Dental","s":"Orcast Slp","m":"Pobra do Brollon","la":42.558,"lo":-7.3836,"t":"Empresa privada"},{"n":"Centro de Atención a Maiores (CAM)","s":"Deputación Provincial de Lugo","m":"Pol","la":43.1272,"lo":-7.3519,"t":"Administración pública"},{"n":"Excansa","s":"Asociación Galega de Aridos","m":"Pol","la":43.1359,"lo":-7.3845,"t":"Empresa privada"},{"n":"Albergue de \"Hospital da Cruz\"","s":"Axencia de Turismo de Galicia","m":"Portomarin","la":42.8412,"lo":-7.7359,"t":"Otros"},{"n":"Albergue de Gonzar","s":"Axencia de Turismo de Galicia","m":"Portomarin","la":42.8263,"lo":-7.6965,"t":"Otros"},{"n":"Albergue de Portomarín","s":"Axencia de Turismo de Galicia","m":"Portomarin","la":42.8083,"lo":-7.6149,"t":"Otros"},{"n":"Pabellón polideportivo municipal","s":"Concello de Quiroga","m":"Quiroga","la":42.4739,"lo":-7.2679,"t":"Instalación deportiva"},{"n":"Residencia de mayores (recepcion)","s":"Fundación Valdegodos","m":"Quiroga","la":42.4752,"lo":-7.2741,"t":"Empresa privada"},{"n":"AEAT (Vigilancia Aduanera) - Patrullero Alcaraván II (camareta de proa)","s":"Anek S-3, S.l.","m":"Ribadeo","la":43.5338,"lo":-7.0371,"t":"Administración pública"},{"n":"Albergue de Ribadeo","s":"Axencia de Turismo de Galicia","m":"Ribadeo","la":43.5438,"lo":-7.0372,"t":"Albergue de peregrinos"},{"n":"CIFP Porta da Auga - Conserjería","s":"CIFP Porta da Auga","m":"Ribadeo","la":43.5359,"lo":-7.0512,"t":"Administración pública"},{"n":"Centro de Antención e Información de la S.S. de Ribadeo (seguridad)","s":"Instituto Nacional de la Seguridad Social","m":"Ribadeo","la":43.5339,"lo":-7.0412,"t":"Administración pública"},{"n":"Centro de Atención a Maiores (CAM)","s":"Deputación Provincial de Lugo","m":"Ribadeo","la":43.5373,"lo":-7.0521,"t":"Administración pública"},{"n":"Clínica Dental (en despacho médico)","s":"Clínica Dental Monasterio Alonso","m":"Ribadeo","la":43.5369,"lo":-7.0408,"t":"Empresa privada"},{"n":"Clínica Ribadeo Dental","s":"Baciero Soto & Vch, S.l.u.","m":"Ribadeo","la":43.534,"lo":-7.0418,"t":"Empresa privada"},{"n":"Cuartel Guardia Civil (entrada principal)","s":"Guardia Civil Ribadeo","m":"Ribadeo","la":43.5386,"lo":-7.0552,"t":"Otros"},{"n":"Decathlon Ribadeo","s":"Decathlon España SAU","m":"Ribadeo","la":43.5399,"lo":-7.0578,"t":"Empresa privada"},{"n":"Escola Municipal de Música e Danza (en despacho de dirección)","s":"Concello de Ribadeo","m":"Ribadeo","la":43.5346,"lo":-7.0403,"t":"Centro docente"},{"n":"Galigrain","s":"Anek S-3, S.l.","m":"Ribadeo","la":43.5382,"lo":-7.0367,"t":"Empresa privada"},{"n":"Hiper EROSKI-VEGO","s":"Supermercados Vego","m":"Ribadeo","la":43.5404,"lo":-7.0623,"t":"Empresa privada"},{"n":"Pavillón Polideportivo Municipal (entrada a la cancha)","s":"Concello de Ribadeo","m":"Ribadeo","la":43.5365,"lo":-7.0517,"t":"Instalación deportiva"},{"n":"Piscina Climatizada de Ribadeo","s":"Anek S-3, S.l.","m":"Ribadeo","la":43.5349,"lo":-7.0497,"t":"Piscina"},{"n":"Puerto de Ribadeo (control de accesos)","s":"Prosegur Soluciones Integrales de Seguridad España, SL","m":"Ribadeo","la":43.5312,"lo":-7.0403,"t":"Administración pública"},{"n":"Centro de atención a Maiores de Ribas de Sil (na entrada)","s":"Deputación Provincial de Lugo","m":"Ribas de Sil","la":42.4669,"lo":-7.2891,"t":"Otros"},{"n":"Fundacion Terreo","s":"Fundacion Terreo","m":"Ribeira de Piquin","la":43.238,"lo":-7.1957,"t":"Empresa privada"},{"n":"Protección Civil Riotorto","s":"Concello de Riotorto","m":"Riotorto","la":43.3405,"lo":-7.262,"t":"Protección Civil"},{"n":"Albergue \"Casa Forte de Lusío\"","s":"Axencia de Turismo de Galicia","m":"Samos","la":42.7391,"lo":-7.2802,"t":"Otros"},{"n":"Albergue de Barbadelo","s":"Axencia de Turismo de Galicia","m":"Sarria","la":42.7662,"lo":-7.4508,"t":"Albergue de peregrinos"},{"n":"Albergue de Calvor","s":"Axencia de Turismo de Galicia","m":"Sarria","la":42.7736,"lo":-7.3554,"t":"Otros"},{"n":"Albergue de Sarria","s":"Axencia de Turismo de Galicia","m":"Sarria","la":42.7774,"lo":-7.4148,"t":"Otros"},{"n":"CAPD de Sarria","s":"Centro de Atención a Persoas con Discapacidade de Sarria","m":"Sarria","la":42.7816,"lo":-7.4177,"t":"Otros"},{"n":"Cementos Cosmos SA","s":"Anek S-3, S.l.","m":"Sarria","la":42.7164,"lo":-7.4498,"t":"Empresa privada"},{"n":"Cementos Cosmos, S.A.","s":"Cementos Cosmos, S.a.","m":"Sarria","la":42.7166,"lo":-7.4502,"t":"Empresa privada"},{"n":"Centro de Antención e Información de la S.S. de Sarria (seguridad)","s":"Instituto Nacional de la Seguridad Social","m":"Sarria","la":42.7819,"lo":-7.4156,"t":"Administración pública"},{"n":"Colegio de la Asuncion","s":"Colegio de la Asuncion en Sarria","m":"Sarria","la":42.7833,"lo":-7.4113,"t":"Centro docente"},{"n":"Cruz Roja Española (bicicleta móvil)","s":"Cruz Roja Española","m":"Sarria","la":42.7768,"lo":-7.407,"t":"Cruz Roja"},{"n":"IES Gregorio Fernández (Conserxería)","s":"IES Gregorio Fernández","m":"Sarria","la":42.7721,"lo":-7.4076,"t":"Centro docente"},{"n":"IES Xograr Afonso Gómez (Secretaría)","s":"IES Xograr Afonso","m":"Sarria","la":42.7749,"lo":-7.4079,"t":"Centro docente"},{"n":"Pabellon Municipal Deportes de Sarria","s":"Club Baloncesto Sarria","m":"Sarria","la":42.7719,"lo":-7.4094,"t":"Instalación deportiva"},{"n":"Parque bomberos de Sarria","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Sarria","la":42.7755,"lo":-7.4194,"t":"Administración pública"},{"n":"Residencia Nuestra Señora do Carme (en despacho médico)","s":"Fundación San Rosendo","m":"Sober","la":42.4614,"lo":-7.5811,"t":"Residencia de mayores"},{"n":"Clínica Santo Tome do Carballo","s":"Clinica Santo Tome do Carballo SL","m":"Taboada","la":42.7152,"lo":-7.7629,"t":"Empresa privada"},{"n":"Fábrica de Piensos Aira Taboada","s":"Aira Sociedad Cooperativa Galega","m":"Taboada","la":42.7235,"lo":-7.7691,"t":"Empresa privada"},{"n":"Residencia y Apartamentos Tutelados O Meu Fogar (planta baja, vestíbulo)","s":"Fundación San Rosendo","m":"Taboada","la":42.7154,"lo":-7.7604,"t":"Otros"},{"n":"Centro de Atención a Maiores (CAM)","s":"Deputación Provincial de Lugo","m":"Trabada","la":43.4499,"lo":-7.1955,"t":"Administración pública"},{"n":"Pabellón multiusos","s":"Concello de Trabada","m":"Trabada","la":43.4449,"lo":-7.1953,"t":"Instalación deportiva"},{"n":"Albergue de Triacastela","s":"Axencia de Turismo de Galicia","m":"Triacastela","la":42.7554,"lo":-7.2354,"t":"Otros"},{"n":"Albergue de Vilalba","s":"Axencia de Turismo de Galicia","m":"Vilalba","la":43.3081,"lo":-7.661,"t":"Albergue de peregrinos"},{"n":"Base Cruz Roja Vilalba","s":"Cruz Roja Española","m":"Vilalba","la":43.3087,"lo":-7.6614,"t":"Cruz Roja"},{"n":"Base Cruz Roja Vilalba","s":"Cruz Roja Española","m":"Vilalba","la":43.3087,"lo":-7.6614,"t":"Cruz Roja"},{"n":"CEIP Antonio Insua Bermudez","s":"CEIP Antonio Insua","m":"Vilalba","la":43.2916,"lo":-7.683,"t":"Centro docente"},{"n":"Centro Sociocomunitario de Vilalba (vestíbulo)","s":"Centro Sociocomunitario de Vilalba","m":"Vilalba","la":43.2975,"lo":-7.68,"t":"Administración pública"},{"n":"Centro de Antención e Información de la S.S. de Vilalba (seguridad)","s":"Instituto Nacional de la Seguridad Social","m":"Vilalba","la":43.301,"lo":-7.6765,"t":"Administración pública"},{"n":"Clínica dental Pilar Vazquez, fondo pasillo a la derecha (delante de gabinete 2)","s":"Clínica Dental Pilar Vázquez","m":"Vilalba","la":43.2942,"lo":-7.6693,"t":"Empresa privada"},{"n":"Concello de Vilalba (entrada principal)","s":"Concello de Vilalba","m":"Vilalba","la":43.2971,"lo":-7.6805,"t":"Administración pública"},{"n":"Fundación Hospital Asilo de Vilalba (1ª planta, Pavillón 2, zona enfermería)","s":"Fundación Hospital Asilo de Villalba","m":"Vilalba","la":43.3025,"lo":-7.6813,"t":"Residencia de mayores"},{"n":"Grupo On Seguridad, S.l.","s":"Grupo On Seguridad SL","m":"Vilalba","la":43.317,"lo":-7.6656,"t":"Empresa privada"},{"n":"Leche de Galica, s/n (garita de control de accesos)","s":"Leche de Galicia, SL","m":"Vilalba","la":43.2874,"lo":-7.65,"t":"Empresa privada"},{"n":"Parque bomberos de Vilalba","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Vilalba","la":43.403,"lo":-7.6455,"t":"Administración pública"},{"n":"Tesicnor (Técnicas y Servicios de Ingeniería y Control del Norte S.L)","s":"Anek S-3, S.l.","m":"Vilalba","la":43.2959,"lo":-7.6792,"t":"Empresa privada"},{"n":"Vilalba","s":"Concello de Vilalba","m":"Vilalba","la":43.3019,"lo":-7.6891,"t":"Piscina"},{"n":"CEP Luís Tobío (conserjería)","s":"Cep Luís Tobío","m":"Viveiro","la":43.6649,"lo":-7.6,"t":"Centro docente"},{"n":"Centro de Antención e Información de la S.S. de Viveiro (seguridad)","s":"Instituto Nacional de la Seguridad Social","m":"Viveiro","la":43.6655,"lo":-7.594,"t":"Administración pública"},{"n":"Clínica Ribera Polusa Viveiro","s":"Hospital Polusa","m":"Viveiro","la":43.6629,"lo":-7.5927,"t":"Empresa privada"},{"n":"Edificio Concello de Viveiro","s":"Concello de Viveiro","m":"Viveiro","la":43.663,"lo":-7.6074,"t":"Administración pública"},{"n":"Espacio +60  Viveiro","s":"Fundación Galicia Obra Social Abanca","m":"Viveiro","la":43.6603,"lo":-7.5966,"t":"Empresa privada"},{"n":"Estadio Municipal Marcos Gomez","s":"Concello de Viveiro","m":"Viveiro","la":43.6688,"lo":-7.5968,"t":"Instalación deportiva"},{"n":"Muro Restaurante (982560823)","s":"Muro Restaurante","m":"Viveiro","la":43.6632,"lo":-7.5952,"t":"Empresa privada"},{"n":"Pabellon Polideportivo Municipal","s":"Concello de Viveiro","m":"Viveiro","la":43.6657,"lo":-7.608,"t":"Instalación deportiva"},{"n":"Parque bomberos de Viveiro","s":"Consorcio Provincial Contra Incendios e Salvamento de Lugo","m":"Viveiro","la":43.6769,"lo":-7.5922,"t":"Administración pública"},{"n":"Piscina Municipal de Viveiro","s":"Concello de Viveiro","m":"Viveiro","la":43.6764,"lo":-7.5929,"t":"Piscina"},{"n":"Porto de Celeiro (control de accesos)","s":"Prosegur Soluciones Integrales de Seguridad España, SL","m":"Viveiro","la":43.6816,"lo":-7.5988,"t":"Administración pública"},{"n":"Residencia Betania Hermanitas ancianos desamparados (en botiquín de 1ª planta)","s":"Residencia Betania Viveiro","m":"Viveiro","la":43.6651,"lo":-7.5936,"t":"Otros"},{"n":"Residencia DomusVI (en recepción; 8-22h)","s":"Geriatros S.a.u","m":"Viveiro","la":43.6693,"lo":-7.5982,"t":"Residencia de mayores"},{"n":"Vestas Eólica","s":"Anek S-3, S.l.","m":"Viveiro","la":43.6125,"lo":-7.5884,"t":"Empresa privada"},{"n":"Xefatura Territorial da Consellería do Mar (Celeiro)","s":"Xefatura Territorial da Consellería do Mar (Lugo)","m":"Viveiro","la":43.6763,"lo":-7.5945,"t":"Administración pública"},{"n":"CEIP Plurilingúe Pedro Caselles Rollán (hall principal)","s":"CEIP Plurilingüe Pedro Caselles Rollán","m":"Xove","la":43.6857,"lo":-7.5034,"t":"Centro docente"},{"n":"Insuiña, s.l. - área de descanso/comedor","s":"Insuiña, S.l.","m":"Xove","la":43.7061,"lo":-7.4843,"t":"Empresa privada"},{"n":"Obrascón Huarte Lain S.A","s":"Anek S-3, S.l.","m":"Xove","la":43.715,"lo":-7.4807,"t":"Empresa privada"},{"n":"Piscina Municipal de Xove","s":"Concello de Xove","m":"Xove","la":43.6864,"lo":-7.5092,"t":"Piscina"},{"n":"Residencia y Apartamentos Tutelados San Bartolomeu (despacho médico)","s":"Fundación San Rosendo","m":"Xove","la":43.6849,"lo":-7.5123,"t":"Otros"}];
-var DESA_FUENTE='Rexistro de DESA de Galicia (Xunta), nov. 2026',desaLayer=null;
+var DESA=[],DESAload=null; // 2.2.0: toda España (desa_es.json, se guarda para usar sin cobertura)
+var DESA_FUENTE='Registros oficiales (Galicia, Madrid, Cataluña) + OpenStreetMap, dic. 2026',desaLayer=null;
 function desaDist(d){return d<0?'':d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m'}
 var desaWait=null;
 function desaList(q){
   clearInterval(desaWait);
+  if(!DESA.length){menu('❤ DESA','Cargando los DESA de España…',[{t:'Cerrar'}]);desaLoad().then(function(){if($('dgen').open)desaList(q)}).catch(function(){menu('❤ DESA','No se pudieron cargar los DESA. Abre la app una vez con conexión para guardarlos.',[{t:'Cerrar'}])});return}
   if(!me){
     startGeo();
     var tries=0;
@@ -1282,101 +1286,288 @@ function desaList(q){
     },1000);
   }
   var nq=norm(q||'');
-  var items=DESA.filter(function(o){return !nq||norm(o.n+' '+o.m+' '+o.s+' '+o.t).indexOf(nq)>=0}).map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.la,o.lo):-1}});
+  var items=DESA.filter(function(o){return !nq||norm(o.n+' '+(o.m||'')+' '+(o.p||'')+' '+(o.d||'')+' '+(o.s||'')+' '+(o.t||'')).indexOf(nq)>=0}).map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.la,o.lo):-1}});
   if(me)items.sort(function(x,y){return x.d-y.d});
   var b=[{t:'🫀 Metrónomo RCP con audio (ritmo de compresiones)',c:'p',f:rcpOpen},{t:desaLayer?'🗺 Quitar los DESA del mapa':'🗺 Ver todos los DESA en el mapa ('+DESA.length+')',f:function(){if(desaLayer)desaHide();else desaShowAll()}},
-    {t:q?'🔎 Otra búsqueda (ahora: «'+esc(q)+'»)':'🔎 Buscar por concello o sitio',f:function(){desaSearch(q)}}];
+    {t:q?'🔎 Otra búsqueda (ahora: «'+esc(q)+'»)':'🔎 Buscar por concello o sitio',f:function(){desaSearch(q)}},
+    {t:'🔄 Actualizar DESA (nuevos y modificados: registros oficiales + OpenStreetMap)',f:desaUpdate}];
   items.slice(0,40).forEach(function(it){
     var o=it.o,dd=desaDist(it.d);
-    b.push({t:'❤ '+esc(o.n)+'<small style="display:block;font-weight:400;color:var(--dim)">'+esc(o.m)+(dd?' · '+dd:'')+' · '+esc(o.t)+'</small>',f:function(){desaItem(it,q)}});
+    b.push({t:'❤ '+esc(o.n)+'<small style="display:block;font-weight:400;color:var(--dim)">'+esc(desaWhere(o))+(dd?' · '+dd:'')+' · '+esc(o.t||'')+'</small>',f:function(){desaItem(it,q)}});
   });
   b.push({t:'Cerrar'});
-  var head=q?'❤ DESA: «'+esc(q)+'» ('+items.length+')':(me?'❤ DESA más cercanos':'❤ DESA de Lugo (sin GPS: por concello)');
+  var head=q?'❤ DESA: «'+esc(q)+'» ('+items.length+')':(me?'❤ DESA más cercanos':'❤ DESA de España (sin GPS: busca por concello)');
   menu(head,(items.length?'':'No hay DESA que coincidan.<br>')+(me?'':'<span style="color:var(--hi)">'+(geoDenied?esc(GEO_HELP):'Buscando tu ubicación… la lista se ordenará sola por cercanía.')+'</span><br>')+'<span style="font-size:12px;color:var(--dim)">Emergencia: llama al 112 · '+DESA_FUENTE+'</span>',b);
 }
+
+// ---------- 2.2.0: «Actualizar DESA»: registros oficiales (Galicia, Madrid, Cataluña) + OpenStreetMap ----------
+var DURL={G:'https://abertos.xunta.gal/catalogo/saude-servicios-sociais/-/dataset/0604/desfibriladores-semiautomaticos-externos-situados/001/acceso-aos-datos.csv',
+  M:'https://datos.comunidad.madrid/dataset/d2478503-a4ae-4753-9540-9200071803c4/resource/42d08814-3361-4c2a-93fe-36664abc7953/download/desfibriladores_externos_fuera_ambito_sanitario.json',
+  C:'https://analisi.transparenciacatalunya.cat/resource/wpud-ukyg.json?$limit=100000',
+  O:['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter']};
+var DQ='[out:json][timeout:120];area["ISO3166-1"="ES"][admin_level=2]->.a;(node["emergency"="defibrillator"](area.a);way["emergency"="defibrillator"](area.a););out center tags;';
+function desaLoad(){
+  if(DESA.length)return Promise.resolve(DESA);
+  if(!DESAload)DESAload=(async function(){
+    var upd=null;try{upd=await idbGet('desa_es')}catch(e){}
+    if(upd&&upd.d&&upd.d.length>1000){DESA=upd.d;DESA_FUENTE='Registros oficiales + OpenStreetMap, actualizado el '+upd.f;return DESA}
+    var r=await fetch('desa_es.json');if(!r.ok)throw new Error('http');DESA=await r.json();return DESA;
+  })().catch(function(e){DESAload=null;throw e});
+  return DESAload;
+}
+// almacén pequeño en IndexedDB (localStorage no admite 6 MB)
+function idbOpen(){return new Promise(function(res,rej){var q=indexedDB.open('jichkm-data',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+async function idbGet(k){var db=await idbOpen();return new Promise(function(res,rej){var t=db.transaction('kv','readonly').objectStore('kv').get(k);t.onsuccess=function(){res(t.result)};t.onerror=function(){rej(t.error)}})}
+async function idbSet(k,v){var db=await idbOpen();return new Promise(function(res,rej){var t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})}
+function desaWhere(o){var m=o.m||'',p=o.p||'';if(!p||norm(p)===norm(m))return m||p;return m?m+' ('+p+')':p}
+function desaInfo(o,sep){var b='';if(o.d)b+=sep+'Dirección: '+o.d;if(o.h)b+=sep+'Horario: '+o.h;if(o.s)b+=sep+'Responsable: '+o.s;if(o.t)b+=sep+'Tipo: '+o.t;
+  b+=sep+'Fuente: '+(o.f==='G'?'Rexistro de DESA de Galicia (Xunta)':o.f==='M'?'Registro de la Comunidad de Madrid':o.f==='C'?'Registre de desfibril·ladors de Catalunya':'OpenStreetMap (colaborativo: compruébalo)');return b}
+var DMIN={de:1,da:1,'do':1,das:1,dos:1,del:1,la:1,las:1,el:1,los:1,y:1,e:1,en:1,a:1,o:1,as:1,os:1,i:1};
+var DSIG={ies:1,ceip:1,cpr:1,cpi:1,eei:1,usc:1,uned:1,sl:1,sa:1,slu:1,sau:1,slp:1,scg:1,sc:1,cb:1,sll:1,ute:1,cam:1,ong:1,cifp:1,ifp:1,eoi:1,bbva:1,ii:1,iii:1,iv:1,vi:1,vii:1,viii:1,ix:1,xi:1,xii:1,dup:1,srl:1,cap:1,cuap:1,cdm:1};
+function dTitle(s){s=String(s||'').trim().replace(/\s+/g,' ');if(s!==s.toUpperCase())return s;
+  return s.toLowerCase().split(' ').map(function(w,i){var core=w.replace(/[^a-záéíóúüñç·]/g,'');if(DSIG[core])return w.toUpperCase();if(i&&DMIN[w])return w;return w.replace(/[a-záéíóúüñç]/,function(c){return c.toUpperCase()})}).join(' ')}
+function dMuni(s){s=String(s||'').trim();var m=/^(.*),\s*(A|O|AS|OS)$/i.exec(s);if(m)s=m[2]+' '+m[1];var t=dTitle(s);return t.charAt(0).toUpperCase()+t.slice(1)}
+function dTipo(t){var k=String(t||'').trim().toLowerCase();
+  if(k.indexOf('administraciones')===0)return 'Administración pública';if(k.indexOf('albergue')===0)return 'Albergue de peregrinos';if(k.indexOf('cruz roja')===0)return 'Cruz Roja';
+  if(k.indexOf('hotel')>=0)return 'Hotel / alojamiento';if(k.indexOf('residencias')>=0)return 'Residencia de mayores';if(k.indexOf('docentes')>=0)return 'Centro docente';
+  if(k.indexOf('empresa privada')>=0)return 'Empresa privada';if(k.indexOf('deportivas')>=0)return 'Instalación deportiva';if(k.indexOf('piscina')>=0)return 'Piscina';if(k.indexOf('playa')>=0)return 'Playa';
+  if(/^protecci[oó]n civil/.test(k))return 'Protección Civil';if(/t[oó]tem/.test(k))return 'Tótem en la calle (24 h)';if(/aeropuerto|ferroviaria/.test(k))return 'Aeropuerto / estación';if(k.indexOf('comercial')>=0)return 'Centro comercial';
+  return String(t||'').trim()||'Otros'}
+function dCsv(t){var rows=[],row=[],cur='',q=false,nl=t.indexOf('\n'),f=nl>0?t.slice(0,nl):t,sep=f.split(';').length>f.split(',').length?';':',';
+  for(var i=0;i<t.length;i++){var c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(cur);cur=''}else if(c==='\r'){}else if(c==='\n'){row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}
+  if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function dDec(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('iso-8859-1').decode(buf)}}
+function dNum(x){return parseFloat(String(x==null?'':x).replace(',','.'))}
+function dIn(la,lo){return la>27&&la<44.5&&lo>-18.5&&lo<4.6}
+function dMk(o){var r={};for(var k in o)if(o[k]!==''&&o[k]!=null)r[k]=typeof o[k]==='string'?o[k].trim():o[k];if(!r.n)r.n='DESA';r.la=Math.round(r.la*1e5)/1e5;r.lo=Math.round(r.lo*1e5)/1e5;return r}
+function dParseG(buf){
+  var rows=dCsv(dDec(buf).replace(/^\uFEFF/,''));if(rows.length<2)throw new Error('archivo vacío');
+  var h=rows[0].map(function(x){return x.trim().toLowerCase()}),ix=function(){for(var i=0;i<arguments.length;i++){var j=h.indexOf(arguments[i]);if(j>=0)return j}return -1};
+  var iU=ix('ubicacion','ubicación'),iS=ix('solicitante'),iM=ix('municipio','concello'),iP=ix('provincia'),iLa=ix('lat','latitud'),iLo=ix('lon','lng','longitud'),iT=h.findIndex(function(x){return x.indexOf('tipo')===0});
+  if(iU<0||iLa<0||iLo<0)throw new Error('el formato ha cambiado');
+  var out=[];
+  for(var r=1;r<rows.length;r++){var f=rows[r];if(f.length<=Math.max(iU,iLa,iLo))continue;
+    var la=dNum(f[iLa]),lo=dNum(f[iLo]);if(isNaN(la)||isNaN(lo)||!dIn(la,lo))continue;
+    out.push(dMk({n:dTitle(String(f[iU]).replace(/\s+/g,' ')),s:iS>=0?dTitle(f[iS]):'',m:iM>=0?dMuni(f[iM]):'',p:iP>=0?dTitle(f[iP]):'',la:la,lo:lo,t:iT>=0?dTipo(f[iT]):'Otros',f:'G'}))}
+  if(out.length<500)throw new Error('datos incompletos ('+out.length+')');return out}
+function dParseM(buf){var j=JSON.parse(dDec(buf)),arr=Array.isArray(j)?j:j.data,out=[];
+  arr.forEach(function(r){var la=dNum(r.direccion_latitud),lo=dNum(r.direccion_longitud);if(isNaN(la)||isNaN(lo)||!dIn(la,lo))return;
+    var v=r.direccion_via_codigo||'';v=v?v.charAt(0).toUpperCase()+v.slice(1).toLowerCase():'';
+    out.push(dMk({n:dTitle(r.direccion_ubicacion||''),d:(v+' '+(r.direccion_via_nombre||'')+' '+(r.direccion_portal_numero||'')).replace(/\s+/g,' '),m:r.municipio_nombre||'',p:'Madrid',la:la,lo:lo,t:r.tipo_establecimiento||'Otros',h:r.horario_acceso||'',f:'M'}))});
+  if(out.length<1000)throw new Error('datos incompletos ('+out.length+')');return out}
+function dParseC(buf){var arr=JSON.parse(dDec(buf)),out=[];
+  arr.forEach(function(r){var esp=r.espai_fisic||'',cen=r.nom_centre||'';if((r.vehicle||'No')!=='No'||/vehicle/i.test(esp+cen))return;
+    var la=dNum(r.latitud),lo=dNum(r.longitud);if(isNaN(la)||isNaN(lo)||!dIn(la,lo))return;
+    out.push(dMk({n:dTitle(cen)+(esp.trim()?' · '+dTitle(esp):''),d:((r.tipus_via||'')+' '+(r.nom_via||'')+' '+(r.numero_via||'')).replace(/\s+/g,' '),s:dTitle(r.titular||''),m:r.municipi||'',p:r.provincia||'',la:la,lo:lo,t:'Desfibrilador registrado',f:'C'}))});
+  if(out.length<1000)throw new Error('datos incompletos ('+out.length+')');return out}
+function dParseO(buf,prev){var el=JSON.parse(dDec(buf)).elements,out=[];
+  el.forEach(function(e){var la=e.lat!=null?e.lat:(e.center||{}).lat,lo=e.lon!=null?e.lon:(e.center||{}).lon;if(la==null||!dIn(la,lo))return;
+    var tg=e.tags||{},loc=tg['defibrillator:location:es']||tg['defibrillator:location']||'',n=tg.name||'';
+    if(!n)n=loc||tg.description||tg.operator||'DESA';if(loc&&loc!==n)n+=' · '+loc;
+    var ac=tg.access||'',t=(ac==='yes'||ac==='public')?'Acceso público':(/^(private|customers|permissive|no)$/.test(ac)?'Acceso restringido':'OpenStreetMap');if(tg.indoor==='no')t+=' · exterior';
+    var id=e.type.charAt(0)+e.id,old=prev[id];
+    out.push(dMk({n:n,s:tg.operator||'',m:old?old.m:(tg['addr:city']||''),p:old?old.p:'',la:la,lo:lo,t:t,h:tg.opening_hours||'',f:'O',id:id}))});
+  if(out.length<1000)throw new Error('datos incompletos ('+out.length+')');return out}
+function dMerge(off,osm){
+  var g={},gk=function(la,lo){return Math.floor(la*500)+'_'+Math.floor(lo*500)};
+  off.forEach(function(o){var k=gk(o.la,o.lo);(g[k]=g[k]||[]).push(o)});
+  var out=off.slice();
+  osm.forEach(function(o){var a0=Math.floor(o.la*500),b0=Math.floor(o.lo*500),dup=false;
+    for(var x=a0-1;x<=a0+1&&!dup;x++)for(var y=b0-1;y<=b0+1&&!dup;y++)(g[x+'_'+y]||[]).forEach(function(q){if(distM(o.la,o.lo,q.la,q.lo)<30)dup=true});
+    if(dup)return;
+    if(!o.p){var bp='';for(var r=1;r<=60&&!bp;r+=4){var bd=1e18;for(var x2=a0-r;x2<=a0+r;x2++)for(var y2=b0-r;y2<=b0+r;y2++)(g[x2+'_'+y2]||[]).forEach(function(q){var d=Math.abs(q.la-o.la)+Math.abs(q.lo-o.lo);if(d<bd&&q.p){bd=d;bp=q.p}})}if(bp)o.p=bp}
+    out.push(o)});
+  return out}
+function dKey(o){return norm(o.n)+'|'+Math.round(o.la*1000)+'|'+Math.round(o.lo*1000)}
+function dCmp(o){return [o.n,o.d,o.m,o.t,o.h,o.la,o.lo].join('|').toLowerCase()}
+async function dFetch(u,post){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},150000);
+  try{var r=await fetch(u,post?{method:'POST',body:new URLSearchParams({data:post}),signal:ctl.signal}:{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw new Error('respuesta '+r.status);return await r.arrayBuffer()}finally{clearTimeout(tm)}}
+async function desaUpdate(){
+  menu('❤ Actualizar DESA','Descargando los registros oficiales (Galicia, Madrid, Cataluña) y OpenStreetMap para el resto de España…<br><br>Puede tardar uno o dos minutos.',[{t:'Cerrar'}]);
+  var rep='',ok=0;
+  try{
+    await desaLoad();
+    var by={G:[],M:[],C:[],O:[]},prev={};
+    DESA.forEach(function(o){var f=o.f||'G';(by[f]=by[f]||[]).push(o);if(f==='O'&&o.id)prev[o.id]=o});
+    var NOM={G:'Galicia (Xunta)',M:'Comunidad de Madrid',C:'Cataluña',O:'OpenStreetMap (resto de España)'},fresh={};
+    var jobs=['G','M','C','O'].map(async function(k){
+      try{var l;
+        if(k==='O'){var last=null;for(var i=0;i<DURL.O.length&&!l;i++){try{l=dParseO(await dFetch(DURL.O[i],DQ),prev)}catch(e){last=e}}if(!l)throw last||new Error('sin respuesta')}
+        else l=(k==='G'?dParseG:k==='M'?dParseM:dParseC)(await dFetch(DURL[k]));
+        fresh[k]=l;ok++;return '✅ '+NOM[k]+': '+l.length;
+      }catch(e){fresh[k]=by[k]||[];return '⚠️ '+NOM[k]+': no se pudo'+(e&&e.message&&e.name!=='TypeError'?' ('+e.message+')':'')+'; se mantienen los que había'}});
+    rep=(await Promise.all(jobs)).join('<br>');
+    if(!ok)throw new Error('no se pudo descargar ninguna fuente');
+    var nd=dMerge(fresh.G.concat(fresh.M,fresh.C),fresh.O);
+    // varios DESA pueden compartir nombre y sitio: se comparan como listas
+    var bm={};DESA.forEach(function(o){(bm[dKey(o)]=bm[dKey(o)]||[]).push(dCmp(o))});
+    var nuevos=0,cambiados=0,quitados=0,pend=[];
+    nd.forEach(function(o){var l=bm[dKey(o)];if(!l){nuevos++;return}var i=l.indexOf(dCmp(o));if(i>=0)l.splice(i,1);else pend.push(o)});
+    pend.forEach(function(o){var l=bm[dKey(o)];if(l.length){l.shift();cambiados++}else nuevos++});
+    Object.keys(bm).forEach(function(k){quitados+=bm[k].length});
+    var f=new Date(),fs=('0'+f.getDate()).slice(-2)+'/'+('0'+(f.getMonth()+1)).slice(-2)+'/'+f.getFullYear();
+    DESA=nd;DESA_FUENTE='Registros oficiales + OpenStreetMap, actualizado el '+fs;
+    try{await idbSet('desa_es',{f:fs,d:nd})}catch(e){}
+    if(desaLayer){map.removeLayer(desaLayer);desaLayer=null;desaShowAll(true)}
+    menu('❤ DESA','✅ DESA actualizados ('+fs+').<br><br>'+rep+'<br><br>Ahora hay <b>'+nd.length.toLocaleString('es-ES')+'</b> DESA en España:<br>· '+nuevos+' nuevos<br>· '+cambiados+' con datos cambiados<br>· '+quitados+' retirados<br><br>Quedan guardados en el móvil y funcionan sin cobertura.',[{t:'Ver DESA',c:'p',f:function(){desaList('')}},{t:'Cerrar'}]);
+  }catch(e){
+    menu('❤ DESA','No se pudo actualizar'+(e&&e.message&&e.name!=='TypeError'?': '+esc(e.message):'')+'.<br><br>'+rep+'<br><br>Comprueba la conexión e inténtalo de nuevo. Se siguen usando los DESA que ya tenías.',[{t:'Volver',f:function(){desaList('')}}]);
+  }
+}
 function desaSearch(prev){
-  menu('Buscar DESA','<label class="lbl" for="dq">Concello o sitio</label><input id="dq" placeholder="Ej.: Monforte, piscina, Burela…" autocomplete="off" value="'+esc(prev||'')+'">',
+  menu('Buscar DESA','<label class="lbl" for="dq">Concello, provincia o sitio</label><input id="dq" placeholder="Ej.: Monforte, piscina, Getafe, Girona…" autocomplete="off" value="'+esc(prev||'')+'">',
     [{t:'Buscar',c:'p',keep:true,f:function(){var v=$('dq').value.trim();$('dgen').close();desaList(v)}},{t:'Todos',f:function(){desaList('')}}]);
   setTimeout(function(){try{$('dq').focus()}catch(e){}},200);
 }
 function desaItem(it,q){
   var o=it.o,dd=desaDist(it.d),p={lat:o.la,lng:o.lo};
-  menu('❤ '+esc(o.n),esc(o.m)+(dd?' · a '+dd:'')+'<br>Responsable: '+esc(o.s)+'<br>Tipo: '+esc(o.t),[
+  menu('❤ '+esc(o.n),esc(desaWhere(o))+(dd?' · a '+dd:'')+esc(desaInfo(o,'\n')).replace(/\n/g,'<br>'),[
     {t:'Ver en el mapa',c:'p',f:function(){closeAll();if(!desaLayer)desaShowAll(true);setTarget({lat:o.la,lng:o.lo,road:'❤ DESA',km:0,desa:o})}},
     {t:'Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.la)+','+c6(o.lo)+'&travelmode=walking'}},
     {t:'Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+c6(o.la)+','+c6(o.lo)+'&dirflg=w'}},
     {t:'Ir con MAPS.ME',f:function(){mme(o.la,o.lo,'DESA '+o.n)}},
-    {t:'Compartir ubicación del DESA',f:function(){via='share';sendText(signText('❤ DESA (desfibrilador)\n'+o.n+'\n'+o.m+' (Lugo)\nResponsable: '+o.s+'\nTipo: '+o.t+'\nCoordenadas: '+c6(o.la)+', '+c6(o.lo)+'\nGoogle Maps: '+gm(p)+'\nWaze: '+wz(p)))}},
+    {t:'Compartir ubicación del DESA',f:function(){via='share';sendText(signText('❤ DESA (desfibrilador)\n'+o.n+'\n'+desaWhere(o)+desaInfo(o,'\n')+'\nCoordenadas: '+c6(o.la)+', '+c6(o.lo)+'\nGoogle Maps: '+gm(p)+'\nWaze: '+wz(p)))}},
     {t:'Volver',f:function(){desaList(q)}}]);
 }
 function desaShowAll(quiet){
   desaLayer=L.layerGroup();
-  DESA.forEach(function(o){L.circleMarker([o.la,o.lo],{radius:7,color:'#FFFFFF',weight:2,fillColor:'#E53935',fillOpacity:1}).bindPopup('❤ DESA<br><b>'+esc(o.n)+'</b><br>'+esc(o.m)).addTo(desaLayer)});
+  // son más de 30.000: los 3000 más cercanos, dibujados en canvas
+  var c0=me||(target?{lat:target.lat,lng:target.lng}:null)||(function(){var c=map.getCenter();return {lat:c.lat,lng:c.lng}})();
+  var list=DESA.map(function(o){return {o:o,d:distM(c0.lat,c0.lng,o.la,o.lo)}}).sort(function(a,b){return a.d-b.d}).slice(0,3000);
+  var rend=L.canvas();
+  list.forEach(function(it){var o=it.o;L.circleMarker([o.la,o.lo],{renderer:rend,radius:7,color:'#FFFFFF',weight:2,fillColor:'#E53935',fillOpacity:1}).bindPopup('❤ DESA<br><b>'+esc(o.n)+'</b><br>'+esc(desaWhere(o))).addTo(desaLayer)});
   desaLayer.addTo(map);
-  if(!quiet){closeAll();if(me)map.setView([me.lat,me.lng],13);else map.fitBounds([[42.46,-7.93],[43.74,-7.02]]);toast('DESA en el mapa (puntos rojos). Toca uno para ver qué es.')}
+  if(!quiet){closeAll();if(me)map.setView([me.lat,me.lng],13);else map.setView([c0.lat,c0.lng],12);toast('DESA en el mapa (puntos rojos'+(DESA.length>3000?', los 3000 más cercanos':'')+'). Toca uno para ver qué es.')}
 }
 function desaHide(){if(desaLayer){map.removeLayer(desaLayer);desaLayer=null}toast('DESA quitados del mapa')}
 
 // ---------- 2.1.0: buscador de lugares (aldeas, lugares, barrios, parroquias…) ----------
 // Sin cobertura: Nomenclátor Geográfico Básico de España (IGN, CC BY 4.0), provincia de Lugo (lugares_lugo.tsv).
 // Con cobertura: además CartoCiudad (IGN) y OpenStreetMap, para toda España.
-var LUG=null,LUGload=null,lugQ='',lugNet=[];
+var LUGI=null,LUGIload=null,LUGC={},LUGorder=[],lugQ='',lugNet=[],lugGen=0,lugAll=null;
 var LUG_TIPO=['Capital de concello','Lugar','Barrio','Parroquia','Paraje','Monte','Edificio','Río / regato','Costa'],LUG_RANK=[0,0,1,2,4,5,3,6,6];
-var LUG_STOP={a:1,o:1,as:1,os:1,de:1,da:1,'do':1,das:1,dos:1,el:1,la:1,los:1,las:1,del:1,en:1,y:1,e:1};
-function lnorm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9ñ]+/g,' ').trim()}
-function lugLoad(){
-  if(LUG)return Promise.resolve(LUG);
-  if(!LUGload)LUGload=fetch('lugares_lugo.tsv').then(function(r){if(!r.ok)throw new Error('http');return r.text()}).then(function(t){
-    var L=t.split('\n'),M=[],P=[],out=[];
-    for(var i=0;i<L.length;i++){var l=L[i];if(!l)continue;
-      if(l.indexOf('#M\t')===0){M=l.slice(3).split('\t');continue}
-      if(l.indexOf('#P\t')===0){P=l.slice(3).split('\t');continue}
-      var f=l.split('\t');if(f.length<6)continue;
-      var m=+f[4],q=+f[5];
-      out.push({n:f[0],k:lnorm(f[0]),t:+f[1],lat:f[2]/1e5,lng:f[3]/1e5,muni:m>=0?M[m]||'':'',par:q>=0?P[q]||'':''});
-    }
-    LUG=out;return out;
-  }).catch(function(e){LUGload=null;throw e});
-  return LUGload;
+var LUG_STOP={a:1,o:1,as:1,os:1,de:1,da:1,'do':1,das:1,dos:1,el:1,la:1,los:1,las:1,del:1,en:1,y:1,e:1,i:1};
+function lnorm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+// 2.2.0: toda España, un archivo por provincia (lugares/pXX.tsv) + índice
+function lugIndex(){
+  if(LUGI)return Promise.resolve(LUGI);
+  if(!LUGIload)LUGIload=fetch('lugares/index.json').then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){
+    LUGI=j.p.map(function(p){return {c:p.c,n:p.n==='None'?'':p.n,k:lnorm(String(p.n).replace('/',' ')),bb:p.bb,cnt:p.k}});return LUGI}).catch(function(e){LUGIload=null;throw e});
+  return LUGIload;
 }
-function lugSearch(q){
-  var nq=lnorm(q),res=[];if(nq.length<2||!LUG)return res;
-  var toks=nq.split(' ').filter(function(t){return t&&!LUG_STOP[t]});if(!toks.length)toks=[nq];
-  for(var i=0;i<LUG.length;i++){var p=LUG[i],sc;
-    if(p.k===nq)sc=0;else if(p.k.indexOf(nq)===0)sc=1;else if(p.k.indexOf(nq)>=0)sc=2;
-    else{var inName=false,ok=true,hay=null;
-      for(var j=0;j<toks.length;j++){var t=toks[j];if(p.k.indexOf(t)>=0){inName=true;continue}
-        if(hay===null)hay=lnorm(p.par)+' '+lnorm(p.muni);if(hay.indexOf(t)<0){ok=false;break}}
-      if(!ok||!inName)continue;
-      sc=nq.indexOf(p.k+' ')===0?1:((' '+p.k).indexOf(' '+toks[0])>=0?3:4)}
-    p.score=sc*10+LUG_RANK[p.t]||0;p.d=me?distM(me.lat,me.lng,p.lat,p.lng):-1;res.push(p);
+function lugParse(code,t,filter){
+  var L=t.split('\n'),M=[],P=[],out=[],pn='';
+  for(var x=0;x<LUGI.length;x++)if(LUGI[x].c===code)pn=LUGI[x].n;
+  for(var i=0;i<L.length;i++){var l=L[i];if(!l)continue;
+    if(l.charCodeAt(0)===35){if(l.indexOf('#M\t')===0)M=l.slice(3).split('\t');else if(l.indexOf('#P\t')===0)P=l.slice(3).split('\t');continue}
+    var t1=l.indexOf('\t');if(t1<=0)continue;
+    var n=l.slice(0,t1),k=lnorm(n);
+    if(filter){var any=false;for(var j=0;j<filter.length;j++)if(k.indexOf(filter[j])>=0){any=true;break}if(!any)continue}
+    var f=l.split('\t');if(f.length<6)continue;
+    var m=+f[4],q=+f[5];
+    out.push({n:n,k:k,t:+f[1],lat:f[2]/1e5,lng:f[3]/1e5,muni:m>=0?M[m]||'':'',par:q>=0?P[q]||'':'',prov:pn});
   }
-  res.sort(function(x,y){return x.score-y.score||(x.d>=0&&y.d>=0?x.d-y.d:x.n.localeCompare(y.n))});
-  return res.slice(0,60);
+  return out;
 }
-function lugWhere(p){return [p.par,p.muni].filter(Boolean).join(', ')}
-function lugLabel(p){return '📍 '+esc(p.n)+'<small>'+esc([LUG_TIPO[p.t]||'Lugar',p.par,p.muni,p.d>=0?desaDist(p.d):'',p.src||''].filter(Boolean).join(' · '))+'</small>'}
+function lugFile(code){return fetch('lugares/p'+code+'.tsv').then(function(r){if(!r.ok)throw new Error('http');return r.text()})}
+async function lugLoadP(code){
+  if(LUGC[code])return LUGC[code];
+  var arr=lugParse(code,await lugFile(code),null);
+  LUGC[code]=arr;LUGorder.push(code);
+  while(LUGorder.length>5){delete LUGC[LUGorder.shift()]}
+  return arr;
+}
+function lugBoxD(p,la,lo){var b=p.bb,dy=la<b[0]?b[0]-la:la>b[2]?la-b[2]:0,dx=lo<b[1]?b[1]-lo:lo>b[3]?lo-b[3]:0;return Math.max(dy,dx*Math.cos(la*Math.PI/180))}
+function lugNear(q){
+  var la=43.0,lo=-7.55;if(me){la=me.lat;lo=me.lng}else if(target){la=target.lat;lo=target.lng}
+  var out=[],nq=' '+lnorm(q)+' ';
+  LUGI.forEach(function(p){if(p.k.split(' ').some(function(w){return w.length>=4&&nq.indexOf(' '+w+' ')>=0})&&out.indexOf(p.c)<0)out.push(p.c)});
+  var ps=LUGI.slice().sort(function(x,y){return lugBoxD(x,la,lo)-lugBoxD(y,la,lo)});
+  for(var i=0;i<ps.length&&out.length<5;i++)if(lugBoxD(ps[i],la,lo)<0.35&&out.indexOf(ps[i].c)<0)out.push(ps[i].c);
+  if(!out.length&&ps.length)out.push(ps[0].c);
+  return out;
+}
+function lugToks(nq){var t=nq.split(' ').filter(function(t){return t&&!LUG_STOP[t]});return t.length?t:[nq]}
+function lugScore(p,nq,toks){var sc;
+  if(p.k===nq)sc=0;else if(p.k.indexOf(nq)===0)sc=1;else if(p.k.indexOf(nq)>=0)sc=2;
+  else{var inName=false,hay=null;
+    for(var j=0;j<toks.length;j++){var t=toks[j];if(p.k.indexOf(t)>=0){inName=true;continue}
+      if(hay===null)hay=lnorm(p.par)+' '+lnorm(p.muni)+' '+lnorm(p.prov);if(hay.indexOf(t)<0)return -1}
+    if(!inName)return -1;
+    sc=nq.indexOf(p.k+' ')===0?1:((' '+p.k).indexOf(' '+toks[0])>=0?3:4)}
+  return sc*10+(LUG_RANK[p.t]||0)}
+function lugRank(res){res.forEach(function(p){p.d=me?distM(me.lat,me.lng,p.lat,p.lng):-1});
+  res.sort(function(x,y){return x.score-y.score||(x.d>=0&&y.d>=0?x.d-y.d:x.n.localeCompare(y.n))});return res}
+async function lugSearch(q){
+  var nq=lnorm(q),res=[];if(nq.length<2)return res;
+  await lugIndex();var toks=lugToks(nq),codes=lugNear(q);
+  for(var c=0;c<codes.length;c++){var arr=await lugLoadP(codes[c]);
+    for(var i=0;i<arr.length;i++){var s=lugScore(arr[i],nq,toks);if(s>=0)res.push(Object.assign({},arr[i],{score:s}))}}
+  return lugRank(res).slice(0,60);
+}
+async function lugSearchAll(q,my){
+  var nq=lnorm(q),res=[];await lugIndex();var toks=lugToks(nq);
+  for(var i=0;i<LUGI.length;i++){
+    if(my!==lugGen)return null;
+    var st=$('lst');if(st)st.textContent='Buscando en toda España… '+Math.round(i*100/LUGI.length)+' % ('+LUGI[i].n+')';
+    var c=LUGI[i].c,arr=LUGC[c];
+    if(!arr){try{arr=lugParse(c,await lugFile(c),toks)}catch(e){continue}}
+    for(var j=0;j<arr.length;j++){var s=lugScore(arr[j],nq,toks);if(s>=0)res.push(Object.assign({},arr[j],{score:s}))}
+    if(res.length>4000)res=lugRank(res).slice(0,400);
+    await new Promise(function(r){setTimeout(r,0)});
+  }
+  return lugRank(res).slice(0,150);
+}
+function lugWhere(p){var w=[p.par,p.muni].filter(Boolean).join(', ');if(p.prov&&lnorm(p.prov)!==lnorm(p.muni))w+=(w?' ':'')+'('+p.prov+')';return w}
+function lugLabel(p){var pr=p.prov&&lnorm(p.prov)!==lnorm(p.muni)?' ('+p.prov+')':'';return '📍 '+esc(p.n)+'<small>'+esc([LUG_TIPO[p.t]||'Lugar',p.par,(p.muni||'')+pr,p.d>=0?desaDist(p.d):'',p.src||''].filter(Boolean).join(' · '))+'</small>'}
 var lugShown=[];
-function lugRender(){
-  var q=($('lq')||{}).value||'';lugQ=q;
-  var st=$('lst'),box=$('lres');if(!st||!box)return;
-  if(!LUG){st.textContent='Cargando los lugares de Lugo…';box.innerHTML='';return}
-  if(lnorm(q).length<2){lugShown=[];box.innerHTML='';st.textContent='Escribe al menos 2 letras. Funciona sin cobertura para toda la provincia de Lugo ('+LUG.length+' nombres). Puedes añadir la parroquia o el concello: «A Pena Baralla».';return}
-  var r=lugSearch(q),net=lugNet.filter(function(p){return p.q===q});
-  lugShown=net.concat(r);
+function lugShow(list,msg){
+  var box=$('lres'),st=$('lst');if(!box)return;
+  var net=lugNet.filter(function(p){return p.q===lugQ});
+  lugShown=net.concat(list||[]);
   box.innerHTML=lugShown.map(function(p,i){return '<button data-i="'+i+'">'+lugLabel(p)+'</button>'}).join('');
   Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){lugItem(lugShown[+b.getAttribute('data-i')])}});
-  st.textContent=(net.length?'Internet: '+net.length+' resultado(s) arriba. ':'')+(r.length?(r.length>=60?'Más de 60 resultados: añade la parroquia o el concello.':r.length+' resultado(s) sin conexión.')+(me?' Ordenados por cercanía.':''):'Sin resultados en la lista de la app. Pulsa «Buscar también en internet».');
+  if(st)st.textContent=(net.length?'Internet: '+net.length+' resultado(s) arriba. ':'')+msg;
+}
+async function lugRender(){
+  var q=($('lq')||{}).value||'';lugQ=q;lugAll=null;var my=++lugGen;
+  var st=$('lst'),box=$('lres');if(!st||!box)return;
+  if(lnorm(q).length<2){lugShown=[];box.innerHTML='';
+    st.textContent='Escribe al menos 2 letras. Sin cobertura busca en tu zona al momento ('+(LUGI?LUGI.reduce(function(a,p){return a+p.cnt},0).toLocaleString('es-ES'):'más de un millón de')+' nombres de toda España). Añade la parroquia, el concello o la provincia: «A Pena Baralla», «Villanueva Cuenca».';return}
+  st.textContent='Buscando…';
+  var r;try{r=await lugSearch(q)}catch(e){if(my===lugGen)st.textContent='No se pudo cargar la lista de lugares de tu zona. Ábrela una vez con conexión (o usa «Descargar España»).';return}
+  if(my!==lugGen)return;
+  var zona=lugNear(q).map(function(c){for(var i=0;i<LUGI.length;i++)if(LUGI[i].c===c)return LUGI[i].n;return c}).join(', ');
+  if(!r.length){lugAllEs(true);return}
+  lugShow(r,r.length?(r.length>=60?'Más de 60 resultados en '+zona+': añade la parroquia o el concello.':r.length+' resultado(s) en '+zona+'.')+(me?' Ordenados por cercanía.':'')+' ¿No es? Pulsa «Toda España».':'Nada en tu zona ('+zona+'). Pulsa «Toda España» o «Internet».');
+}
+async function lugAllEs(auto){
+  var q=$('lq').value.trim();if(lnorm(q).length<2){if(auto!==true)toast('Escribe el nombre del lugar');return}
+  var my=++lugGen;lugQ=q;
+  var r=await lugSearchAll(q,my);if(r===null||my!==lugGen)return;
+  lugShow(r,r.length?'Toda España: '+r.length+(r.length>=150?'+ (los mejores)':'')+' resultado(s)'+(me?', los más cercanos primero.':'.'):'No hay ningún lugar con ese nombre en España (o faltan provincias por descargar). Prueba «Internet».');
+}
+async function lugDownloadAll(){
+  try{await lugIndex()}catch(e){toast('Sin conexión');return}
+  var st=$('lst'),ok=0,tot=LUGI.length;
+  for(var i=0;i<tot;i++){if(st)st.textContent='Descargando España para usar sin conexión… '+Math.round(i*100/tot)+' %';
+    try{await lugFile(LUGI[i].c);ok++}catch(e){}}
+  if(st)st.textContent=ok===tot?'✅ Toda España descargada: el buscador funciona sin cobertura en cualquier sitio.':'Descargadas '+ok+' de '+tot+' provincias. Vuelve a pulsar con mejor conexión.';
+  try{localStorage.setItem('jichkm.lugall',ok===tot?'1':'')}catch(e){}
 }
 function lugOpen(){
-  menu('🔎 Buscar lugar','<input id="lq" placeholder="Aldea, lugar, barrio, parroquia… (ej.: Chavín Corgo)" autocomplete="off" autocapitalize="sentences" value="'+esc(lugQ)+'"><div id="lst" style="font-size:12.5px;color:var(--dim);margin:6px 0 8px"></div><div id="lres" style="max-height:52vh;overflow:auto"></div>',[
-    {t:'🌐 Buscar también en internet (toda España)',c:'p',keep:true,f:lugOnline},
+  var full=false;try{full=localStorage.getItem('jichkm.lugall')==='1'}catch(e){}
+  menu('🔎 Buscar lugar (toda España)','<input id="lq" placeholder="Aldea, lugar, barrio, parroquia… (ej.: Chavín Corgo)" autocomplete="off" autocapitalize="sentences" value="'+esc(lugQ)+'"><div id="lst" style="font-size:12.5px;color:var(--dim);margin:6px 0 8px"></div><div id="lres" style="max-height:48vh;overflow:auto"></div>',[
+    {t:'🇪🇸 Buscar en toda España (sin conexión)',c:'p',keep:true,f:function(){lugAllEs()}},
+    {t:'🌐 Buscar también en internet',keep:true,f:lugOnline},
+    {t:full?'✅ España descargada (volver a descargar)':'⬇️ Descargar toda España para usar sin cobertura (≈14 MB)',keep:true,f:lugDownloadAll},
     {t:'Cerrar'}]);
   var inp=$('lq'),tm=null;
-  inp.oninput=function(){clearTimeout(tm);tm=setTimeout(lugRender,180)};
+  inp.oninput=function(){clearTimeout(tm);tm=setTimeout(lugRender,250)};
   inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();inp.blur();lugRender()}};
-  lugRender();
-  lugLoad().then(lugRender).catch(function(){var st=$('lst');if(st)st.textContent='No se pudo cargar la lista de lugares. Abre la app una vez con conexión para guardarla.'});
+  lugIndex().then(lugRender).catch(function(){var st=$('lst');if(st)st.textContent='No se pudo cargar la lista de lugares. Abre la app una vez con conexión.'});
   setTimeout(function(){try{inp.focus()}catch(e){}},250);
 }
 function lugNice(n){n=String(n||'').replace(/^(LUGAR|ALDEA|BARRIO|BARRIADA|CASERIO|CASERÍO|PARAJE|SITIO|DISEMINADO)\s+/,'').trim();
@@ -1411,14 +1602,13 @@ async function lugOnline(){
       var p={n:n,par:par===n?'':par,muni:muni,t:/^(hamlet|village|isolated_dwelling|locality|town)$/.test(ty)?1:/^(neighbourhood|suburb|quarter)$/.test(ty)?2:6,lat:+o.lat,lng:+o.lon,src:'OpenStreetMap'};
       if(lugMatch(p,q))out.push(p)});
   }catch(e){}
-  var uniq=[],local=lugSearch(q);
+  var uniq=[],local=lugShown.filter(function(p){return !p.src});
   out.forEach(function(p){p.d=me?distM(me.lat,me.lng,p.lat,p.lng):-1;p.q=q;
     if(uniq.concat(local).some(function(u){return lnorm(u.n)===lnorm(p.n)&&distM(u.lat,u.lng,p.lat,p.lng)<400}))return;uniq.push(p)});
   if(me)uniq.sort(function(x,y){return x.d-y.d});
   lugNet=lugNet.filter(function(p){return p.q!==q}).concat(uniq);
   if(!$('lq'))return;
-  lugRender();
-  $('lst').textContent=(out.length?'Internet: '+uniq.length+' resultado(s) nuevo(s), arriba de la lista. ':'Internet: sin resultados o sin conexión. ')+$('lst').textContent.replace(/^Internet:[^.]*\.\s*/,'');
+  lugQ=q;lugShow(local,out.length?'':'Internet: sin resultados o sin conexión.');
 }
 function lugItem(p){
   var ll=c6(p.lat)+','+c6(p.lng),w=lugWhere(p);
@@ -1429,6 +1619,7 @@ function lugItem(p){
     {t:'Ir con MAPS.ME',f:function(){mme(p.lat,p.lng,p.n)}},
     {t:'Compartir ubicación',f:function(){via='share';var q={lat:p.lat,lng:p.lng};sendText(signText('📍 '+p.n+(w?'\n'+w:'')+'\nCoordenadas: '+c6(p.lat)+', '+c6(p.lng)+'\nGoogle Maps: '+gm(q)+'\nWaze: '+wz(q)))}},
     {t:'Guardar en Mis sitios',f:function(){closeAll();nameGen({lat:p.lat,lng:p.lng,nombre:p.n,dir:p.n,loc:w},true)}},
+    {t:'🏛 Catastro de este punto',f:function(){catQuery(p.lat,p.lng,p.n)}},
     {t:'Volver',f:lugOpen}]);
 }
 async function lugTarget(p){
@@ -1441,6 +1632,92 @@ async function lugTarget(p){
   toast('📍 '+p.n);
 }
 $('blug').onclick=lugOpen;
+
+// ---------- 2.2.0: Catastro (datos públicos de la Sede Electrónica del Catastro; sin titulares) ----------
+var CAT_OVC='https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/',CAT_WMS='https://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx',catL=null;
+function catTag(x,t){var m=new RegExp('<'+t+'>([^<]*)</'+t+'>').exec(x);return m?m[1].trim().replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&'):''}
+function catTags(x,t){var re=new RegExp('<'+t+'>([\\s\\S]*?)</'+t+'>','g'),m,o=[];while((m=re.exec(x)))o.push(m[1]);return o}
+async function catGet(u){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},15000);try{var r=await fetch(u,{signal:ctl.signal});return await r.text()}finally{clearTimeout(tm)}}
+function catSede(rc){var r=rc.slice(0,14);return 'https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1='+r.slice(0,7)+'&rc2='+r.slice(7)}
+var CAT_MAPA='https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?buscar=S';
+async function catDetails(r){
+  try{var x=await catGet(CAT_OVC+'OVCCallejero.asmx/Consulta_DNPRC?Provincia=&Municipio=&RC='+encodeURIComponent(r.rc));
+    var l=catTags(x,'rcdnp');r.inm=[];
+    if(l.length)l.forEach(function(it){var rc=catTag(it,'pc1')+catTag(it,'pc2')+catTag(it,'car')+catTag(it,'cc1')+catTag(it,'cc2');var es=catTag(it,'es'),pt=catTag(it,'pt'),pu=catTag(it,'pu');if(rc.length>=14)r.inm.push(rc+(es?' Esc.'+es:'')+(pt?' Pl.'+pt:'')+(pu?' Pta.'+pu:''))});
+    else{if(!r.ldt)r.ldt=catTag(x,'ldt');r.uso=catTag(x,'luso');r.sfc=catTag(x,'sfc');r.ant=catTag(x,'ant');var car=catTag(x,'car');if(car)r.inm.push(r.rc+car+catTag(x,'cc1')+catTag(x,'cc2'))}
+  }catch(e){}
+}
+async function catByCoords(lat,lng){
+  var r={lat:lat,lng:lng,rc:'',ldt:'',dis:-1,inm:[]},X=lng.toFixed(7),Y=lat.toFixed(7);
+  try{
+    var x=await catGet(CAT_OVC+'OVCCoordenadas.asmx/Consulta_RCCOOR?SRS=EPSG:4326&Coordenada_X='+X+'&Coordenada_Y='+Y);
+    if(catTag(x,'pc1')){r.rc=catTag(x,'pc1')+catTag(x,'pc2');r.ldt=catTag(x,'ldt');r.dis=0}
+    else{
+      var x2=await catGet(CAT_OVC+'OVCCoordenadas.asmx/Consulta_RCCOOR_Distancia?SRS=EPSG:4326&Coordenada_X='+X+'&Coordenada_Y='+Y),best=1e9;
+      catTags(x2,'pcd').forEach(function(it){var d=parseFloat(catTag(it,'dis'));if(isNaN(d))d=1e8;if(catTag(it,'pc1')&&d<best){best=d;r.rc=catTag(it,'pc1')+catTag(it,'pc2');r.ldt=catTag(it,'ldt');r.dis=d}});
+      if(!r.rc)r.err=catTag(x,'des')||catTag(x2,'des')||'No hay ninguna parcela catastral en ese punto.';
+    }
+  }catch(e){r.net=true;r.err='No se pudo consultar el Catastro desde la app (sin cobertura o el Catastro no responde).'}
+  if(r.rc)await catDetails(r);
+  return r;
+}
+async function catByRc(rcIn){
+  var rc=String(rcIn||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase(),r={rc:'',ldt:'',dis:0,inm:[]};
+  if([14,18,20].indexOf(rc.length)<0){r.err='La referencia catastral tiene 14 o 20 caracteres.';return r}
+  try{var x=await catGet(CAT_OVC+'OVCCoordenadas.asmx/Consulta_CPMRC?Provincia=&Municipio=&SRS=EPSG:4326&RC='+rc.slice(0,14));
+    var xc=catTag(x,'xcen'),yc=catTag(x,'ycen');
+    if(!xc){r.err=catTag(x,'des')||'No se encontró esa referencia catastral.';return r}
+    r.lng=parseFloat(xc.replace(',','.'));r.lat=parseFloat(yc.replace(',','.'));r.rc=(catTag(x,'pc1')+catTag(x,'pc2'))||rc.slice(0,14);r.ldt=catTag(x,'ldt');
+  }catch(e){r.net=true;r.err='No se pudo consultar el Catastro desde la app (sin cobertura o el Catastro no responde).';r.rcq=rc;return r}
+  await catDetails(r);return r;
+}
+function catText(r,where){
+  var s='Referencia catastral:\n'+r.rc;
+  if(r.dis>0)s+='\n(parcela más cercana a '+(where||'ese punto')+', a '+Math.round(r.dis)+' m)';
+  if(r.ldt)s+='\n\n'+r.ldt;
+  if(r.uso)s+='\nUso: '+r.uso;if(r.sfc&&r.sfc!=='0')s+='\nSuperficie construida: '+r.sfc+' m²';if(r.ant)s+='\nAño de construcción: '+r.ant;
+  if(r.inm&&r.inm.length===1&&r.inm[0].length>=20)s+='\nInmueble: '+r.inm[0];
+  else if(r.inm&&r.inm.length>1){s+='\n\n'+r.inm.length+' inmuebles en la parcela:';r.inm.slice(0,12).forEach(function(i){s+='\n· '+i});if(r.inm.length>12)s+='\n…'}
+  return s;
+}
+function catWait(){menu('🏛 Catastro','Consultando el Catastro…',[{t:'Cerrar'}])}
+function catError(r){
+  var b=[];
+  if(r.net)b.push({t:'🏛 Abrir el mapa de la Sede del Catastro',c:'p',f:function(){location.href=r.rcq?'https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?refcat='+r.rcq.slice(0,14):CAT_MAPA}});
+  b.push({t:'Volver',f:catOpen});
+  menu('🏛 Catastro',esc(r.err),b);
+}
+async function catQuery(lat,lng,where){catWait();var r=await catByCoords(lat,lng);if(r.err)catError(r);else catResult(r,where)}
+function catResult(r,where){
+  var ll=c6(r.lat)+','+c6(r.lng),q={lat:r.lat,lng:r.lng};
+  menu('🏛 Catastro','<div class="rcbig">'+esc(r.rc)+'</div><div style="white-space:pre-line;font-size:14px">'+esc(catText(r,where).replace(/^Referencia catastral:\n[^\n]*\n?/,''))+'</div>',[
+    {t:'📋 Copiar la referencia',c:'p',keep:true,f:function(){try{navigator.clipboard.writeText(r.rc).then(function(){toast('Copiada: '+r.rc)},function(){toast(r.rc)})}catch(e){toast(r.rc)}}},
+    {t:'📤 Compartir',f:function(){via='share';sendText(signText('🏛 Catastro\n'+catText(r,where)+'\nCoordenadas: '+c6(r.lat)+', '+c6(r.lng)+'\nSede del Catastro: '+catSede(r.rc)+'\nGoogle Maps: '+gm(q)+'\nWaze: '+wz(q)))}},
+    {t:'🗺 Ver en el mapa',f:function(){closeAll();if(!catL)catLayer(true);lugTarget({n:'Catastro '+r.rc,t:1,lat:r.lat,lng:r.lng,par:r.ldt,muni:''})}},
+    {t:'🏛 Abrir en la Sede del Catastro',f:function(){location.href=catSede(r.rc)}},
+    {t:'Google Maps',f:function(){location.href=gm(q)}},
+    {t:'MAPS.ME',f:function(){mme(r.lat,r.lng,'Catastro '+r.rc)}},
+    {t:'Cerrar'}]);
+}
+function catAskRc(){
+  menu('🔎 Referencia catastral','<input id="crc" placeholder="Ej.: 27031A12300045 o 9872023VH5797S0001WX" autocomplete="off" autocapitalize="characters">',[
+    {t:'Buscar',c:'p',f:async function(){var v=$('crc')?$('crc').value:'';catWait();var r=await catByRc(v);if(r.err)catError(r);else catResult(r,null)}},
+    {t:'Volver',f:catOpen}]);
+  setTimeout(function(){try{$('crc').focus()}catch(e){}},250);
+}
+function catLayer(on){
+  if(on&&!catL){catL=L.tileLayer.wms(CAT_WMS,{layers:'Catastro',format:'image/png',transparent:true,version:'1.1.1',maxZoom:20,opacity:.85,attribution:'Catastro'}).addTo(map);if(map.getZoom()<16)map.setZoom(17);toast('Parcelas del Catastro en el mapa (acércate para ver los números)')}
+  else if(!on&&catL){map.removeLayer(catL);catL=null;toast('Parcelas quitadas del mapa')}
+}
+function catOpen(){
+  var b=[{t:'📍 Finca o inmueble en mi posición',c:'p',f:function(){if(!me){toast('Aún no hay ubicación');startGeo();return}catQuery(me.lat,me.lng,'tu posición')}}];
+  if(target)b.push({t:'🎯 Finca en el punto marcado del mapa',f:function(){catQuery(target.lat,target.lng,'el punto marcado')}});
+  b.push({t:'🔎 Buscar por referencia catastral',f:catAskRc});
+  b.push({t:catL?'🗺 Quitar las parcelas del mapa':'🗺 Ver las parcelas del Catastro en el mapa',f:function(){catLayer(!catL)}});
+  b.push({t:'Cerrar'});
+  menu('🏛 Catastro','Referencia catastral de fincas e inmuebles (datos públicos de la Sede Electrónica del Catastro). Necesita conexión.',b);
+}
+$('bcat').onclick=catOpen;
 $('bdesa').onclick=function(){desaList('')};
 
 // ---------- 1.9.1: metrónomo RCP (guías ERC 2025: 100-120/min, 5-6 cm) ----------
@@ -1508,11 +1785,11 @@ $('drcp').addEventListener('close',function(){if(RCP.run)rcpStop()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&RCP.run&&RCP.wake===null){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){RCP.wake=w})}catch(e){}}});
 var _show3=show;
 show=function(f){
-  if(f&&f.desa){$('road').textContent='❤ '+f.desa.n;$('km').textContent='DESA';$('dir').innerHTML='&nbsp;';$('sub').textContent=f.desa.m+' · '+f.desa.t;return}
+  if(f&&f.desa){$('road').textContent='❤ '+f.desa.n;$('km').textContent='DESA';$('dir').innerHTML='&nbsp;';$('sub').textContent=desaWhere(f.desa)+(f.desa.t?' · '+f.desa.t:'');return}
   _show3(f);
 };
 var _shareTarget3=shareTarget;
-shareTarget=function(){var f=target;if(f&&f.desa)return {lat:f.lat,lng:f.lng,label:'❤ DESA: '+f.desa.n+'\n'+f.desa.m};return _shareTarget3()};
+shareTarget=function(){var f=target;if(f&&f.desa)return {lat:f.lat,lng:f.lng,label:'❤ DESA: '+f.desa.n+'\n'+desaWhere(f.desa)};return _shareTarget3()};
 
 // ---------- 1.8.3: «Mi pos.» con ubicación detallada ----------
 var SMALLW=['de','del','la','las','los','el','y','a','da','do','das','dos','e','o','en'];
