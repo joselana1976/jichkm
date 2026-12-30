@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jich KM</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jich KM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050A07">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+:root{--bg:#050A07;--card:#0D2418;--card2:#0A1710;--line:#1E4D33;--fg:#E6F4EA;--dim:#8AA595;--acc:#2FBF71;--hi:#6EE7A0;--bad:#FF6B5E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-system,system-ui,sans-serif}
+body{display:flex;flex-direction:column;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.top{padding:calc(env(safe-area-inset-top) + 12px) 16px 14px;background:linear-gradient(180deg,#0F3A24,#0A1F14 60%,var(--bg));border-radius:0 0 22px 22px;margin-bottom:10px;box-shadow:0 6px 18px #000a}
+#road{font-size:22px;font-weight:800}
+#km{font-size:42px;font-weight:800;color:var(--acc);letter-spacing:-.5px;line-height:1.1}
+#dir{font-size:16px;font-weight:700;min-height:1.3em}
+#sub{font-size:13px;color:var(--dim)}
+.row{display:flex;gap:8px;padding:0 12px 8px}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--fg);font-size:16px;padding:11px 12px;font-family:inherit;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+::placeholder{color:var(--dim)}
+.row input{flex:1;min-width:0}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;font-size:15px;font-weight:700;padding:11px 8px;flex:1;font-family:inherit;min-height:46px}
+button.p{background:var(--acc);color:#04110A;border-color:var(--acc)}
+button.g{color:var(--hi)}
+button.a{color:var(--acc)}
+button.bad{color:var(--bad)}
+button:active{opacity:.7}
+button:disabled{opacity:.45}
+#map{flex:1;min-height:180px;background:#000}
+.leaflet-container{background:#050A07}
+.leaflet-bar{border:1px solid var(--line)!important;border-radius:12px!important;overflow:hidden}
+.leaflet-bar a{background:var(--card)!important;color:var(--fg)!important;border-bottom-color:var(--line)!important}
+.leaflet-control-attribution{background:#050A07c0!important;color:var(--dim)!important}
+.leaflet-control-attribution a{color:var(--hi)!important}
+.btns{padding:8px 12px 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btns .w{grid-column:1/-1}
+.btns .w2{grid-column:span 2}
+button.desa{color:#FF6B6B}
+button.lug{color:#7FD3FF}
+button.cat{color:#E8C26A}
+.rcbig{font-size:22px;font-weight:800;letter-spacing:.5px;color:#E8C26A;word-break:break-all;margin:4px 0 8px;user-select:all;-webkit-user-select:all}
+#lres button,#cres button{text-align:left;width:100%;margin:0 0 6px;padding:10px 12px;font-size:15px}
+#lres small,#cres small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:2px}
+#drcp{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 20px) 20px 20px;background:linear-gradient(180deg,#3A0F12,#1A0709 50%,#050A07);color:#fff;text-align:center}
+#drcp::backdrop{background:#050A07}
+.rcph{font-size:24px;font-weight:800}
+.rcpsteps{text-align:left;font-size:14px;color:#F3D9D9;padding-left:20px;margin:10px 0}
+#rcpbig{font-size:72px;font-weight:800;color:#FF6B6B;line-height:1.1;margin-top:8px}
+#rcpinfo{font-size:19px;font-weight:700;min-height:26px}
+#rcptime{font-size:15px;color:#C9A9A9;min-height:22px}
+#drcp button{width:100%;margin-top:10px;background:#2A1214;border:1px solid #6B2A2E;color:#fff;font-size:14px}
+#drcp #rcpgo{background:#C62828;font-size:22px;padding:20px;font-weight:800}
+.rcpnote{font-size:12px;color:#C9A9A9;margin-top:10px}
+#results{padding:0 12px;display:flex;flex-direction:column;gap:6px}
+#results button{text-align:left;font-weight:500}
+.sig{text-align:center;font-size:11px;letter-spacing:.12em;color:var(--acc);opacity:.75;font-style:italic;padding:2px 0 4px}
+.cpr{text-align:center;font-size:9.5px;letter-spacing:.02em;color:var(--acc);opacity:.7;line-height:1.35;padding:0 8px 10px}
+dialog{background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:20px;width:min(94vw,480px);max-height:88vh;padding:16px;overflow:auto}
+dialog::backdrop{background:#000b}
+dialog h3{margin:0 0 10px;font-size:19px}
+.lbl{font-size:13px;color:var(--dim);margin:10px 0 4px;display:block}
+textarea{min-height:90px}
+#thumbs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#thumbs div{position:relative}
+#thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
+#thumbs b{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;font-size:14px;line-height:22px}
+label.file{display:block;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:11px;margin-top:10px;color:var(--hi);font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px}
+.opt small{display:block;font-weight:400;color:var(--dim);font-size:13px;margin-top:2px}
+.col{display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{flex:0 0 auto;min-height:36px;padding:6px 12px;border-radius:18px;font-size:14px}
+.chips button.on{background:var(--acc);color:#04110A}
+.fav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;font-weight:400;display:block;width:100%}
+.fav b{color:var(--hi);font-size:16px}
+.fav span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.gsub{font-size:13px;color:var(--dim);margin:-4px 0 10px}
+button.pill{border-radius:24px;font-size:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;font-weight:400;display:block;width:100%}
+.gcard .gt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.gcard b{color:#fff;font-size:17px}
+.gcard i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.gcard .gw{display:block;font-size:13.5px;color:#CFE3D7;margin-top:4px;white-space:pre-line}
+.gcard .gd{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.empty{color:var(--dim);font-size:14px;text-align:center;padding:14px}
+.warn{color:var(--bad);font-size:13px;min-height:1em;margin-top:4px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0D2418f2;border:1px solid var(--line);padding:9px 16px;border-radius:20px;font-size:14px;display:none;max-width:90vw;text-align:center;z-index:9999}
+.you{width:16px;height:16px;border-radius:50%;background:#1FA35C;border:3px solid #fff;box-shadow:0 0 4px #000a}
+#dlock{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 36px) 24px 24px;background:linear-gradient(180deg,#0F3A24,#0A1F14 45%,#050A07)}
+#dlock::backdrop{background:#050A07}
+#dlock input{margin-bottom:2px}
+.lhead{font-size:32px;font-weight:800;color:var(--acc);text-align:center}
+.lsub{font-size:19px;font-weight:700;text-align:center;margin-top:6px}
+.lmsg{font-size:14px;color:var(--dim);text-align:center}
+.lmsg.small{font-size:12px}
+.code{font:700 21px ui-monospace,Menlo,monospace;color:var(--acc);text-align:center;margin:10px 0 14px;word-break:break-word}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 8px;background:#0D2418;border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{font-size:15px;padding:10px 6px;border:0;background:transparent;border-radius:10px;color:var(--dim)}
+.tabs button.on{background:#1F8A50;color:#fff}
+.fhead h3{margin:0}
+.sec{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin:16px 4px 2px}
+.tile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:8px;font-weight:400}
+.tile[hidden]{display:none}
+.tile .ti{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.tile .tt{flex:1;min-width:0}
+.tile b{display:block;color:#fff;font-size:16px}
+.tile small{display:block;color:#A9C2B4;font-size:13px;margin-top:2px}
+.tile .tc{color:var(--c);font-size:24px;line-height:1}
+#gbtns .tile{margin-top:6px}
+.grid2x{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid2x button{font-size:14px}
+#gbtns button{text-align:left}
+.pin{width:18px;height:18px;border-radius:50%;background:var(--hi);border:3px solid #050A07}
+</style>
+</head>
+<body>
+<div class="top">
+  <div id="road">Buscando tu posición…</div>
+  <div id="km">—</div>
+  <div id="dir">&nbsp;</div>
+  <div id="sub">Activa la ubicación cuando Safari te lo pida.</div>
+</div>
+<div class="row">
+  <input id="qroad" placeholder="Vía (A-6)" autocapitalize="characters" autocomplete="off">
+  <input id="qkm" placeholder="Km" inputmode="decimal" style="max-width:90px">
+  <button class="p" id="bsearch" style="flex:0 0 84px">Buscar</button>
+</div>
+<div id="results"></div>
+<div id="map"></div>
+<div class="btns">
+  <button id="bgm">Google Maps</button>
+  <button id="bam">Apple Maps</button>
+  <button id="bwz">MAPS.ME</button>
+  <button id="bwa" class="g">⚖️ Codificado</button>
+  <button id="bsh">Compartir</button>
+  <button id="bme" class="a">Mi pos.</button>
+  <button id="bfav" class="a">★ Favoritos</button>
+  <button id="bdesa" class="desa">❤ DESA</button>
+  <button id="blug" class="lug">🔎 Lugares</button>
+  <button id="bcat" class="cat w">🏛 Catastro · referencia catastral de fincas e inmuebles</button>
+</div>
+<div class="sig">created by JAPG</div>
+<div id="toast"></div>
+
+<!-- elegir qué ubicación compartir -->
+<dialog id="dchoose">
+  <h3>¿Qué ubicación quieres compartir?</h3>
+  <button class="opt" id="cexact">Mi ubicación exacta<small>Coordenadas GPS: bosque, campo, fuera de la vía</small></button>
+  <button class="opt" id="croad">Carretera más cercana<small>Vía y punto kilométrico</small></button>
+  <button id="cno" style="width:100%;margin-top:6px">Cancelar</button>
+</dialog>
+
+<!-- motivo + fotos -->
+<dialog id="dlg">
+  <h3 id="dlgt">Compartir ubicación</h3>
+  <div id="dlgp" style="font-size:14px;color:var(--hi);white-space:pre-line"></div>
+  <label class="lbl" for="reason">Motivo de la actuación</label>
+  <textarea id="reason" placeholder="Ej.: retirada de animal en la calzada"></textarea>
+  <label class="file" for="pick" style="display:none">+ Añadir fotos de la galería</label><!-- 1.9.9: sin fotos de la galería -->
+  <input id="pick" type="file" accept="image/*" multiple hidden>
+  <div id="thumbs" style="display:none"></div>
+  <div class="row" style="padding:8px 0 0">
+    <button id="dcancel">Cancelar</button>
+    <button id="dsend" class="p">Enviar</button>
+  </div>
+</dialog>
+
+<!-- favoritos -->
+<dialog id="dfav">
+  <div class="fhead"><h3 id="fhead">★ Favoritos</h3><div id="fstate" class="gsub"></div></div>
+  <div class="tabs"><button id="tgen">📍 Genéricos</button><button id="tbio" class="on">★ Especiales</button></div>
+  <div id="pgen" hidden>
+    <h3 id="gent">Genéricos</h3>
+    <div id="gsub" class="gsub"></div>
+    <div class="sec">Añadir</div>
+    <button id="gadd" class="tile" style="--c:#2FBF71"><span class="ti">＋</span><span class="tt"><b>Guardar mi posición</b><small>Con su dirección exacta</small></span><span class="tc">›</span></button>
+    <button id="gaddt" class="tile" style="--c:#4FA3FF" hidden><span class="ti">🗺</span><span class="tt"><b>Guardar el punto del mapa</b><small id=gaddtsub></small></span><span class="tc">›</span></button>
+    <button id="gaddc" class="tile" style="--c:#4FA3FF"><span class="ti">🧭</span><span class="tt"><b>Añadir por coordenadas</b><small>Escribe la latitud y la longitud</small></span><span class="tc">›</span></button>
+    <button id="gadda" class="tile" style="--c:#B57BFF"><span class="ti">🏠</span><span class="tt"><b>Añadir por dirección</b><small>Busca una calle, un pueblo o un sitio</small></span><span class="tc">›</span></button>
+    <div class="sec">Mis sitios</div>
+    <div class="col" id="glist"></div>
+    <div class="sec">Herramientas</div>
+    <button id="gshare" class="tile" style="--c:#B57BFF"><span class="ti">↗</span><span class="tt"><b>Compartir lista</b><small>Envía todos los sitios (nombre, dirección y mapas)</small></span><span class="tc">›</span></button>
+    <button id="gbak" class="tile" style="--c:#2EC4B6"><span class="ti">💾</span><span class="tt"><b>Copia de seguridad</b><small>Exportar o importar los sitios (archivo cifrado)</small></span><span class="tc">›</span></button>
+    <input id="gimp" type="file" hidden>
+  </div>
+  <div id="pbio">
+  <h3 id="favt">Favoritos</h3>
+  <div class="row" style="padding:0">
+    <button id="fadd" class="p">+ Mi posición</button>
+    <button id="faddt" hidden>+ Punto buscado</button>
+  </div>
+  <label class="lbl" for="fq">Buscar por puesto</label>
+  <input id="fq" list="puestos" placeholder="Escribe el puesto (o parte)" autocomplete="off">
+  <datalist id="puestos"></datalist>
+  <div class="chips" id="fchips"></div>
+  <div class="col" id="flist"></div>
+  <div class="row" style="padding:10px 0 0">
+    <button id="fshare" hidden>Compartir estas</button>
+  </div>
+  </div>
+  <div class="grid2">
+    <div class="sec">Fichas especiales</div>
+    <button id="fin" class="tile" style="--c:#4FA3FF"><span class="ti">📥</span><span class="tt"><b>Abrir ficha recibida</b><small>Enlace cifrado que te han enviado</small></span><span class="tc">›</span></button>
+    <button id="fkey" class="tile" style="--c:#F2B035"><span class="ti">🔑</span><span class="tt"><b>Clave del grupo</b><small id=fkeysub>Para compartir fichas cifradas</small></span><span class="tc">›</span></button>
+    <div class="sec">Ajustes</div>
+    <button id="fbak" class="tile" style="--c:#2EC4B6"><span class="ti">💾</span><span class="tt"><b>Copia completa</b><small>Fichas especiales, sitios y claves (archivo cifrado)</small></span><span class="tc">›</span></button>
+    <button id="fme" class="tile" style="--c:#9AA9A0"><span class="ti">🔐</span><span class="tt"><b>Clave de acceso</b><small>Cambiarla o cerrar las fichas especiales ahora</small></span><span class="tc">›</span></button>
+  </div>
+  <div class="row" style="padding:14px 0 0">
+    <button id="fclose">Cerrar</button>
+  </div>
+  <input id="fimp" type="file" hidden>
+</dialog>
+
+<!-- ficha de favorito -->
+<dialog id="dfedit">
+  <h3 id="fet">Nuevo favorito</h3>
+  <div id="fewhere" style="font-size:14px;color:var(--hi)"></div>
+  <label class="lbl" for="fpuesto">1. Puesto</label>
+  <input id="fpuesto" list="puestos" placeholder="Ej.: Puesto 3, control norte…" autocomplete="off">
+  <label class="lbl" for="fnombre">2. Nombre</label>
+  <input id="fnombre" placeholder="Nombre y apellidos" autocapitalize="words" autocomplete="off">
+  <label class="lbl" for="fhechos">3. Hechos</label>
+  <textarea id="fhechos" rows="3" placeholder="Qué ha pasado"></textarea>
+  <label class="lbl" for="fevento">4. Evento</label>
+  <textarea id="fevento" placeholder="Ej.: accidente, retirada de animal…" style="min-height:70px"></textarea>
+  <div class="row" style="padding:12px 0 0">
+    <button id="fecancel">Cancelar</button>
+    <button id="fesave" class="p">Guardar</button>
+  </div>
+</dialog>
+
+<!-- acciones de un favorito -->
+<dialog id="dfitem">
+  <h3 id="fit"></h3>
+  <div id="fid" style="font-size:14px;white-space:pre-line;color:var(--dim);margin-bottom:10px"></div>
+  <div class="col">
+    <button id="fimap" class="p">Ver en el mapa</button>
+    <div class="row" style="padding:0"><button id="figm">Google Maps</button><button id="fiam">Apple Maps</button><button id="fiwz">MAPS.ME</button></div>
+    <button id="fish" class="g">Compartir ficha (enlace cifrado)</button>
+    <button id="filoc">Compartir solo la ubicación</button>
+    <button id="fied">Editar</button>
+    <button id="fidel" class="bad">Borrar</button>
+    <button id="fiback">Volver</button>
+  </div>
+</dialog>
+
+<!-- diálogo genérico -->
+<dialog id="dgen">
+  <h3 id="gt"></h3>
+  <div id="gb" style="font-size:14px;margin-bottom:10px"></div>
+  <div class="col" id="gbtns"></div>
+</dialog>
+
+<!-- 1.9.1: metrónomo RCP -->
+<dialog id="drcp">
+  <div class="rcph">🫀 Metrónomo RCP</div>
+  <ol class="rcpsteps">
+    <li>Llama al 112 (o pide a alguien que llame) y que traigan un DESA.</li>
+    <li>Manos en el centro del pecho, brazos rectos.</li>
+    <li>Comprime fuerte, 5–6 cm, al ritmo del pitido. Deja que el pecho suba del todo.</li>
+    <li>Cuando llegue el DESA, enciéndelo y sigue su voz.</li>
+  </ol>
+  <div id="rcpbig">110/min</div>
+  <div id="rcpinfo">Pulsa EMPEZAR</div>
+  <div id="rcptime"></div>
+  <button id="rcpmode"></button>
+  <button id="rcpgo">▶ EMPEZAR</button>
+  <button id="rcpclose">Cerrar</button>
+  <div class="rcpnote">Si no suena, quita el modo silencio y sube el volumen.</div>
+</dialog>
+
+<!-- bloqueo / configuración inicial -->
+<dialog id="dlock"></dialog>
+
+<script src="leaflet.js"></script>
+<script>
+(function(){
+'use strict';
+var MARKERS='https://api-features.idee.es/collections/markerpost/items';
+var CC='https://www.cartociudad.es/geocoder/api/geocoder/';
+var TILES='https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&format=image/jpeg&layer=IGNBaseTodo&style=default&tilematrixset=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}';
+var $=function(i){return document.getElementById(i)};
+var roadNames={};
+var roadFix=null;   // carretera más cercana según el GPS
+var me=null;        // {lat,lng,acc}
+var target=null;    // punto buscado o favorito
+
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2800)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+// ---------- geometría
+function mx(lng,lng0,lat0){return (lng-lng0)*Math.cos(lat0*Math.PI/180)*111320}
+function my(lat,lat0){return (lat-lat0)*110540}
+function bearing(a,b,c,d){var x=mx(d,b,a),y=my(c,a);return (Math.atan2(x,y)*180/Math.PI+360)%360}
+function angDiff(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d}
+function dist(a,b,c,d){var x=mx(d,b,a),y=my(c,a);return Math.sqrt(x*x+y*y)}
+function fmtKm(k){return (Math.round(k*10)/10).toFixed(1).replace('.',',')}
+function meters(m){return m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.max(10,Math.round(m/10)*10)+' m'}
+
+// ---------- datos
+async function getJSON(u){var r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function markers(lat,lng,dLat,dLng){
+  var u=MARKERS+'?f=json&limit=600&bbox='+(lng-dLng)+','+(lat-dLat)+','+(lng+dLng)+','+(lat+dLat);
+  var j=await getJSON(u),out=[];
+  (j.features||[]).forEach(function(f){
+    var p=f.properties||{};
+    if(String(p.href_vial||'').indexOf('TN-RO_ROAD')<0||p.numero==null)return;
+    var c=f.geometry.coordinates;
+    out.push({lng:c[0],lat:c[1],num:parseInt(p.numero,10),vial:String(p.localid_vial||'')});
+  });
+  return out;
+}
+async function roadName(m){
+  if(roadNames[m.vial])return roadNames[m.vial];
+  try{
+    var o=await getJSON(CC+'reverseGeocode?lon='+m.lng+'&lat='+m.lat);
+    var a=o.address;
+    if(a&&a!=='null'){roadNames[m.vial]=a;return a}
+  }catch(e){}
+  return 'Carretera';
+}
+async function locate(lat,lng,brg,speed){
+  var ms=await markers(lat,lng,0.02,0.026);
+  if(!ms.length)return null;
+  var bestD=1e18,A=null,B=null,T=0,i,j;
+  for(i=0;i<ms.length;i++)for(j=0;j<ms.length;j++){
+    var a=ms[i],b=ms[j];
+    if(a===b||a.vial!==b.vial||b.num!==a.num+1)continue;
+    var bx=mx(b.lng,a.lng,a.lat),by=my(b.lat,a.lat),l2=bx*bx+by*by;
+    if(l2<1||l2>9e6)continue;
+    var px=mx(lng,a.lng,a.lat),py=my(lat,a.lat);
+    var t=Math.max(0,Math.min(1,(px*bx+py*by)/l2));
+    var dx=px-t*bx,dy=py-t*by,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<bestD){bestD=d;A=a;B=b;T=t}
+  }
+  var f={};
+  if(A){
+    f.km=A.num+T;f.distM=bestD;
+    f.lat=A.lat+(B.lat-A.lat)*T;f.lng=A.lng+(B.lng-A.lng)*T;
+    f.inc=bearing(A.lat,A.lng,B.lat,B.lng);
+    f.road=await roadName(A);
+  }else{
+    var n=null,nd=1e18;
+    ms.forEach(function(m){var d=dist(lat,lng,m.lat,m.lng);if(d<nd){nd=d;n=m}});
+    f.km=n.num;f.distM=nd;f.lat=n.lat;f.lng=n.lng;f.inc=NaN;f.road=await roadName(n);
+  }
+  f.onRoad=f.distM<=120;
+  f.asc=null;
+  if(f.onRoad&&!isNaN(f.inc)&&brg!=null&&!isNaN(brg)&&speed>=2)f.asc=angDiff(brg,f.inc)<90;
+  return f;
+}
+function normRoad(s){
+  s=s.trim().toUpperCase().replace(/[ _]/g,'');
+  var m=/^([A-Z]{1,3})-?(\d+[A-Z]*)$/.exec(s);
+  return m?m[1]+'-'+m[2]:s;
+}
+async function search(roadIn,km){
+  var road=normRoad(roadIn),base=Math.floor(km+1e-9),frac=km-base,cands=[];
+  var qs=[road+' km '+base,road+' '+base];
+  for(var k=0;k<qs.length;k++){
+    try{
+      var r=await fetch(CC+'candidatesJsonp?limit=20&countrycode=es&q='+encodeURIComponent(qs[k]));
+      var t=await r.text(),a=t.indexOf('('),z=t.lastIndexOf(')');
+      cands=cands.concat(JSON.parse(t.substring(a+1,z)));
+    }catch(e){}
+  }
+  var re=new RegExp('^'+road.replace(/[-]/g,'\\-')+'\\s+km\\s+'+base+'\\b.*','i'),out=[];
+  for(var i=0;i<cands.length;i++){
+    var o=cands[i];
+    if(o.type!=='portal'||!re.test(o.address||'')||o.lat==null||o.lng==null)continue;
+    var f={road:road,km:base,lat:o.lat,lng:o.lng,asc:null,inc:NaN,onRoad:true,distM:0};
+    var mu=o.muni||'',pr=o.province||'';
+    f.place=mu?(!pr||pr===mu?mu:mu+' ('+pr+')'):pr;
+    try{await refine(f,base,frac)}catch(e){}
+    var dup=out.some(function(g){return dist(g.lat,g.lng,f.lat,f.lng)<250});
+    if(!dup)out.push(f);
+  }
+  return out;
+}
+async function refine(f,base,frac){
+  var ms=await markers(f.lat,f.lng,0.03,0.04),a=null,ad=1e18;
+  ms.forEach(function(m){if(m.num!==base)return;var d=dist(f.lat,f.lng,m.lat,m.lng);if(d<ad){ad=d;a=m}});
+  if(!a||ad>600)return;
+  var nx=null,pv=null,nd=1e18,pd=1e18;
+  ms.forEach(function(m){
+    if(m.vial!==a.vial)return;
+    var d=dist(a.lat,a.lng,m.lat,m.lng);
+    if(m.num===base+1&&d<nd&&d<3000){nd=d;nx=m}
+    if(m.num===base-1&&d<pd&&d<3000){pd=d;pv=m}
+  });
+  f.lat=a.lat;f.lng=a.lng;
+  if(nx){
+    f.inc=bearing(a.lat,a.lng,nx.lat,nx.lng);
+    if(frac>0.0001){f.lat=a.lat+(nx.lat-a.lat)*frac;f.lng=a.lng+(nx.lng-a.lng)*frac;f.km=base+frac}
+  }else if(pv){f.inc=bearing(pv.lat,pv.lng,a.lat,a.lng)}
+}
+function compass(b){return ['norte','nordeste','este','sudeste','sur','suroeste','oeste','noroeste'][Math.round(b/45)%8]}
+
+// ---------- mapa
+var map=L.map('map',{zoomControl:false,attributionControl:true}).setView([40.4,-3.7],6);
+L.tileLayer(TILES,{maxNativeZoom:19,maxZoom:19,attribution:'© IGN España (CC BY 4.0)'}).addTo(map);
+var meMarker=null,meCircle=null,tgtMarker=null,first=true;
+function setMe(lat,lng,acc){
+  if(!meMarker){
+    meMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="you"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+    meCircle=L.circle([lat,lng],{radius:acc||20,color:'#2FBF71',weight:1,fillColor:'#2FBF71',fillOpacity:.14}).addTo(map);
+  }else{meMarker.setLatLng([lat,lng]);meCircle.setLatLng([lat,lng]).setRadius(acc||20)}
+  if(first){map.setView([lat,lng],16);first=false}
+}
+function setTarget(f){
+  target=f;
+  if(tgtMarker)map.removeLayer(tgtMarker);
+  tgtMarker=L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);
+  map.setView([f.lat,f.lng],16);
+  show(f);
+}
+function clearTarget(){target=null;if(tgtMarker){map.removeLayer(tgtMarker);tgtMarker=null}}
+
+// ---------- pantalla
+function show(f){
+  if(f.fav){
+    $('road').textContent='★ '+favTitle(f.fav);
+    $('km').textContent=f.fav.road?f.fav.road+' km '+fmtKm(f.fav.km):'Favorito';
+    $('dir').innerHTML='&nbsp;';
+    $('sub').textContent=[f.fav.nombre,f.fav.fecha].filter(Boolean).join(' · ');
+    return;
+  }
+  if(f.onRoad===false&&target===null){
+    $('road').textContent='Fuera de carretera';
+    $('km').textContent='km —';
+    $('dir').innerHTML='&nbsp;';
+    $('sub').textContent='La vía más cercana es '+f.road+' km '+fmtKm(f.km)+', a '+meters(f.distM)+'.';
+    return;
+  }
+  $('road').textContent=f.road||'Carretera';
+  $('km').textContent='km '+fmtKm(f.km);
+  var d=$('dir');
+  if(f.asc===true){d.textContent='▲ Ascendente · el km crece hacia el '+compass(f.inc);d.style.color='var(--hi)'}
+  else if(f.asc===false){d.textContent='▼ Descendente · el km baja hacia el '+compass((f.inc+180)%360);d.style.color='var(--bad)'}
+  else if(!isNaN(f.inc)){d.textContent='El km crece hacia el '+compass(f.inc);d.style.color='var(--fg)'}
+  else{d.innerHTML='&nbsp;'}
+  var s=[];
+  if(f.place)s.push(f.place);
+  if(target===null&&f.asc==null)s.push('muévete para saber el sentido');
+  $('sub').textContent=s.join(' · ')||'Posición exacta';
+}
+var busy=false,lastFix=0;
+async function onPos(p){
+  var c=p.coords;
+  me={lat:c.latitude,lng:c.longitude,acc:c.accuracy};
+  setMe(me.lat,me.lng,c.accuracy);
+  var now=Date.now();
+  if(busy||now-lastFix<4000)return;
+  busy=true;lastFix=now;
+  try{
+    var f=await locate(c.latitude,c.longitude,c.heading,c.speed||0);
+    roadFix=f;
+    if(target===null){
+      if(f)show(f);
+      else{$('road').textContent='Sin carretera cercana';$('km').textContent='—';$('dir').innerHTML='&nbsp;';$('sub').textContent='No hay puntos kilométricos en la zona.'}
+    }
+  }catch(e){if(target===null)$('sub').textContent='No se pudo consultar el IGN: '+e.message}
+  busy=false;
+}
+// 1.9.2: el GPS se (re)arranca al abrir, al entrar con la clave, al volver a la app y al pulsar «Mi pos.».
+// Sin «timeout»: en iPhone un error de tiempo agotado paraba el seguimiento y la app se quedaba sin ubicación.
+var geoWatch=null,geoDenied=false,geoRetry=null;
+var GEO_HELP='Permiso de ubicación desactivado. En el iPhone: Ajustes → Privacidad y seguridad → Localización (activada) → Sitios web de Safari → «Al usar la app» y «Ubicación exacta» activada. Después cierra Jich KM y vuelve a abrirla.';
+function onErr(e){
+  if(e.code===1){geoDenied=true;$('sub').textContent=GEO_HELP;return}
+  $('sub').textContent='Buscando señal GPS…';
+  clearTimeout(geoRetry);geoRetry=setTimeout(function(){startGeo()},3000);
+}
+function startGeo(){
+  if(!navigator.geolocation){$('sub').textContent='Este navegador no tiene geolocalización.';return}
+  try{if(geoWatch!==null)navigator.geolocation.clearWatch(geoWatch)}catch(e){}
+  geoWatch=navigator.geolocation.watchPosition(function(p){geoDenied=false;onPos(p)},onErr,{enableHighAccuracy:true,maximumAge:2000});
+}
+startGeo();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)startGeo()});
+
+$('bme').onclick=function(){
+  if(!me||geoDenied)startGeo();
+  clearTarget();lastFix=0;
+  if(me)map.setView([me.lat,me.lng],16);
+  if(roadFix)show(roadFix);
+  if(typeof showPlace==='function')showPlace();
+};
+$('bsearch').onclick=async function(){
+  var r=$('qroad').value,k=parseFloat(($('qkm').value||'').replace(',','.'));
+  if(!r.trim()||isNaN(k)){toast('Escribe la vía y el km');return}
+  $('bsearch').disabled=true;$('results').innerHTML='';
+  try{
+    var res=await search(r,k);
+    if(!res.length){toast('No se encontró ese punto kilométrico')}
+    else if(res.length===1)setTarget(res[0]);
+    else{
+      res.forEach(function(f){
+        var b=document.createElement('button');
+        b.textContent=f.road+' km '+fmtKm(f.km)+' — '+(f.place||'');
+        b.onclick=function(){$('results').innerHTML='';setTarget(f)};
+        $('results').appendChild(b);
+      });
+      setTarget(res[0]);
+    }
+  }catch(e){toast('Error: '+e.message)}
+  $('bsearch').disabled=false;
+};
+
+// ---------- enlaces
+function c6(n){return Number(n).toFixed(6)}
+function gm(p){return 'https://www.google.com/maps/search/?api=1&query='+c6(p.lat)+','+c6(p.lng)}
+function am(p){return 'https://maps.apple.com/?ll='+c6(p.lat)+','+c6(p.lng)+'&q=Ubicaci%C3%B3n'}
+function wz(p){return 'https://waze.com/ul?ll='+c6(p.lat)+','+c6(p.lng)+'&navigate=yes'}
+function links(p){return '\nCoordenadas: '+c6(p.lat)+', '+c6(p.lng)+'\nGoogle Maps: '+gm(p)+'\nApple Maps: '+am(p)+'\nWaze: '+wz(p)}
+function sense(f){return f.asc===true?' · sentido ascendente':f.asc===false?' · sentido descendente':''}
+
+// punto que usan los botones de mapas: buscado > vía si estás en ella > GPS
+function viewPoint(){
+  if(target)return target;
+  if(roadFix&&roadFix.onRoad)return roadFix;
+  return me;
+}
+function go(fn){var p=viewPoint();if(!p){toast('Aún no hay ubicación');return}location.href=fn(p)}
+$('bgm').onclick=function(){go(gm)};
+$('bam').onclick=function(){go(am)};
+// 1.9.9: MAPS.ME (la app abre el punto; si no está instalada, se avisa)
+function mme(lat,lng,n){
+  var u='mapswithme://map?v=1&ll='+c6(lat)+','+c6(lng)+'&n='+encodeURIComponent(n||'Jich KM')+'&appname='+encodeURIComponent('Jich KM');
+  var left=false,mark=function(){left=true};
+  window.addEventListener('pagehide',mark,{once:true});window.addEventListener('blur',mark,{once:true});
+  document.addEventListener('visibilitychange',function v(){if(document.hidden){left=true;document.removeEventListener('visibilitychange',v)}});
+  try{location.href=u}catch(e){}
+  setTimeout(function(){if(left||document.hidden)return;
+    menu('MAPS.ME no está instalada','<div style="font-size:14px">Para usar este botón instala la app MAPS.ME desde el App Store.</div>',[
+      {t:'Instalar MAPS.ME',c:'p',f:function(){closeAll();location.href='https://apps.apple.com/app/id510623322'}},
+      {t:'Cerrar',f:function(){closeAll()}}])},1600);
+}
+$('bwz').onclick=function(){var p=viewPoint();if(!p){toast('Aún no hay ubicación');return}mme(p.lat,p.lng,target?'Punto marcado':'Mi posición')};
+
+// ---------- compartir: 1) elegir  2) motivo + fotos
+var via='wa',share=null,photos=[];
+function shareExact(){
+  if(!me)return null;
+  var t='Mi ubicación exacta (GPS, precisión ±'+Math.round(me.acc||0)+' m)';
+  if(roadFix)t+=roadFix.onRoad?'\nEn la vía: '+roadFix.road+' km '+fmtKm(roadFix.km)+sense(roadFix):'\nVía más cercana: '+roadFix.road+' km '+fmtKm(roadFix.km)+', a '+meters(roadFix.distM);
+  return {lat:me.lat,lng:me.lng,label:t};
+}
+function shareRoad(){
+  var f=roadFix;if(!f)return null;
+  var t=f.road+' km '+fmtKm(f.km)+(f.onRoad?sense(f):' (punto de la vía más cercano, a '+meters(f.distM)+' de mi posición)');
+  return {lat:f.lat,lng:f.lng,label:t};
+}
+function shareTarget(){
+  var f=target;
+  if(f.fav)return {lat:f.lat,lng:f.lng,label:favText(f.fav)};
+  return {lat:f.lat,lng:f.lng,label:f.road+' km '+fmtKm(f.km)+(f.place?' ('+f.place+')':'')};
+}
+function startShare(v){
+  via=v;
+  if(target){openDlg(shareTarget());return}
+  if(!me&&!roadFix){toast('Aún no hay ubicación');return}
+  $('dchoose').showModal();
+}
+$('bwa').onclick=function(){codOpen()}; // 2.3.0: el botón de WhatsApp pasa a ser «Codificado» (WhatsApp sigue en «Compartir»)
+$('bsh').onclick=function(){startShare('share')};
+$('cno').onclick=function(){$('dchoose').close()};
+$('cexact').onclick=function(){var s=shareExact();if(!s){toast('Aún no tengo señal GPS');return}$('dchoose').close();openDlg(s)};
+$('croad').onclick=function(){var s=shareRoad();if(!s){toast('No encuentro ninguna carretera con kilometraje cerca');return}$('dchoose').close();openDlg(s)};
+function openDlg(s){
+  share=s;
+  $('dlgt').textContent=via==='wa'?'Enviar por WhatsApp':'Compartir ubicación';
+  $('dlgp').textContent=s.label;
+  $('dlg').showModal();
+}
+$('dcancel').onclick=function(){$('dlg').close()};
+$('pick').onchange=function(e){
+  Array.prototype.forEach.call(e.target.files,function(f){photos.push(f)});
+  e.target.value='';drawThumbs();
+};
+function drawThumbs(){
+  var t=$('thumbs');t.innerHTML='';
+  photos.forEach(function(f,i){
+    var d=document.createElement('div'),im=document.createElement('img'),x=document.createElement('b');
+    im.src=URL.createObjectURL(f);x.textContent='×';
+    x.onclick=function(){photos.splice(i,1);drawThumbs()};
+    d.appendChild(im);d.appendChild(x);t.appendChild(d);
+  });
+}
+// 2.0.0: enlace MAPS.ME (formato ge0, el que usa la propia app) en lugar de Waze
+function ge0(lat,lon){var B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',M=1073741823;
+  var x=(lat+90)/180*M,la=x<0?0:(x>M?M:Math.floor(x+0.5));
+  var l=lon>=0?((lon+180)%360)-180:((lon-180)%360)+180,y=(l+180)/360*(M+1)+0.5,lo=(y<=0||y>=M+1)?0:Math.floor(y);
+  var s=B.charAt(48);for(var i=0,sh=27;i<9;i++,sh-=3){var a=la>>sh&7,b=lo>>sh&7;
+    s+=B.charAt((a>>2&1)<<5|(b>>2&1)<<4|(a>>1&1)<<3|(b>>1&1)<<2|(a&1)<<1|(b&1))}
+  return 'http://ge0.me/'+s+'/Jich_KM'}
+function fixLinks(t){return typeof t!=='string'?t:t.replace(/Waze: https:\/\/waze\.com\/ul\?ll=(-?[0-9.]+),(-?[0-9.]+)&navigate=yes/g,function(m,a,b){return 'MAPS.ME: '+ge0(parseFloat(a),parseFloat(b))})}
+async function sendText(text,files){
+  text=fixLinks(text);
+  if(files&&files.length&&navigator.canShare&&navigator.canShare({files:files})){
+    try{await navigator.share({files:files,text:text});return true}catch(e){if(e.name==='AbortError')return false}
+  }
+  if(via==='share'&&navigator.share){
+    try{await navigator.share({text:text});return true}catch(e){if(e.name==='AbortError')return false}
+  }
+  if(files&&files.length)toast('Este iPhone no permite enviar fotos desde aquí');
+  location.href='https://wa.me/?text='+encodeURIComponent(text);
+  return true;
+}
+$('dsend').onclick=async function(){
+  var r=$('reason').value.trim();
+  var text=(r?'Motivo de la actuación: '+r+'\n':'')+share.label+links(share);
+  $('dlg').close();
+  var ok=await sendText(text,photos);
+  if(ok){photos=[];drawThumbs();$('reason').value=''}
+};
+
+// ---------- favoritos (puesto, nombre, DNI, evento)
+var KEY='jichkm.favoritos';
+function loadFavs(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function saveFavs(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){toast('No se pudo guardar');return false}}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ')}
+function favTitle(o){var t=o.puesto||o.nombre||'(sin puesto)';if(o.puesto&&o.nombre)t+=' · '+o.nombre;if(o.evento)t+=' · '+o.evento;return t}
+function favPlace(o){return o.via||(c6(o.lat)+', '+c6(o.lng))}
+function favText(o){
+  return '★ Favorito Jich KM\nPuesto: '+(o.puesto||'—')+'\nNombre: '+(o.nombre||'—')+'\nHechos: '+(o.hechos||'—')+'\nEvento: '+(o.evento||'—')+
+    (o.via?'\nLugar: '+o.via:'')+'\nFecha: '+o.fecha+(o.prec?'\nPrecisión: ±'+o.prec+' m':'');
+}
+function dniWarn(d){
+  if(!d)return '';
+  var n=d;if(/^[XYZ]\d{7}[A-Z]$/.test(d))n='XYZ'.indexOf(d[0])+d.slice(1);
+  if(!/^\d{8}[A-Z]$/.test(n))return 'El DNI/NIE no tiene el formato habitual (se guardará igual).';
+  return 'TRWAGMYFPDXBNJZSQVHLCKE'[parseInt(n.slice(0,8),10)%23]===n[8]?'':'La letra del DNI/NIE no cuadra (se guardará igual).';
+}
+function nowText(){var d=new Date(),p=function(x){return (x<10?'0':'')+x};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+
+var favQuery='',favExact=false,editing=null,itemId=null;
+function puestos(a){var m={};a.forEach(function(o){var p=(o.puesto||'').trim();if(p){var k=norm(p);if(!m[k])m[k]={name:p,n:0};m[k].n++}});return Object.keys(m).map(function(k){return m[k]}).sort(function(x,y){return x.name.localeCompare(y.name,'es')})}
+function filtered(a){
+  if(!favQuery.trim())return a.slice().reverse();
+  var q=norm(favQuery);
+  return a.filter(function(o){var p=norm(o.puesto);return favExact?p===q:p.indexOf(q)>=0}).reverse();
+}
+function renderFavs(){
+  var a=loadFavs(),ps=puestos(a),list=filtered(a);
+  $('favt').textContent='★ Fichas especiales ('+a.length+')';
+  $('faddt').hidden=!(target&&!target.fav);
+  $('puestos').innerHTML=ps.map(function(p){return '<option value="'+esc(p.name)+'">'}).join('');
+  $('fchips').innerHTML=ps.map(function(p,i){return '<button data-i="'+i+'" class="'+(favExact&&norm(favQuery)===norm(p.name)?'on':'')+'">'+esc(p.name)+' ('+p.n+')</button>'}).join('');
+  Array.prototype.forEach.call($('fchips').children,function(b){b.onclick=function(){var p=ps[+b.dataset.i];if(favExact&&norm(favQuery)===norm(p.name)){favQuery='';favExact=false}else{favQuery=p.name;favExact=true}$('fq').value=favQuery;renderFavs()}});
+  if(!a.length)$('flist').innerHTML='<div class="empty">Aún no hay favoritos. Pulsa «+ Mi posición» para guardar el sitio donde estás.</div>';
+  else if(!list.length)$('flist').innerHTML='<div class="empty">No hay fichas del puesto «'+esc(favQuery)+'».</div>';
+  else $('flist').innerHTML=list.map(function(o){
+    return '<button class="fav" data-id="'+esc(o.id)+'"><b>'+esc(o.puesto||'(sin puesto)')+'</b><span>'+esc(o.nombre||'—')+'</span>'+(o.hechos?'<span>Hechos: '+esc(o.hechos)+'</span>':'')+(o.evento?'<span>'+esc(o.evento)+'</span>':'')+'<span>'+esc(favPlace(o))+' · '+esc(o.fecha)+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('flist').querySelectorAll('.fav'),function(b){b.onclick=function(){openItem(b.dataset.id)}});
+  var sh=$('fshare');sh.hidden=!(favQuery.trim()&&list.length);sh.textContent='Compartir estas ('+list.length+')';
+}
+$('bfav').onclick=function(){renderFavs();$('dfav').showModal()};
+$('fclose').onclick=function(){$('dfav').close()};
+$('fq').oninput=function(){favQuery=$('fq').value;favExact=puestos(loadFavs()).some(function(p){return norm(p.name)===norm(favQuery)});renderFavs()};
+$('fshare').onclick=function(){
+  var list=filtered(loadFavs());
+  via='share';
+  sendText(list.map(function(o){return favText(o)+links(o)}).join('\n\n'));
+};
+function newFav(base){editing={isNew:true,o:base};fillEdit()}
+$('fadd').onclick=function(){
+  if(!me){toast('Aún no tengo señal GPS');return}
+  var o={lat:me.lat,lng:me.lng,prec:Math.round(me.acc||0)};
+  if(roadFix){o.road=roadFix.road;o.km=roadFix.km;o.via=roadFix.road+' km '+fmtKm(roadFix.km)+(roadFix.onRoad?'':' (a '+meters(roadFix.distM)+')')}
+  newFav(o);
+};
+$('faddt').onclick=function(){
+  if(!target)return;
+  newFav({lat:target.lat,lng:target.lng,road:target.road,km:target.km,via:target.road+' km '+fmtKm(target.km)});
+};
+function fillEdit(){
+  var o=editing.o;
+  $('fet').textContent=editing.isNew?'Nuevo favorito':'Editar favorito';
+  $('fewhere').textContent='Sitio: '+favPlace(o);
+  $('fpuesto').value=o.puesto||(editing.isNew&&favExact?favQuery:'');
+  $('fnombre').value=o.nombre||'';$('fhechos').value=o.hechos||'';$('fevento').value=o.evento||'';
+  $('dfedit').showModal();
+}
+$('fecancel').onclick=function(){$('dfedit').close()};
+$('fesave').onclick=function(){
+  var o=editing.o;
+  o.puesto=$('fpuesto').value.trim();o.nombre=$('fnombre').value.trim();
+  o.hechos=$('fhechos').value.trim();o.evento=$('fevento').value.trim();delete o.dni;delete o.telefono;
+  if(!o.puesto&&!o.nombre&&!o.hechos&&!o.evento){toast('Rellena al menos un dato');return}
+  var a=loadFavs();
+  if(editing.isNew){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.fecha=nowText();a.push(o)}
+  else{a=a.map(function(x){return x.id===o.id?o:x})}
+  if(saveFavs(a)){$('dfedit').close();toast('Favorito guardado');renderFavs();if(itemId===o.id&&$('dfitem').open)openItem(o.id)}
+};
+function getFav(id){return loadFavs().filter(function(x){return x.id===id})[0]}
+function openItem(id){
+  var o=getFav(id);if(!o)return;itemId=id;
+  $('fit').textContent='★ '+(o.puesto||'(sin puesto)');
+  $('fid').textContent=favText(o).replace('★ Favorito Jich KM\n','');
+  if(!$('dfitem').open)$('dfitem').showModal();
+}
+$('fiback').onclick=function(){$('dfitem').close()};
+$('fimap').onclick=function(){var o=getFav(itemId);if(!o)return;$('dfitem').close();$('dfav').close();setTarget({lat:o.lat,lng:o.lng,road:o.road,km:o.km,fav:o})};
+$('figm').onclick=function(){var o=getFav(itemId);if(o)location.href=gm(o)};
+$('fiam').onclick=function(){var o=getFav(itemId);if(o)location.href=am(o)};
+$('fiwz').onclick=function(){var o=getFav(itemId);if(o)mme(o.lat,o.lng,o.puesto||o.name||'Jich KM')};
+$('fish').onclick=function(){var o=getFav(itemId);if(!o)return;via='share';sendText(favText(o)+links(o))};
+$('fied').onclick=function(){var o=getFav(itemId);if(!o)return;editing={isNew:false,o:o};fillEdit()};
+$('fidel').onclick=function(){
+  var o=getFav(itemId);if(!o)return;
+  var b=$('fidel');
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Pulsa otra vez para borrar (no se puede deshacer)';setTimeout(function(){b.dataset.sure='';b.textContent='Borrar'},4000);return}
+  b.dataset.sure='';b.textContent='Borrar';
+  saveFavs(loadFavs().filter(function(x){return x.id!==itemId}));
+  $('dfitem').close();toast('Favorito borrado');renderFavs();
+};
+
+// =====================================================================
+// 1.7.1 — clave de usuario y datos cifrados, clave del grupo, fichas por
+// enlace cifrado (compatibles con Android), copia cifrada, remitente.
+// =====================================================================
+var CON_FAV=false; // false = versión sin el apartado de Favoritos
+var TE=new TextEncoder(),TD=new TextDecoder();
+var SUB=window.crypto&&window.crypto.subtle;
+var LINK_BASE='https://joselana1976.github.io/jichkm/f/#';
+var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+var LS={sec:'jichkm.v2.sec',fav:'jichkm.v2.fav',gen:'jichkm.v2.gen',gen2:'jichkm.v2.gen2',keys:'jichkm.v2.claves',prof:'jichkm.v2.perfil',fails:'jichkm.v2.fallos',wait:'jichkm.v2.espera',warn:'jichkm.v2.aviso',tip:'jichkm.v2.consejo'};
+var LEGACY='jichkm.favoritos';
+var LOCK_AFTER=2*60*1000,MIN_LEN=6,USER_ITER=120000,GROUP_ITER=20000,BACKUP_ITER=150000;
+var S={dk:null,dkKey:null,favs:[],gen:[],keys:[],prof:{}},hiddenAt=0,writeChain=Promise.resolve(),groupCache={};
+
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function cat(){var n=0,i;for(i=0;i<arguments.length;i++)n+=arguments[i].length;var o=new Uint8Array(n),p=0;for(i=0;i<arguments.length;i++){o.set(arguments[i],p);p+=arguments[i].length}return o}
+function rnd(n){var b=new Uint8Array(n);crypto.getRandomValues(b);return b}
+function b64(b){var s='';for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function hex(b){return Array.prototype.map.call(b,function(x){return (x<16?'0':'')+x.toString(16)}).join('')}
+async function pbkdf2(pw,salt,iter){var k=await SUB.importKey('raw',pw,'PBKDF2',false,['deriveBits']);return new Uint8Array(await SUB.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:iter},k,256))}
+async function aesKey(raw){return SUB.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}
+async function gcmEnc(key,iv,aad,data){var p={name:'AES-GCM',iv:iv,tagLength:128};if(aad)p.additionalData=aad;return new Uint8Array(await SUB.encrypt(p,key,data))}
+async function gcmDec(key,iv,aad,data){var p={name:'AES-GCM',iv:iv,tagLength:128};if(aad)p.additionalData=aad;return new Uint8Array(await SUB.decrypt(p,key,data))}
+async function streamBytes(bytes,ts){var r=new Response(new Blob([bytes]).stream().pipeThrough(ts));return new Uint8Array(await r.arrayBuffer())}
+function deflate(b){return streamBytes(b,new CompressionStream('deflate-raw'))}
+function inflate(b){return streamBytes(b,new DecompressionStream('deflate-raw'))}
+function pad(x){return (x<10?'0':'')+x}
+function fmtDate(t){var d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
+function fmtDateTime(t){var d=new Date(t);return fmtDate(t)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+
+// ---------- clave del dispositivo (no exportable, en IndexedDB) ----------
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('jichkm',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function idbGet(k){var db=await idb();return new Promise(function(res,rej){var t=db.transaction('k').objectStore('k').get(k);t.onsuccess=function(){res(t.result)};t.onerror=function(){rej(t.error)}})}
+async function idbPut(k,v){var db=await idb();return new Promise(function(res,rej){var t=db.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})}
+async function idbClear(){try{var db=await idb();await new Promise(function(res){var t=db.transaction('k','readwrite');t.objectStore('k').clear();t.oncomplete=res;t.onerror=res})}catch(e){}}
+async function deviceKey(create){
+  var k=null;try{k=await idbGet('dev')}catch(e){}
+  if(k||!create)return k||null;
+  k=await SUB.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  await idbPut('dev',k);return k;
+}
+async function writeSec(obj){
+  var plain=TE.encode(JSON.stringify(obj));
+  try{var dk=await deviceKey(true),iv=rnd(12);lsSet(LS.sec,'1:'+b64(cat(iv,await gcmEnc(dk,iv,null,plain))));return}catch(e){}
+  lsSet(LS.sec,'0:'+JSON.stringify(obj));
+}
+async function readSec(){
+  var s=lsGet(LS.sec);if(!s)throw new Error('sin configurar');
+  if(s.slice(0,2)==='0:')return JSON.parse(s.slice(2));
+  var dk=await deviceKey(false);if(!dk)throw new Error('falta la clave del dispositivo');
+  var b=unb64(s.slice(2));return JSON.parse(TD.decode(await gcmDec(dk,b.subarray(0,12),null,b.subarray(12))));
+}
+async function wrapDK(dk,userKey){
+  var salt=rnd(16),iv=rnd(12),kek=await aesKey(await pbkdf2(TE.encode(userKey),salt,USER_ITER));
+  return {v:1,salt:b64(salt),iter:USER_ITER,w:b64(cat(iv,await gcmEnc(kek,iv,TE.encode('jichkm-usuario'),dk))),num:/^\d+$/.test(userKey)};
+}
+async function unwrapDK(j,userKey){
+  var blob=unb64(j.w),kek=await aesKey(await pbkdf2(TE.encode(userKey),unb64(j.salt),j.iter||USER_ITER));
+  return gcmDec(kek,blob.subarray(0,12),TE.encode('jichkm-usuario'),blob.subarray(12));
+}
+
+// ---------- datos cifrados con la clave de datos ----------
+async function encWrite(name,obj){
+  if(!S.dkKey)throw new Error('bloqueada');
+  var iv=rnd(12),ct=await gcmEnc(S.dkKey,iv,TE.encode('JKE1|'+name),TE.encode(JSON.stringify(obj)));
+  if(!lsSet(LS[name],b64(cat(iv,ct))))throw new Error('no hay espacio');
+}
+async function encRead(name,def){
+  var s=lsGet(LS[name]);if(!s)return def;
+  var b=unb64(s);return JSON.parse(TD.decode(await gcmDec(S.dkKey,b.subarray(0,12),TE.encode('JKE1|'+name),b.subarray(12))));
+}
+// 1.9.3: los genéricos van con la clave del propio iPhone (no piden contraseña)
+async function devWrite(name,obj){
+  var plain=TE.encode(JSON.stringify(obj));
+  try{var dk=await deviceKey(true),iv=rnd(12);lsSet(LS[name],'1:'+b64(cat(iv,await gcmEnc(dk,iv,TE.encode('JKD1|'+name),plain))));return}catch(e){}
+  lsSet(LS[name],'0:'+JSON.stringify(obj));
+}
+async function devRead(name,def){
+  var s=lsGet(LS[name]);if(!s)return def;
+  if(s.slice(0,2)==='0:')return JSON.parse(s.slice(2));
+  var dk=await deviceKey(false);if(!dk)return def;
+  var b=unb64(s.slice(2));return JSON.parse(TD.decode(await gcmDec(dk,b.subarray(0,12),TE.encode('JKD1|'+name),b.subarray(12))));
+}
+function persist(name){
+  var snap=name==='fav'?S.favs:name==='gen'?S.gen:name==='keys'?S.keys:S.prof;
+  writeChain=writeChain.then(function(){return name==='gen'?devWrite('gen2',snap):encWrite(name,snap)}).catch(function(e){toast('No se pudo guardar: '+e.message)});
+  return writeChain;
+}
+// los favoritos viven descifrados solo en memoria mientras la app está desbloqueada
+loadFavs=function(){return JSON.parse(JSON.stringify(S.favs||[]))};
+saveFavs=function(a){if(!S.dkKey){toast('La app está bloqueada');return false}S.favs=a;persist('fav');if($('dfav').open)renderFavs();return true};
+
+// ---------- bloqueo ----------
+function closeAll(){Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'),function(d){if(d.id!=='dlock')d.close()})}
+// 1.9.3: solo VIOGEN va con clave; «cerrar» VIOGEN no bloquea el resto de la app
+function lockNow(){S.dk=null;S.dkKey=null;S.favs=[];S.keys=[];S.prof={};groupCache={};if($('dfav').open&&favTab==='bio')setTab('gen');if($('dlock').open)$('dlock').close()}
+var pendingThen=null;
+function requireViogen(then){if(S.dkKey){if(then)then();return}pendingThen=then||null;showLock()}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){hiddenAt=Date.now();return}
+  if(S.dkKey&&hiddenAt&&Date.now()-hiddenAt>LOCK_AFTER)lockNow();
+  hiddenAt=0;
+});
+$('dlock').addEventListener('close',function(){if(!S.dkKey)pendingThen=null});
+function lockHead(){return '<div class="lhead">Jich KM</div>'}
+function showLock(){
+  var d=$('dlock');
+  if(!SUB||typeof CompressionStream==='undefined'){
+    d.innerHTML=lockHead()+'<p class="lmsg">Para usar Jich KM hace falta iOS 16.4 o posterior. Actualiza el iPhone en Ajustes → General → Actualización de software.</p>';
+    if(!d.open)d.showModal();return;
+  }
+  if(lsGet(LS.sec))renderUnlock();else renderSetup();
+  if(!d.open)d.showModal();
+}
+function cancelBtn(){return '<button id="lcancel" style="width:100%;margin-top:10px;background:none;border:0;color:var(--dim);font-weight:400">Cancelar</button>'}
+function wireCancel(){var c=$('lcancel');if(c)c.onclick=function(){pendingThen=null;$('dlock').close()}}
+function renderSetup(){
+  $('dlock').innerHTML=lockHead()+
+    '<div class="lsub">Clave de acceso a fichas especiales</div>'+
+    '<p class="lmsg">Crea la clave para entrar en las fichas especiales. Con ella se cifran las fichas, las claves del grupo y lo recibido.</p>'+
+    '<label class="lbl" for="sk">Clave de acceso</label><input id="sk" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password">'+
+    '<label class="lbl" for="sk2">Repite la clave</label><input id="sk2" type="password" autocomplete="new-password">'+
+    (CON_FAV?'<label class="lbl" for="sg">Clave del grupo (si ya te la han dado)</label><input id="sg" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace">'+
+    '<p class="lmsg small" style="text-align:left;margin-top:4px">Opcional. Con ella se abren solas las fichas que te envíen. Si no la tienes, puedes ponerla o generarla después en Favoritos → Clave.</p>':'')+
+    '<div class="warn" id="sw"></div>'+
+    '<p class="lmsg small">'+(CON_FAV?'Si olvidas la clave no se podrán recuperar los datos guardados. Haz de vez en cuando una copia de seguridad (Favoritos → Copia).':'Si olvidas la clave, tendrás que volver a rellenar estos datos.')+'</p>'+
+    '<button class="p" id="sgo" style="width:100%">Guardar y entrar</button>'+cancelBtn()+'<div class="sig" style="padding-top:22px">created by JAPG</div>';
+  wireCancel();
+  $('sgo').onclick=async function(){
+    var k=$('sk').value,k2=$('sk2').value,w=$('sw');
+    if(k.length<MIN_LEN){w.textContent='La clave necesita al menos '+MIN_LEN+' caracteres';return}
+    if(k!==k2){w.textContent='Las claves no coinciden';return}
+    var gk=null;
+    if($('sg')&&$('sg').value.trim()){try{gk=parseCode($('sg').value)}catch(e){w.textContent=e.message;return}}
+    this.disabled=true;w.textContent='';
+    try{
+      var dk=rnd(32);
+      S.dk=dk;S.dkKey=await aesKey(dk);
+      S.prof={};S.keys=gk?[gk]:[];S.favs=[];
+      await migrateLegacy();
+      await encWrite('fav',S.favs);await encWrite('keys',S.keys);
+      await writeSec(await wrapDK(dk,k));
+      lsSet(LS.fails,'0');lsSet(LS.wait,'0');
+      $('dlock').close();toast('Clave creada. Las fichas especiales quedan cifradas con ella.');afterUnlock();
+    }catch(e){S.dk=null;S.dkKey=null;lsDel(LS.sec);w.textContent='No se pudo guardar: '+e.message;this.disabled=false}
+  };
+}
+async function migrateLegacy(){
+  var old=lsGet(LEGACY);if(!old)return;
+  try{var a=JSON.parse(old);if(Array.isArray(a)){var have={};S.favs.forEach(function(x){have[x.id]=1});a.forEach(function(x){if(x&&!have[x.id])S.favs.push(x)})}}catch(e){}
+  await encWrite('fav',S.favs);lsDel(LEGACY);
+}
+function renderUnlock(){
+  var num=false;
+  readSec().then(function(j){num=!!j.num;var i=$('lk');if(i&&num)i.setAttribute('inputmode','numeric')}).catch(function(){});
+  $('dlock').innerHTML=lockHead()+
+    '<p class="lmsg" style="color:var(--fg);font-size:17px">Clave de acceso a fichas especiales</p>'+
+    '<input id="lk" type="password" autocomplete="current-password" style="text-align:center;font-size:20px">'+
+    '<div class="warn" id="lw" style="text-align:center"></div>'+
+    '<button class="p" id="lgo" style="width:100%;margin-top:14px">Entrar</button>'+
+    '<button id="lforgot" style="width:100%;margin-top:10px;background:none;border:0;color:var(--dim);font-weight:400">He olvidado la clave</button>'+
+    cancelBtn()+'<div class="sig" style="padding-top:22px">created by JAPG</div>';
+  wireCancel();
+  var go=async function(){
+    var w=$('lw'),k=$('lk').value,wait=+(lsGet(LS.wait)||0)-Date.now();
+    if(wait>0){w.textContent='Demasiados intentos. Espera '+Math.ceil(wait/1000)+' segundos.';return}
+    if(!k)return;
+    $('lgo').disabled=true;
+    try{
+      var j=await readSec(),dk=await unwrapDK(j,k);
+      S.dk=dk;S.dkKey=await aesKey(dk);
+      S.favs=await encRead('fav',[]);S.keys=await encRead('keys',[]);S.prof=await encRead('prof',{});
+      await migrateLegacy();await migrateGen();
+      lsSet(LS.fails,'0');lsSet(LS.wait,'0');
+      $('dlock').close();afterUnlock();
+    }catch(e){
+      S.dk=null;S.dkKey=null;
+      if(e&&e.name==='OperationError'){
+        var f=(+(lsGet(LS.fails)||0))+1,ms=f<5?0:Math.min(15*60000,30000*Math.pow(2,Math.min(f-5,5)));
+        lsSet(LS.fails,String(f));lsSet(LS.wait,String(ms?Date.now()+ms:0));
+        w.textContent=ms?'Clave incorrecta. Espera '+(ms/1000)+' segundos para volver a probar.':'Clave incorrecta';
+        $('lk').value='';
+      }else w.textContent='No se pudieron abrir los datos: '+e.message;
+    }
+    $('lgo').disabled=false;
+  };
+  $('lgo').onclick=go;
+  $('lk').onkeydown=function(e){if(e.key==='Enter')go()};
+  $('lforgot').onclick=function(){
+    menu('¿Has olvidado la clave?','La clave no se puede recuperar, porque solo la sabes tú.<br><br>Puedes empezar de cero: se borrarán de este iPhone las fichas especiales y las claves del grupo (los sitios genéricos se quedan). Si tienes una copia de seguridad, después podrás importarla con su contraseña.<br><label class="lbl" for="gconf">Escribe BORRAR para confirmar</label><input id="gconf" autocapitalize="characters" autocomplete="off">',
+      [{t:'Borrar todo',c:'bad',f:async function(){
+        if(($('gconf').value||'').trim().toUpperCase()!=='BORRAR'){toast('No se ha borrado nada');return}
+        ['sec','fav','gen','keys','prof','fails','wait','warn'].forEach(function(k){lsDel(LS[k])});lsDel(LEGACY);
+        $('dgen').close();renderSetup();
+      }},{t:'Cancelar'}]);
+  };
+  setTimeout(function(){try{$('lk').focus()}catch(e){}},300);
+}
+async function migrateGen(){
+  var old=lsGet(LS.gen);if(!old||!S.dkKey)return;
+  try{var a=await encRead('gen',[]),h={};S.gen.forEach(function(x){h[genSig(x)]=1});a.forEach(function(o){if(o&&!h[genSig(o)]){h[genSig(o)]=1;S.gen.push(o)}});await devWrite('gen2',S.gen);lsDel(LS.gen)}catch(e){}
+}
+function afterUnlock(){
+  startGeo();
+  if(!CON_FAV){pendingLink=null;return}
+  renderFavs();
+  var t=pendingThen;pendingThen=null;
+  if(t){t();return}
+  keyReminder();
+}
+
+// ---------- diálogo genérico ----------
+function menu(title,html,btns){
+  var d=$('dgen');
+  $('gt').innerHTML=title;$('gb').innerHTML=html||'';
+  var box=$('gbtns');box.innerHTML='';
+  (btns||[]).forEach(function(b){
+    var e=document.createElement('button');e.innerHTML=b.t;if(b.c)e.className=b.c;if(b.s)e.setAttribute('style',b.s);
+    e.onclick=function(){if(b.keep){b.f&&b.f();return}d.close();if(b.f)b.f()};
+    box.appendChild(e);
+  });
+  if(!d.open)d.showModal();
+}
+
+// ---------- remitente ----------
+function senderLine(){var u=S.prof.unidad||'',t=S.prof.tip||'';return (u?'Unidad '+u:'')+(u&&t?' · ':'')+(t?'TIP '+t:'')}
+function signText(text){return text} // 1.9.3: no se añade quién envía
+function senderText(o){var f=o&&o.enviadoPor;if(!f)return '';var s=(f.unidad?'Unidad '+f.unidad:'')+(f.unidad&&f.tip?' · ':'')+(f.tip?'TIP '+f.tip:'');return s&&f.fecha?s+' ('+f.fecha+')':s}
+function locationOnly(o){return '📍 Ubicación (Jich KM)\n'+(o.via?o.via+'\n':'')+links(o).replace(/^\n/,'')}
+
+// ---------- clave del grupo ----------
+function checkChar(s15){var sum=0;for(var i=0;i<s15.length;i++)sum+=(i+1)*ALPHA.indexOf(s15[i]);return ALPHA[sum%32]}
+async function idOf(sec){return hex(new Uint8Array(await SUB.digest('SHA-256',TE.encode('jichkm-id:'+sec)))).slice(0,8)}
+function endOfDay(d){d.setHours(23,59,59,0);return d.getTime()}
+function startOfDay(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function daysLeft(k){return Math.round((startOfDay(k.exp)-startOfDay(Date.now()))/86400000)}
+function leftText(k){var d=daysLeft(k);return d<0?'caducada':d===0?'caduca hoy':d===1?'caduca mañana':'quedan '+d+' días'}
+function keyCode(k){var d=new Date(k.exp),s=k.s;return s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16)+'-'+pad(d.getDate())+pad(d.getMonth()+1)}
+function newKey(){
+  var r=rnd(15),s='';for(var i=0;i<15;i++)s+=ALPHA[r[i]%32];s+=checkChar(s);
+  var d=new Date();d.setDate(d.getDate()+90);return {s:s,exp:endOfDay(d)};
+}
+function parseCode(text){
+  var s=String(text||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(s.length!==20)throw new Error('La clave tiene que tener 20 caracteres (4 grupos de 4 y la fecha). Tiene '+s.length+'.');
+  var sec=s.slice(0,16),date=s.slice(16);
+  for(var i=0;i<16;i++)if(ALPHA.indexOf(sec[i])<0)throw new Error('El carácter «'+sec[i]+'» no puede estar en la clave (no se usan 0, O, 1 ni I). Revísala.');
+  if(checkChar(sec.slice(0,15))!==sec[15])throw new Error('La clave no cuadra: hay alguna letra mal escrita. Revísala.');
+  if(!/^\d{4}$/.test(date))throw new Error('El último grupo debe ser la fecha de caducidad (día y mes, 4 cifras).');
+  var day=+date.slice(0,2),mon=+date.slice(2);
+  if(day<1||day>31||mon<1||mon>12)throw new Error('La fecha de caducidad de la clave no es válida.');
+  var tgt=new Date();tgt.setDate(tgt.getDate()+45);var best=0,bd=Infinity,y0=tgt.getFullYear();
+  for(var y=y0-1;y<=y0+1;y++){var d=new Date(y,mon-1,day);if(d.getMonth()!==mon-1)continue;var t=endOfDay(d),df=Math.abs(t-tgt.getTime());if(df<bd){bd=df;best=t}}
+  if(!best)throw new Error('La fecha de caducidad de la clave no es válida.');
+  return {s:sec,exp:best};
+}
+function sortKeys(){S.keys.sort(function(a,b){return b.exp-a.exp})}
+function activeKey(){sortKeys();var n=Date.now();for(var i=0;i<S.keys.length;i++)if(S.keys[i].exp>=n)return S.keys[i];return null}
+async function keyById(id){for(var i=0;i<S.keys.length;i++)if(await idOf(S.keys[i].s)===id)return S.keys[i];return null}
+function addKey(k){for(var i=0;i<S.keys.length;i++)if(S.keys[i].s===k.s){S.keys[i].exp=Math.max(S.keys[i].exp,k.exp);persist('keys');return false}S.keys.push(k);sortKeys();S.keys=S.keys.slice(0,36);persist('keys');return true}
+async function groupBytes(k){if(!groupCache[k.s])groupCache[k.s]=await aesKey(await pbkdf2(TE.encode(k.s),TE.encode('jichkm-grupo-v1'),GROUP_ITER));return groupCache[k.s]}
+function keyBadge(){if(!S.keys.length)return ' (sin configurar)';var k=activeKey();if(!k)return ' ⚠ caducada';return daysLeft(k)<=5?' ⚠ '+leftText(k):''}
+
+function keyReminder(){
+  if(!S.keys.length)return;
+  var today=new Date().toDateString();if(lsGet(LS.warn)===today)return;
+  var k=activeKey(),msg;
+  if(!k)msg='La clave del grupo ha caducado. Hasta que pongas una nueva no se pueden compartir fichas (los enlaces antiguos se siguen abriendo).';
+  else{var d=daysLeft(k);if(d>5)return;msg=(d===0?'La clave del grupo caduca HOY.':d===1?'La clave del grupo caduca MAÑANA.':'Faltan '+d+' días para que caduque la clave del grupo.')+' Caduca el '+fmtDate(k.exp)+'.'}
+  lsSet(LS.warn,today);
+  menu('🔑 Clave del grupo',esc(msg)+'<br><br>Genera una clave nueva y dásela a tus compañeros en persona o por llamada, nunca por WhatsApp.',[{t:'Ir a la clave',c:'p',f:keyMenu},{t:'Luego'}]);
+}
+function keyMenu(){
+  var k=activeKey();
+  var st=k?'Activa hasta el '+fmtDate(k.exp)+' ('+leftText(k)+')':S.keys.length?'La clave ha caducado':'No hay ninguna clave puesta';
+  var b=[];
+  if(k)b.push({t:'Ver la clave activa',f:function(){showCode(k,false)}});
+  b.push({t:'Generar clave nueva (3 meses)',f:function(){
+    menu('¿Generar clave nueva?','Se creará una clave del grupo válida durante 3 meses. Desde ese momento las fichas que compartas se cifrarán con ella, así que tus compañeros tendrán que ponerla en su Jich KM para abrirlas.<br><br>Las claves anteriores se guardan para poder seguir abriendo los enlaces que ya se enviaron.',
+      [{t:'Generar',c:'p',f:function(){var nk=newKey();addKey(nk);lsDel(LS.warn);showCode(nk,true)}},{t:'Cancelar',f:keyMenu}]);
+  }});
+  b.push({t:'Introducir la clave que me han dado',f:function(){enterKey('',null)}});
+  if(S.keys.length)b.push({t:'Claves guardadas ('+S.keys.length+')',f:savedKeys});
+  b.push({t:'Volver',f:openFavs});
+  menu('🔑 Clave del grupo','<div style="color:var(--hi)">'+esc(st)+'</div>',b);
+}
+function showCode(k,isNew){
+  menu(isNew?'Clave nueva del grupo':'Clave activa del grupo',
+    '<div class="code">'+esc(keyCode(k)).replace(/-/g,' - ')+'</div>Caduca el '+fmtDate(k.exp)+' ('+leftText(k)+'). Las 4 últimas cifras son esa fecha (día y mes).<br><br>Dásela a cada compañero en persona o por llamada, para que la ponga en Favoritos → Clave del grupo → Introducir. No la mandes nunca por WhatsApp ni la escribas en el mismo chat que los enlaces.',
+    [{t:'Hecho',c:'p',f:keyMenu}]);
+}
+function enterKey(pre,after){
+  menu('Introducir clave del grupo','<input id="gkey" placeholder="XXXX-XXXX-XXXX-XXXX-DDMM" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,monospace" value="'+esc(pre)+'"><div class="warn" id="gkw"></div><div style="font-size:12px;color:var(--dim)">Los guiones y espacios dan igual. No lleva ni 0, ni O, ni 1, ni I (salvo en la fecha del final).</div>',
+    [{t:'Guardar',c:'p',keep:true,f:function(){
+      try{
+        var k=parseCode($('gkey').value),exp=k.exp<Date.now(),isNew=addKey(k);lsDel(LS.warn);
+        $('dgen').close();
+        toast(exp?'Clave guardada, pero ya está caducada: solo sirve para abrir enlaces antiguos':(isNew?'Clave guardada. Caduca el ':'Esa clave ya la tenías. Caduca el ')+fmtDate(k.exp));
+        if(after)after();else keyMenu();
+      }catch(e){$('gkw').textContent=e.message}
+    }},{t:'Cancelar'}]);
+}
+function savedKeys(){
+  var a=activeKey();
+  menu('Claves guardadas','',S.keys.map(function(k){
+    var c=keyCode(k);
+    return {t:c.slice(0,4)+'-····-····-'+c.slice(15)+'<small style="display:block;font-weight:400;color:var(--dim)">'+(k.exp<Date.now()?'caducó el ':'caduca el ')+fmtDate(k.exp)+(a&&a.s===k.s?' · ACTIVA':'')+'</small>',f:function(){
+      menu(esc(keyCode(k)),(k.exp<Date.now()?'Caducó el ':'Caduca el ')+fmtDate(k.exp)+'.<br><br>Si la borras, ya no podrás abrir los enlaces que se enviaron con ella.',
+        [{t:'Borrar',c:'bad',f:function(){S.keys=S.keys.filter(function(x){return x.s!==k.s});persist('keys');toast('Clave borrada');keyMenu()}},{t:'Volver',f:savedKeys}]);
+    }};
+  }).concat([{t:'Volver',f:keyMenu}]));
+}
+
+// ---------- enlaces de ficha ----------
+async function makeLink(k,fichas,exp){
+  var p=fichas.map(function(o){var q={lat:Math.round(o.lat*1e6)/1e6,lng:Math.round(o.lng*1e6)/1e6};if(o.via)q.via=o.via;return q});
+  var hb=b64(TE.encode(JSON.stringify({e:Math.floor(exp/1000),p:p}))),id=await idOf(k.s),iv=rnd(12);
+  var clean=fichas.map(function(o){var c=JSON.parse(JSON.stringify(o));delete c.id;return c});
+  var ct=await gcmEnc(await groupBytes(k),iv,TE.encode('1.'+id+'.'+hb),await deflate(TE.encode(JSON.stringify(clean))));
+  return LINK_BASE+'1.'+id+'.'+hb+'.'+b64(cat(iv,ct));
+}
+function parseLink(t){
+  var m=/[#\/]1\.([0-9a-f]{8})\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)/.exec(String(t||''));if(!m)return null;
+  try{var h=JSON.parse(TD.decode(unb64(m[2])));return {id:m[1],hb:m[2],blob:m[3],h:h,exp:h.e*1000}}catch(e){return null}
+}
+async function openLink(p,k){
+  var b=unb64(p.blob);
+  var plain=await gcmDec(await groupBytes(k),b.subarray(0,12),TE.encode('1.'+p.id+'.'+p.hb),b.subarray(12));
+  return JSON.parse(TD.decode(await inflate(plain)));
+}
+function withSender(list){return list.map(function(o){var c=JSON.parse(JSON.stringify(o));delete c.enviadoPor;delete c.dni;delete c.telefono;return c})}
+function shareSecure(list){
+  if(!list||!list.length){toast('No hay fichas que compartir');return}
+  var k=activeKey();
+  if(!k){menu('Falta la clave del grupo',S.keys.length?'La clave del grupo ha caducado. Genera una nueva o introduce la nueva que te hayan dado.':'Para compartir fichas hace falta una clave del grupo. Genera una (y dásela a tus compañeros en persona o por llamada) o introduce la que te hayan dado.',[{t:'Ir a la clave',c:'p',f:keyMenu},{t:'Cancelar'}]);return}
+  var H=3600000;
+  var send=async function(ms){
+    try{
+      var link=await makeLink(k,withSender(list),Date.now()+ms);
+      via='share';
+      await sendText(link);
+      var n=+(lsGet(LS.tip)||0);if(n<3){lsSet(LS.tip,String(n+1));setTimeout(function(){toast('Consejo: activa los mensajes temporales (24 h) en ese chat de WhatsApp')},800)}
+    }catch(e){toast('No se pudo cifrar: '+e.message)}
+  };
+  menu('¿Durante cuánto tiempo se podrá abrir?','',[{t:'1 hora',f:function(){send(H)}},{t:'24 horas (recomendado)',c:'p',f:function(){send(24*H)}},{t:'7 días',f:function(){send(7*24*H)}},{t:'Cancelar'}]);
+}
+var pendingLink=null;
+async function receivePrompt(){
+  var t='';
+  try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){}
+  if(parseLink(t)){openReceived(t);return}
+  menu('Abrir ficha recibida','<input id="glink" placeholder="Pega aquí el enlace" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="warn" id="glw"></div><div style="font-size:12px;color:var(--dim)">En WhatsApp mantén pulsado el mensaje con el enlace → Copiar. Luego vuelve aquí, mantén pulsado el recuadro y pulsa Pegar.</div>',
+    [{t:'Abrir',c:'p',keep:true,f:function(){var v=$('glink').value;if(!parseLink(v)){$('glw').textContent='Eso no es un enlace de ficha de Jich KM';return}$('dgen').close();openReceived(v)}},{t:'Volver',f:openFavs}]);
+}
+async function openReceived(text){
+  var p=parseLink(text);if(!p){toast('Eso no es un enlace de ficha de Jich KM');return}
+  if(Date.now()>p.exp){menu('Enlace caducado','Este enlace caducó el '+fmtDateTime(p.exp)+' y ya no se puede abrir. Pide que te lo vuelvan a enviar.',[{t:'Vale'}]);return}
+  var k=await keyById(p.id);
+  if(!k){
+    var pts=p.h.p||[],first=pts[0];
+    var b=[{t:'Introducir clave',c:'p',f:function(){enterKey('',function(){openReceived(text)})}}];
+    if(first)b.push({t:'Ver ubicación',f:function(){closeAll();setTarget({lat:first.lat,lng:first.lng,road:'Ficha cifrada',km:0})}});
+    b.push({t:'Cerrar'});
+    menu('Ficha cifrada','No tienes la clave del grupo con la que se cifró, así que el puesto, el nombre, los hechos y el evento no se pueden ver.<br><br>Pide la clave a tus compañeros (en persona o por llamada) e introdúcela.'+(first?'<br><br>Ubicación: '+esc(favPlace(first))+(pts.length>1?' (y '+(pts.length-1)+' más)':''):''),b);
+    return;
+  }
+  try{showReceived(await openLink(p,k),p.exp)}
+  catch(e){menu('No se pudo abrir','El enlace está incompleto o dañado. Asegúrate de copiarlo entero, o pide que te lo vuelvan a enviar.',[{t:'Vale'}])}
+}
+function sig(o){return Number(o.lat).toFixed(5)+'|'+Number(o.lng).toFixed(5)+'|'+norm(o.puesto)+'|'+norm(o.nombre)+'|'+norm(o.dni)+'|'+(o.fecha||'')}
+function saveReceived(o){
+  var a=loadFavs(),s=sig(o);
+  if(a.some(function(x){return sig(x)===s}))return false;
+  var c=JSON.parse(JSON.stringify(o));c.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(!c.fecha)c.fecha=nowText();
+  a.push(c);saveFavs(a);return true;
+}
+function showReceived(arr,exp){
+  var from=arr.length?senderText(arr[0]):'';
+  var head=(from?'De: '+esc(from)+'<br>':'')+'Enlace válido hasta '+fmtDateTime(exp);
+  var b=arr.map(function(o,i){
+    return {t:'★ '+esc(favTitle(o))+'<small style="display:block;font-weight:400;color:var(--dim)">'+(o.hechos?esc(o.hechos)+' · ':'')+esc(favPlace(o))+'</small>',f:function(){receivedItem(arr,i,exp)}};
+  });
+  b.push({t:arr.length===1?'Guardar en favoritos':'Guardar todas',c:'p',f:function(){
+    var n=0;arr.forEach(function(o){if(saveReceived(o))n++});
+    toast(n===0?'Ya estaban en tus favoritos':n===1?'Guardada en tus favoritos':'Guardadas '+n+' fichas en tus favoritos');
+  }});
+  b.push({t:'Cerrar'});
+  menu(arr.length===1?'Ficha recibida':arr.length+' fichas recibidas',head,b);
+}
+function receivedItem(arr,i,exp){
+  var o=arr[i];
+  menu('★ '+esc(o.puesto||'(sin puesto)'),'<div style="white-space:pre-line;font-size:14px">'+esc(favText(o).replace('★ Favorito Jich KM\n',''))+'</div>',[
+    {t:'Ver en el mapa',c:'p',f:function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:o.road,km:o.km,fav:o})}},
+    {t:'Google Maps',f:function(){location.href=gm(o)}},{t:'Apple Maps',f:function(){location.href=am(o)}},{t:'MAPS.ME',f:function(){mme(o.lat,o.lng,o.puesto)}},
+    {t:'Guardar en mis favoritos',f:function(){toast(saveReceived(o)?'Guardada en tus favoritos':'Ya estaba en tus favoritos');receivedItem(arr,i,exp)}},
+    {t:'Volver',f:function(){showReceived(arr,exp)}}]);
+}
+
+// ---------- copia de seguridad (mismo formato que Android: .jkb) ----------
+async function backupEncrypt(pw,plain){
+  var salt=rnd(16),iv=rnd(12),key=await aesKey(await pbkdf2(TE.encode(pw),salt,BACKUP_ITER));
+  return cat(TE.encode('JKB1'),salt,iv,await gcmEnc(key,iv,TE.encode('JKB1'),await deflate(plain)));
+}
+async function backupDecrypt(pw,f){
+  var key=await aesKey(await pbkdf2(TE.encode(pw),f.subarray(4,20),BACKUP_ITER));
+  return inflate(await gcmDec(key,f.subarray(20,32),TE.encode('JKB1'),f.subarray(32)));
+}
+function backupMenu(){
+  menu('💾 Copia de seguridad','Favoritos y claves del grupo, en un archivo cifrado. Sirve también para pasar los datos entre Android e iPhone.',[
+    {t:'Exportar copia',c:'p',f:exportBackup},
+    {t:'Importar copia',f:function(){$('fimp').click()}},
+    {t:'Volver',f:openFavs}]);
+}
+function exportBackup(){
+  if(!S.favs.length&&!S.gen.length&&!S.keys.length){toast('No hay favoritos ni claves que copiar');return}
+  menu('Exportar copia','<label class="lbl" for="gp1">Contraseña de la copia</label><input id="gp1" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><label class="lbl" for="gp2">Repite la contraseña</label><input id="gp2" type="password" autocomplete="new-password"><div class="warn" id="gpw"></div><div style="font-size:12px;color:var(--dim)">La copia ('+S.favs.length+' fichas especiales, '+S.gen.length+' sitios genéricos y '+S.keys.length+' claves) se guarda cifrada. Necesitarás esta contraseña para recuperarla: si la olvidas, la copia no se podrá abrir.</div>',
+    [{t:'Crear copia',c:'p',keep:true,f:async function(){
+      var a=$('gp1').value,b=$('gp2').value;
+      if(a.length<6){$('gpw').textContent='Mínimo 6 caracteres';return}
+      if(a!==b){$('gpw').textContent='Las contraseñas no coinciden';return}
+      $('dgen').close();
+      try{
+        var root={app:'Jich KM',v:1,fecha:nowText(),favoritos:S.favs,genericos:S.gen.map(function(g){var c=JSON.parse(JSON.stringify(g));delete c.id;return c}),claves:S.keys};
+        var bytes=await backupEncrypt(a,TE.encode(JSON.stringify(root)));
+        var name='JichKM_favoritos_'+new Date().toISOString().slice(0,10)+'.jkb';
+        var file=new File([bytes],name,{type:'application/octet-stream'});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});toast('Guárdala en Archivos o en tu ordenador');return}catch(e){if(e.name==='AbortError')return}}
+        var u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
+      }catch(e){toast('No se pudo crear la copia: '+e.message)}
+    }},{t:'Cancelar'}]);
+}
+$('fimp').onchange=async function(e){
+  var f=e.target.files[0];e.target.value='';if(!f)return;
+  var bytes=new Uint8Array(await f.arrayBuffer());
+  if(bytes.length<48||TD.decode(bytes.subarray(0,4))!=='JKB1'){toast('Ese archivo no es una copia de Jich KM');return}
+  var ask=function(){
+    menu('Importar copia','<label class="lbl" for="gip">Contraseña de la copia</label><input id="gip" type="password" autocomplete="off"><div class="warn" id="giw"></div>',
+      [{t:'Importar',c:'p',keep:true,f:async function(){
+        var pw=$('gip').value;if(!pw)return;
+        try{
+          var root=JSON.parse(TD.decode(await backupDecrypt(pw,bytes)));
+          $('dgen').close();
+          var a=loadFavs(),have={},add=0,dup=0,kn=0;
+          a.forEach(function(x){have[sig(x)]=1});
+          (root.favoritos||[]).forEach(function(o){if(!o||typeof o.lat!=='number')return;var s=sig(o);if(have[s]){dup++;return}have[s]=1;var c=JSON.parse(JSON.stringify(o));if(!c.id)c.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6)+add;a.push(c);add++});
+          if(add)saveFavs(a);
+          var gn=0,gh={};S.gen.forEach(function(x){gh[genSig(x)]=1});
+          (root.genericos||[]).forEach(function(o){if(!o||typeof o.lat!=='number')return;var s=genSig(o);if(gh[s])return;gh[s]=1;var c=JSON.parse(JSON.stringify(o));c.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6)+gn;S.gen.push(c);gn++});
+          if(gn)persist('gen');
+          (root.claves||[]).forEach(function(k){if(k&&k.s&&k.exp&&addKey({s:k.s,exp:k.exp}))kn++});
+          renderFavs();
+          menu('Copia importada','Fichas especiales nuevas: '+add+(dup?'<br>Ya las tenías: '+dup:'')+'<br>Sitios genéricos nuevos: '+gn+'<br>Claves nuevas: '+kn+'<br><br>Copia hecha el '+esc(root.fecha||'—')+'.',[{t:'Vale',f:openFavs}]);
+        }catch(err){$('giw').textContent=err&&err.name==='OperationError'?'Contraseña incorrecta':'La copia está dañada'}
+      }},{t:'Cancelar'}]);
+  };
+  ask();
+};
+
+// ---------- mis datos ----------
+function myData(){
+  if(!lsGet(LS.sec)){requireViogen(null);return}
+  menu('🔐 Clave de acceso a fichas especiales','',[
+    {t:'Cambiar clave de acceso',f:function(){
+      menu('Cambiar clave de acceso','<label class="lbl" for="gc0">Clave actual</label><input id="gc0" type="password" autocomplete="current-password"><label class="lbl" for="gc1">Clave nueva</label><input id="gc1" type="password" placeholder="Mínimo '+MIN_LEN+' números o letras" autocomplete="new-password"><label class="lbl" for="gc2">Repite la clave nueva</label><input id="gc2" type="password" autocomplete="new-password"><div class="warn" id="gcw"></div>',
+        [{t:'Cambiar',c:'p',keep:true,f:async function(){
+          var o=$('gc0').value,n1=$('gc1').value,n2=$('gc2').value,w=$('gcw');
+          if(n1.length<MIN_LEN){w.textContent='La clave nueva necesita al menos '+MIN_LEN+' caracteres';return}
+          if(n1!==n2){w.textContent='Las claves nuevas no coinciden';return}
+          try{var dk=await unwrapDK(await readSec(),o);await writeSec(await wrapDK(dk,n1));$('dgen').close();toast('Clave de acceso cambiada')}
+          catch(e){w.textContent=e&&e.name==='OperationError'?'La clave actual no es correcta':'No se pudo cambiar: '+e.message}
+        }},{t:'Cancelar',f:myData}]);
+    }},
+    {t:S.dkKey?'Cerrar las fichas especiales ahora':'Las fichas especiales ya están cerradas',f:function(){lockNow();toast('Fichas especiales cerradas')}},
+    {t:'Volver',f:openFavs}]);
+}
+function openFavs(){renderFavs();if(!S.dkKey||!CON_FAV)setTab('gen');if(!$('dfav').open)$('dfav').showModal()}
+
+// ---------- botones nuevos y cambios en los existentes ----------
+$('fin').onclick=function(){requireViogen(receivePrompt)};
+$('fkey').onclick=function(){requireViogen(keyMenu)};
+$('fbak').onclick=function(){requireViogen(backupMenu)};
+$('fme').onclick=myData;
+var _render=renderFavs;
+renderFavs=function(){_render();var k=$('fkeysub');if(k)k.textContent='Para compartir fichas cifradas'+(S.dkKey?keyBadge():'');var st=$('fstate');if(st)st.textContent=CON_FAV?(S.dkKey?'Fichas especiales abiertas 🔓':'Fichas especiales cerradas 🔒 · se pide la clave al entrar'):''};
+$('fshare').onclick=function(){shareSecure(filtered(loadFavs()))};
+$('fish').onclick=function(){var o=getFav(itemId);if(o)shareSecure([o])};
+$('filoc').onclick=function(){var o=getFav(itemId);if(!o)return;via='share';sendText(signText(locationOnly(o)))};
+$('dsend').onclick=async function(){
+  var r=$('reason').value.trim();
+  var text=signText((r?'Motivo de la actuación: '+r+'\n':'')+share.label+links(share));
+  $('dlg').close();
+  var ok=await sendText(text,photos);
+  if(ok){photos=[];drawThumbs();$('reason').value=''}
+};
+// al compartir un favorito visto en el mapa no salen nombre ni DNI: solo el puesto y el sitio
+shareTarget=function(){
+  var f=target;
+  if(f.fav)return {lat:f.lat,lng:f.lng,label:'★ '+(f.fav.puesto||'Favorito')+(f.fav.via?'\n'+f.fav.via:'')};
+  return {lat:f.lat,lng:f.lng,label:f.road+' km '+fmtKm(f.km)+(f.place?' ('+f.place+')':'')};
+};
+// enlace abierto directamente en la app (…/jichkm/#1.xxx)
+if(parseLink(location.hash)){pendingLink=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+$('bfav').onclick=function(){openFavs()};
+if(CON_FAV){var gb=$('gbak');if(gb)gb.querySelector('b').textContent='Copia de los sitios'}
+// 1.9.9: el hueco de Waze es ahora el botón «MAPS.ME»
+// 1.9.8 (especial): banderita de España ondeando arriba a la derecha
+(function(){
+  var cv=document.createElement('canvas'),W=54,H=38,R=window.devicePixelRatio||2;
+  cv.width=W*R;cv.height=H*R;cv.setAttribute('aria-label','Bandera de España');
+  cv.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:'+W+'px;height:'+H+'px;z-index:500;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))';
+  document.body.appendChild(cv);
+  var c=cv.getContext('2d'),t0=performance.now();
+  function band(left,w,y0,y1,amp,ph){var n=24,i,x;c.beginPath();for(i=0;i<=n;i++){x=left+w*i/n;c[i?'lineTo':'moveTo'](x,y0+wv(x-left,w,amp,ph))}for(i=n;i>=0;i--){x=left+w*i/n;c.lineTo(x,y1+wv(x-left,w,amp,ph))}c.closePath()}
+  function wv(x,w,amp,ph){return amp*Math.sin(2*Math.PI*(x/w)*1.1+ph)*(0.35+0.65*x/w)}
+  function draw(now){
+    var ph=(now-t0)/650;c.setTransform(R,0,0,R,0,0);c.clearRect(0,0,W,H);
+    var pw=W*0.05,left=pw+W*0.02,w=W-left-W*0.04,top=H*0.12,h=H*0.70,amp=h*0.06,y1=top+h*0.25,y2=top+h*0.75,y3=top+h;
+    c.fillStyle='#D9D9D9';c.fillRect(0,H*0.04,pw,H*0.94);c.beginPath();c.arc(pw/2,H*0.05,pw*0.9,0,7);c.fill();
+    band(left,w,top,y1,amp,ph);c.fillStyle='#AA151B';c.fill();
+    band(left,w,y1,y2,amp,ph);c.fillStyle='#F1BF00';c.fill();
+    band(left,w,y2,y3,amp,ph);c.fillStyle='#AA151B';c.fill();
+    band(left,w,top,y3,amp,ph);
+    var k=(ph/(2*Math.PI))%1,g=c.createLinearGradient(left-w*k,0,left+w*(2-k),0);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.17,'rgba(0,0,0,.2)');g.addColorStop(.33,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(255,255,255,.22)');g.addColorStop(.67,'rgba(0,0,0,0)');g.addColorStop(.83,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=g;c.fill();
+    var g2=c.createLinearGradient(0,top,0,y3);g2.addColorStop(0,'rgba(255,255,255,.27)');g2.addColorStop(.45,'rgba(255,255,255,0)');g2.addColorStop(1,'rgba(0,0,0,.12)');
+    c.fillStyle=g2;c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=0.8;c.stroke();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+if(!CON_FAV){
+  // versión ligera: Favoritos = solo sitios con nombre y ubicación
+  $('bfav').onclick=function(){openFavs()};
+  document.querySelector('#dfav .tabs').style.display='none';
+  $('fhead').style.display='none';
+  document.querySelector('#dfav .grid2').style.display='none';
+}
+
+// ---------- DESA de toda España (2.2.0) ----------
+// Fuente: Rexistro de Desfibriladores Externos de Galicia (Xunta, datos abertos), noviembre de 2026.
+var DESA=[],DESAload=null; // 2.2.0: toda España (desa_es.json, se guarda para usar sin cobertura)
+var DESA_FUENTE='Registros oficiales (Galicia, Madrid, Cataluña) + OpenStreetMap, dic. 2026',desaLayer=null;
+function desaDist(d){return d<0?'':d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m'}
+var desaWait=null;
+function desaList(q){
+  clearInterval(desaWait);
+  if(!DESA.length){menu('❤ DESA','Cargando los DESA de España…',[{t:'Cerrar'}]);desaLoad().then(function(){if($('dgen').open)desaList(q)}).catch(function(){menu('❤ DESA','No se pudieron cargar los DESA. Abre la app una vez con conexión para guardarlos.',[{t:'Cerrar'}])});return}
+  if(!me){
+    startGeo();
+    var tries=0;
+    desaWait=setInterval(function(){
+      tries++;
+      if(!me&&tries%3===0)startGeo();
+      if(me&&$('dgen').open&&$('gt').textContent.indexOf('sin GPS')>=0){clearInterval(desaWait);desaList(q);return}
+      if(tries>20||!$('dgen').open)clearInterval(desaWait);
+    },1000);
+  }
+  var nq=norm(q||'');
+  var items=DESA.filter(function(o){return !nq||norm(o.n+' '+(o.m||'')+' '+(o.p||'')+' '+(o.d||'')+' '+(o.s||'')+' '+(o.t||'')).indexOf(nq)>=0}).map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.la,o.lo):-1}});
+  if(me)items.sort(function(x,y){return x.d-y.d});
+  var b=[{t:'🫀 Metrónomo RCP con audio (ritmo de compresiones)',c:'p',f:rcpOpen},{t:desaLayer?'🗺 Quitar los DESA del mapa':'🗺 Ver todos los DESA en el mapa ('+DESA.length+')',f:function(){if(desaLayer)desaHide();else desaShowAll()}},
+    {t:q?'🔎 Otra búsqueda (ahora: «'+esc(q)+'»)':'🔎 Buscar por concello o sitio',f:function(){desaSearch(q)}},
+    {t:'🔄 Actualizar DESA (nuevos y modificados: registros oficiales + OpenStreetMap)',f:desaUpdate}];
+  items.slice(0,40).forEach(function(it){
+    var o=it.o,dd=desaDist(it.d);
+    b.push({t:'❤ '+esc(o.n)+'<small style="display:block;font-weight:400;color:var(--dim)">'+esc(desaWhere(o))+(dd?' · '+dd:'')+' · '+esc(o.t||'')+'</small>',f:function(){desaItem(it,q)}});
+  });
+  b.push({t:'Cerrar'});
+  var head=q?'❤ DESA: «'+esc(q)+'» ('+items.length+')':(me?'❤ DESA más cercanos':'❤ DESA de España (sin GPS: busca por concello)');
+  menu(head,(items.length?'':'No hay DESA que coincidan.<br>')+(me?'':'<span style="color:var(--hi)">'+(geoDenied?esc(GEO_HELP):'Buscando tu ubicación… la lista se ordenará sola por cercanía.')+'</span><br>')+'<span style="font-size:12px;color:var(--dim)">Emergencia: llama al 112 · '+DESA_FUENTE+'</span>',b);
+}
+
+// ---------- 2.2.0: «Actualizar DESA»: registros oficiales (Galicia, Madrid, Cataluña) + OpenStreetMap ----------
+var DURL={G:'https://abertos.xunta.gal/catalogo/saude-servicios-sociais/-/dataset/0604/desfibriladores-semiautomaticos-externos-situados/001/acceso-aos-datos.csv',
+  M:'https://datos.comunidad.madrid/dataset/d2478503-a4ae-4753-9540-9200071803c4/resource/42d08814-3361-4c2a-93fe-36664abc7953/download/desfibriladores_externos_fuera_ambito_sanitario.json',
+  C:'https://analisi.transparenciacatalunya.cat/resource/wpud-ukyg.json?$limit=100000',
+  O:['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter']};
+var DQ='[out:json][timeout:120];area["ISO3166-1"="ES"][admin_level=2]->.a;(node["emergency"="defibrillator"](area.a);way["emergency"="defibrillator"](area.a););out center tags;';
+function desaLoad(){
+  if(DESA.length)return Promise.resolve(DESA);
+  if(!DESAload)DESAload=(async function(){
+    var upd=null;try{upd=await idbGet('desa_es')}catch(e){}
+    if(upd&&upd.d&&upd.d.length>1000){DESA=upd.d;DESA_FUENTE='Registros oficiales + OpenStreetMap, actualizado el '+upd.f;return DESA}
+    var r=await fetch('desa_es.json');if(!r.ok)throw new Error('http');DESA=await r.json();return DESA;
+  })().catch(function(e){DESAload=null;throw e});
+  return DESAload;
+}
+// almacén pequeño en IndexedDB (localStorage no admite 6 MB)
+function idbOpen(){return new Promise(function(res,rej){var q=indexedDB.open('jichkm-data',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+async function idbGet(k){var db=await idbOpen();return new Promise(function(res,rej){var t=db.transaction('kv','readonly').objectStore('kv').get(k);t.onsuccess=function(){res(t.result)};t.onerror=function(){rej(t.error)}})}
+async function idbSet(k,v){var db=await idbOpen();return new Promise(function(res,rej){var t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})}
+function desaWhere(o){var m=o.m||'',p=o.p||'';if(!p||norm(p)===norm(m))return m||p;return m?m+' ('+p+')':p}
+function desaInfo(o,sep){var b='';if(o.d)b+=sep+'Dirección: '+o.d;if(o.h)b+=sep+'Horario: '+o.h;if(o.s)b+=sep+'Responsable: '+o.s;if(o.t)b+=sep+'Tipo: '+o.t;
+  b+=sep+'Fuente: '+(o.f==='G'?'Rexistro de DESA de Galicia (Xunta)':o.f==='M'?'Registro de la Comunidad de Madrid':o.f==='C'?'Registre de desfibril·ladors de Catalunya':'OpenStreetMap (colaborativo: compruébalo)');return b}
+var DMIN={de:1,da:1,'do':1,das:1,dos:1,del:1,la:1,las:1,el:1,los:1,y:1,e:1,en:1,a:1,o:1,as:1,os:1,i:1};
+var DSIG={ies:1,ceip:1,cpr:1,cpi:1,eei:1,usc:1,uned:1,sl:1,sa:1,slu:1,sau:1,slp:1,scg:1,sc:1,cb:1,sll:1,ute:1,cam:1,ong:1,cifp:1,ifp:1,eoi:1,bbva:1,ii:1,iii:1,iv:1,vi:1,vii:1,viii:1,ix:1,xi:1,xii:1,dup:1,srl:1,cap:1,cuap:1,cdm:1};
+function dTitle(s){s=String(s||'').trim().replace(/\s+/g,' ');if(s!==s.toUpperCase())return s;
+  return s.toLowerCase().split(' ').map(function(w,i){var core=w.replace(/[^a-záéíóúüñç·]/g,'');if(DSIG[core])return w.toUpperCase();if(i&&DMIN[w])return w;return w.replace(/[a-záéíóúüñç]/,function(c){return c.toUpperCase()})}).join(' ')}
+function dMuni(s){s=String(s||'').trim();var m=/^(.*),\s*(A|O|AS|OS)$/i.exec(s);if(m)s=m[2]+' '+m[1];var t=dTitle(s);return t.charAt(0).toUpperCase()+t.slice(1)}
+function dTipo(t){var k=String(t||'').trim().toLowerCase();
+  if(k.indexOf('administraciones')===0)return 'Administración pública';if(k.indexOf('albergue')===0)return 'Albergue de peregrinos';if(k.indexOf('cruz roja')===0)return 'Cruz Roja';
+  if(k.indexOf('hotel')>=0)return 'Hotel / alojamiento';if(k.indexOf('residencias')>=0)return 'Residencia de mayores';if(k.indexOf('docentes')>=0)return 'Centro docente';
+  if(k.indexOf('empresa privada')>=0)return 'Empresa privada';if(k.indexOf('deportivas')>=0)return 'Instalación deportiva';if(k.indexOf('piscina')>=0)return 'Piscina';if(k.indexOf('playa')>=0)return 'Playa';
+  if(/^protecci[oó]n civil/.test(k))return 'Protección Civil';if(/t[oó]tem/.test(k))return 'Tótem en la calle (24 h)';if(/aeropuerto|ferroviaria/.test(k))return 'Aeropuerto / estación';if(k.indexOf('comercial')>=0)return 'Centro comercial';
+  return String(t||'').trim()||'Otros'}
+function dCsv(t){var rows=[],row=[],cur='',q=false,nl=t.indexOf('\n'),f=nl>0?t.slice(0,nl):t,sep=f.split(';').length>f.split(',').length?';':',';
+  for(var i=0;i<t.length;i++){var c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(cur);cur=''}else if(c==='\r'){}else if(c==='\n'){row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}
+  if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function dDec(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('iso-8859-1').decode(buf)}}
+function dNum(x){return parseFloat(String(x==null?'':x).replace(',','.'))}
+function dIn(la,lo){return la>27&&la<44.5&&lo>-18.5&&lo<4.6}
+function dMk(o){var r={};for(var k in o)if(o[k]!==''&&o[k]!=null)r[k]=typeof o[k]==='string'?o[k].trim():o[k];if(!r.n)r.n='DESA';r.la=Math.round(r.la*1e5)/1e5;r.lo=Math.round(r.lo*1e5)/1e5;return r}
+function dParseG(buf){
+  var rows=dCsv(dDec(buf).replace(/^\uFEFF/,''));if(rows.length<2)throw new Error('archivo vacío');
+  var h=rows[0].map(function(x){return x.trim().toLowerCase()}),ix=function(){for(var i=0;i<arguments.length;i++){var j=h.indexOf(arguments[i]);if(j>=0)return j}return -1};
+  var iU=ix('ubicacion','ubicación'),iS=ix('solicitante'),iM=ix('municipio','concello'),iP=ix('provincia'),iLa=ix('lat','latitud'),iLo=ix('lon','lng','longitud'),iT=h.findIndex(function(x){return x.indexOf('tipo')===0});
+  if(iU<0||iLa<0||iLo<0)throw new Error('el formato ha cambiado');
+  var out=[];
+  for(var r=1;r<rows.length;r++){var f=rows[r];if(f.length<=Math.max(iU,iLa,iLo))continue;
+    var la=dNum(f[iLa]),lo=dNum(f[iLo]);if(isNaN(la)||isNaN(lo)||!dIn(la,lo))continue;
+    out.push(dMk({n:dTitle(String(f[iU]).replace(/\s+/g,' ')),s:iS>=0?dTitle(f[iS]):'',m:iM>=0?dMuni(f[iM]):'',p:iP>=0?dTitle(f[iP]):'',la:la,lo:lo,t:iT>=0?dTipo(f[iT]):'Otros',f:'G'}))}
+  if(out.length<500)throw new Error('datos incompletos ('+out.length+')');return out}
+function dParseM(buf){var j=JSON.parse(dDec(buf)),arr=Array.isArray(j)?j:j.data,out=[];
+  arr.forEach(function(r){var la=dNum(r.direccion_latitud),lo=dNum(r.direccion_longitud);if(isNaN(la)||isNaN(lo)||!dIn(la,lo))return;
+    var v=r.direccion_via_codigo||'';v=v?v.charAt(0).toUpperCase()+v.slice(1).toLowerCase():'';
+    out.push(dMk({n:dTitle(r.direccion_ubicacion||''),d:(v+' '+(r.direccion_via_nombre||'')+' '+(r.direccion_portal_numero||'')).replace(/\s+/g,' '),m:r.municipio_nombre||'',p:'Madrid',la:la,lo:lo,t:r.tipo_establecimiento||'Otros',h:r.horario_acceso||'',f:'M'}))});
+  if(out.length<1000)throw new Error('datos incompletos ('+out.length+')');return out}
+function dParseC(buf){var arr=JSON.parse(dDec(buf)),out=[];
+  arr.forEach(function(r){var esp=r.espai_fisic||'',cen=r.nom_centre||'';if((r.vehicle||'No')!=='No'||/vehicle/i.test(esp+cen))return;
+    var la=dNum(r.latitud),lo=dNum(r.longitud);if(isNaN(la)||isNaN(lo)||!dIn(la,lo))return;
+    out.push(dMk({n:dTitle(cen)+(esp.trim()?' · '+dTitle(esp):''),d:((r.tipus_via||'')+' '+(r.nom_via||'')+' '+(r.numero_via||'')).replace(/\s+/g,' '),s:dTitle(r.titular||''),m:r.municipi||'',p:r.provincia||'',la:la,lo:lo,t:'Desfibrilador registrado',f:'C'}))});
+  if(out.length<1000)throw new Error('datos incompletos ('+out.length+')');return out}
+function dParseO(buf,prev){var el=JSON.parse(dDec(buf)).elements,out=[];
+  el.forEach(function(e){var la=e.lat!=null?e.lat:(e.center||{}).lat,lo=e.lon!=null?e.lon:(e.center||{}).lon;if(la==null||!dIn(la,lo))return;
+    var tg=e.tags||{},loc=tg['defibrillator:location:es']||tg['defibrillator:location']||'',n=tg.name||'';
+    if(!n)n=loc||tg.description||tg.operator||'DESA';if(loc&&loc!==n)n+=' · '+loc;
+    var ac=tg.access||'',t=(ac==='yes'||ac==='public')?'Acceso público':(/^(private|customers|permissive|no)$/.test(ac)?'Acceso restringido':'OpenStreetMap');if(tg.indoor==='no')t+=' · exterior';
+    var id=e.type.charAt(0)+e.id,old=prev[id];
+    out.push(dMk({n:n,s:tg.operator||'',m:old?old.m:(tg['addr:city']||''),p:old?old.p:'',la:la,lo:lo,t:t,h:tg.opening_hours||'',f:'O',id:id}))});
+  if(out.length<1000)throw new Error('datos incompletos ('+out.length+')');return out}
+function dMerge(off,osm){
+  var g={},gk=function(la,lo){return Math.floor(la*500)+'_'+Math.floor(lo*500)};
+  off.forEach(function(o){var k=gk(o.la,o.lo);(g[k]=g[k]||[]).push(o)});
+  var out=off.slice();
+  osm.forEach(function(o){var a0=Math.floor(o.la*500),b0=Math.floor(o.lo*500),dup=false;
+    for(var x=a0-1;x<=a0+1&&!dup;x++)for(var y=b0-1;y<=b0+1&&!dup;y++)(g[x+'_'+y]||[]).forEach(function(q){if(distM(o.la,o.lo,q.la,q.lo)<30)dup=true});
+    if(dup)return;
+    if(!o.p){var bp='';for(var r=1;r<=60&&!bp;r+=4){var bd=1e18;for(var x2=a0-r;x2<=a0+r;x2++)for(var y2=b0-r;y2<=b0+r;y2++)(g[x2+'_'+y2]||[]).forEach(function(q){var d=Math.abs(q.la-o.la)+Math.abs(q.lo-o.lo);if(d<bd&&q.p){bd=d;bp=q.p}})}if(bp)o.p=bp}
+    out.push(o)});
+  return out}
+function dKey(o){return norm(o.n)+'|'+Math.round(o.la*1000)+'|'+Math.round(o.lo*1000)}
+function dCmp(o){return [o.n,o.d,o.m,o.t,o.h,o.la,o.lo].join('|').toLowerCase()}
+async function dFetch(u,post){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},150000);
+  try{var r=await fetch(u,post?{method:'POST',body:new URLSearchParams({data:post}),signal:ctl.signal}:{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw new Error('respuesta '+r.status);return await r.arrayBuffer()}finally{clearTimeout(tm)}}
+async function desaUpdate(){
+  menu('❤ Actualizar DESA','Descargando los registros oficiales (Galicia, Madrid, Cataluña) y OpenStreetMap para el resto de España…<br><br>Puede tardar uno o dos minutos.',[{t:'Cerrar'}]);
+  var rep='',ok=0;
+  try{
+    await desaLoad();
+    var by={G:[],M:[],C:[],O:[]},prev={};
+    DESA.forEach(function(o){var f=o.f||'G';(by[f]=by[f]||[]).push(o);if(f==='O'&&o.id)prev[o.id]=o});
+    var NOM={G:'Galicia (Xunta)',M:'Comunidad de Madrid',C:'Cataluña',O:'OpenStreetMap (resto de España)'},fresh={};
+    var jobs=['G','M','C','O'].map(async function(k){
+      try{var l;
+        if(k==='O'){var last=null;for(var i=0;i<DURL.O.length&&!l;i++){try{l=dParseO(await dFetch(DURL.O[i],DQ),prev)}catch(e){last=e}}if(!l)throw last||new Error('sin respuesta')}
+        else l=(k==='G'?dParseG:k==='M'?dParseM:dParseC)(await dFetch(DURL[k]));
+        fresh[k]=l;ok++;return '✅ '+NOM[k]+': '+l.length;
+      }catch(e){fresh[k]=by[k]||[];return '⚠️ '+NOM[k]+': no se pudo'+(e&&e.message&&e.name!=='TypeError'?' ('+e.message+')':'')+'; se mantienen los que había'}});
+    rep=(await Promise.all(jobs)).join('<br>');
+    if(!ok)throw new Error('no se pudo descargar ninguna fuente');
+    var nd=dMerge(fresh.G.concat(fresh.M,fresh.C),fresh.O);
+    // varios DESA pueden compartir nombre y sitio: se comparan como listas
+    var bm={};DESA.forEach(function(o){(bm[dKey(o)]=bm[dKey(o)]||[]).push(dCmp(o))});
+    var nuevos=0,cambiados=0,quitados=0,pend=[];
+    nd.forEach(function(o){var l=bm[dKey(o)];if(!l){nuevos++;return}var i=l.indexOf(dCmp(o));if(i>=0)l.splice(i,1);else pend.push(o)});
+    pend.forEach(function(o){var l=bm[dKey(o)];if(l.length){l.shift();cambiados++}else nuevos++});
+    Object.keys(bm).forEach(function(k){quitados+=bm[k].length});
+    var f=new Date(),fs=('0'+f.getDate()).slice(-2)+'/'+('0'+(f.getMonth()+1)).slice(-2)+'/'+f.getFullYear();
+    DESA=nd;DESA_FUENTE='Registros oficiales + OpenStreetMap, actualizado el '+fs;
+    try{await idbSet('desa_es',{f:fs,d:nd})}catch(e){}
+    if(desaLayer){map.removeLayer(desaLayer);desaLayer=null;desaShowAll(true)}
+    menu('❤ DESA','✅ DESA actualizados ('+fs+').<br><br>'+rep+'<br><br>Ahora hay <b>'+nd.length.toLocaleString('es-ES')+'</b> DESA en España:<br>· '+nuevos+' nuevos<br>· '+cambiados+' con datos cambiados<br>· '+quitados+' retirados<br><br>Quedan guardados en el móvil y funcionan sin cobertura.',[{t:'Ver DESA',c:'p',f:function(){desaList('')}},{t:'Cerrar'}]);
+  }catch(e){
+    menu('❤ DESA','No se pudo actualizar'+(e&&e.message&&e.name!=='TypeError'?': '+esc(e.message):'')+'.<br><br>'+rep+'<br><br>Comprueba la conexión e inténtalo de nuevo. Se siguen usando los DESA que ya tenías.',[{t:'Volver',f:function(){desaList('')}}]);
+  }
+}
+function desaSearch(prev){
+  menu('Buscar DESA','<label class="lbl" for="dq">Concello, provincia o sitio</label><input id="dq" placeholder="Ej.: Monforte, piscina, Getafe, Girona…" autocomplete="off" value="'+esc(prev||'')+'">',
+    [{t:'Buscar',c:'p',keep:true,f:function(){var v=$('dq').value.trim();$('dgen').close();desaList(v)}},{t:'Todos',f:function(){desaList('')}}]);
+  setTimeout(function(){try{$('dq').focus()}catch(e){}},200);
+}
+function desaItem(it,q){
+  var o=it.o,dd=desaDist(it.d),p={lat:o.la,lng:o.lo};
+  menu('❤ '+esc(o.n),esc(desaWhere(o))+(dd?' · a '+dd:'')+esc(desaInfo(o,'\n')).replace(/\n/g,'<br>'),[
+    {t:'Ver en el mapa',c:'p',f:function(){closeAll();if(!desaLayer)desaShowAll(true);setTarget({lat:o.la,lng:o.lo,road:'❤ DESA',km:0,desa:o})}},
+    {t:'Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.la)+','+c6(o.lo)+'&travelmode=walking'}},
+    {t:'Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+c6(o.la)+','+c6(o.lo)+'&dirflg=w'}},
+    {t:'Ir con MAPS.ME',f:function(){mme(o.la,o.lo,'DESA '+o.n)}},
+    {t:'Compartir ubicación del DESA',f:function(){via='share';sendText(signText('❤ DESA (desfibrilador)\n'+o.n+'\n'+desaWhere(o)+desaInfo(o,'\n')+'\nCoordenadas: '+c6(o.la)+', '+c6(o.lo)+'\nGoogle Maps: '+gm(p)+'\nWaze: '+wz(p)))}},
+    {t:'Volver',f:function(){desaList(q)}}]);
+}
+function desaShowAll(quiet){
+  desaLayer=L.layerGroup();
+  // son más de 30.000: los 3000 más cercanos, dibujados en canvas
+  var c0=me||(target?{lat:target.lat,lng:target.lng}:null)||(function(){var c=map.getCenter();return {lat:c.lat,lng:c.lng}})();
+  var list=DESA.map(function(o){return {o:o,d:distM(c0.lat,c0.lng,o.la,o.lo)}}).sort(function(a,b){return a.d-b.d}).slice(0,3000);
+  var rend=L.canvas();
+  list.forEach(function(it){var o=it.o;L.circleMarker([o.la,o.lo],{renderer:rend,radius:7,color:'#FFFFFF',weight:2,fillColor:'#E53935',fillOpacity:1}).bindPopup('❤ DESA<br><b>'+esc(o.n)+'</b><br>'+esc(desaWhere(o))).addTo(desaLayer)});
+  desaLayer.addTo(map);
+  if(!quiet){closeAll();if(me)map.setView([me.lat,me.lng],13);else map.setView([c0.lat,c0.lng],12);toast('DESA en el mapa (puntos rojos'+(DESA.length>3000?', los 3000 más cercanos':'')+'). Toca uno para ver qué es.')}
+}
+function desaHide(){if(desaLayer){map.removeLayer(desaLayer);desaLayer=null}toast('DESA quitados del mapa')}
+
+// ---------- 2.1.0: buscador de lugares (aldeas, lugares, barrios, parroquias…) ----------
+// Sin cobertura: Nomenclátor Geográfico Básico de España (IGN, CC BY 4.0), provincia de Lugo (lugares_lugo.tsv).
+// Con cobertura: además CartoCiudad (IGN) y OpenStreetMap, para toda España.
+var LUGI=null,LUGIload=null,LUGC={},LUGorder=[],lugQ='',lugNet=[],lugGen=0,lugAll=null;
+var LUG_TIPO=['Capital de concello','Lugar','Barrio','Parroquia','Paraje','Monte','Edificio','Río / regato','Costa'],LUG_RANK=[0,0,1,2,4,5,3,6,6];
+var LUG_STOP={a:1,o:1,as:1,os:1,de:1,da:1,'do':1,das:1,dos:1,el:1,la:1,los:1,las:1,del:1,en:1,y:1,e:1,i:1};
+function lnorm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+// 2.2.0: toda España, un archivo por provincia (lugares/pXX.tsv) + índice
+function lugIndex(){
+  if(LUGI)return Promise.resolve(LUGI);
+  if(!LUGIload)LUGIload=fetch('lugares/index.json').then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){
+    LUGI=j.p.map(function(p){return {c:p.c,n:p.n==='None'?'':p.n,k:lnorm(String(p.n).replace('/',' ')),bb:p.bb,cnt:p.k}});return LUGI}).catch(function(e){LUGIload=null;throw e});
+  return LUGIload;
+}
+function lugParse(code,t,filter){
+  var L=t.split('\n'),M=[],P=[],out=[],pn='';
+  for(var x=0;x<LUGI.length;x++)if(LUGI[x].c===code)pn=LUGI[x].n;
+  for(var i=0;i<L.length;i++){var l=L[i];if(!l)continue;
+    if(l.charCodeAt(0)===35){if(l.indexOf('#M\t')===0)M=l.slice(3).split('\t');else if(l.indexOf('#P\t')===0)P=l.slice(3).split('\t');continue}
+    var t1=l.indexOf('\t');if(t1<=0)continue;
+    var n=l.slice(0,t1),k=lnorm(n);
+    if(filter){var any=false;for(var j=0;j<filter.length;j++)if(k.indexOf(filter[j])>=0){any=true;break}if(!any)continue}
+    var f=l.split('\t');if(f.length<6)continue;
+    var m=+f[4],q=+f[5];
+    out.push({n:n,k:k,t:+f[1],lat:f[2]/1e5,lng:f[3]/1e5,muni:m>=0?M[m]||'':'',par:q>=0?P[q]||'':'',prov:pn});
+  }
+  return out;
+}
+function lugFile(code){return fetch('lugares/p'+code+'.tsv').then(function(r){if(!r.ok)throw new Error('http');return r.text()})}
+async function lugLoadP(code){
+  if(LUGC[code])return LUGC[code];
+  var arr=lugParse(code,await lugFile(code),null);
+  LUGC[code]=arr;LUGorder.push(code);
+  while(LUGorder.length>5){delete LUGC[LUGorder.shift()]}
+  return arr;
+}
+function lugBoxD(p,la,lo){var b=p.bb,dy=la<b[0]?b[0]-la:la>b[2]?la-b[2]:0,dx=lo<b[1]?b[1]-lo:lo>b[3]?lo-b[3]:0;return Math.max(dy,dx*Math.cos(la*Math.PI/180))}
+function lugNear(q){
+  var la=43.0,lo=-7.55;if(me){la=me.lat;lo=me.lng}else if(target){la=target.lat;lo=target.lng}
+  var out=[],nq=' '+lnorm(q)+' ';
+  LUGI.forEach(function(p){if(p.k.split(' ').some(function(w){return w.length>=4&&nq.indexOf(' '+w+' ')>=0})&&out.indexOf(p.c)<0)out.push(p.c)});
+  var ps=LUGI.slice().sort(function(x,y){return lugBoxD(x,la,lo)-lugBoxD(y,la,lo)});
+  for(var i=0;i<ps.length&&out.length<5;i++)if(lugBoxD(ps[i],la,lo)<0.35&&out.indexOf(ps[i].c)<0)out.push(ps[i].c);
+  if(!out.length&&ps.length)out.push(ps[0].c);
+  return out;
+}
+function lugToks(nq){var t=nq.split(' ').filter(function(t){return t&&!LUG_STOP[t]});return t.length?t:[nq]}
+function lugScore(p,nq,toks){var sc;
+  if(p.k===nq)sc=0;else if(p.k.indexOf(nq)===0)sc=1;else if(p.k.indexOf(nq)>=0)sc=2;
+  else{var inName=false,hay=null;
+    for(var j=0;j<toks.length;j++){var t=toks[j];if(p.k.indexOf(t)>=0){inName=true;continue}
+      if(hay===null)hay=lnorm(p.par)+' '+lnorm(p.muni)+' '+lnorm(p.prov);if(hay.indexOf(t)<0)return -1}
+    if(!inName)return -1;
+    sc=nq.indexOf(p.k+' ')===0?1:((' '+p.k).indexOf(' '+toks[0])>=0?3:4)}
+  return sc*10+(LUG_RANK[p.t]||0)}
+function lugRank(res){res.forEach(function(p){p.d=me?distM(me.lat,me.lng,p.lat,p.lng):-1});
+  res.sort(function(x,y){return x.score-y.score||(x.d>=0&&y.d>=0?x.d-y.d:x.n.localeCompare(y.n))});return res}
+async function lugSearch(q){
+  var nq=lnorm(q),res=[];if(nq.length<2)return res;
+  await lugIndex();var toks=lugToks(nq),codes=lugNear(q);
+  for(var c=0;c<codes.length;c++){var arr=await lugLoadP(codes[c]);
+    for(var i=0;i<arr.length;i++){var s=lugScore(arr[i],nq,toks);if(s>=0)res.push(Object.assign({},arr[i],{score:s}))}}
+  return lugRank(res).slice(0,60);
+}
+async function lugSearchAll(q,my){
+  var nq=lnorm(q),res=[];await lugIndex();var toks=lugToks(nq);
+  for(var i=0;i<LUGI.length;i++){
+    if(my!==lugGen)return null;
+    var st=$('lst');if(st)st.textContent='Buscando en toda España… '+Math.round(i*100/LUGI.length)+' % ('+LUGI[i].n+')';
+    var c=LUGI[i].c,arr=LUGC[c];
+    if(!arr){try{arr=lugParse(c,await lugFile(c),toks)}catch(e){continue}}
+    for(var j=0;j<arr.length;j++){var s=lugScore(arr[j],nq,toks);if(s>=0)res.push(Object.assign({},arr[j],{score:s}))}
+    if(res.length>4000)res=lugRank(res).slice(0,400);
+    await new Promise(function(r){setTimeout(r,0)});
+  }
+  return lugRank(res).slice(0,150);
+}
+function lugWhere(p){var w=[p.par,p.muni].filter(Boolean).join(', ');if(p.prov&&lnorm(p.prov)!==lnorm(p.muni))w+=(w?' ':'')+'('+p.prov+')';return w}
+function lugLabel(p){var pr=p.prov&&lnorm(p.prov)!==lnorm(p.muni)?' ('+p.prov+')':'';return '📍 '+esc(p.n)+'<small>'+esc([LUG_TIPO[p.t]||'Lugar',p.par,(p.muni||'')+pr,p.d>=0?desaDist(p.d):'',p.src||''].filter(Boolean).join(' · '))+'</small>'}
+var lugShown=[];
+function lugShow(list,msg){
+  var box=$('lres'),st=$('lst');if(!box)return;
+  var net=lugNet.filter(function(p){return p.q===lugQ});
+  lugShown=net.concat(list||[]);
+  box.innerHTML=lugShown.map(function(p,i){return '<button data-i="'+i+'">'+lugLabel(p)+'</button>'}).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){lugItem(lugShown[+b.getAttribute('data-i')])}});
+  if(st)st.textContent=(net.length?'Internet: '+net.length+' resultado(s) arriba. ':'')+msg;
+}
+async function lugRender(){
+  var q=($('lq')||{}).value||'';lugQ=q;lugAll=null;var my=++lugGen;
+  var st=$('lst'),box=$('lres');if(!st||!box)return;
+  if(lnorm(q).length<2){lugShown=[];box.innerHTML='';
+    st.textContent='Escribe al menos 2 letras. Sin cobertura busca en tu zona al momento ('+(LUGI?LUGI.reduce(function(a,p){return a+p.cnt},0).toLocaleString('es-ES'):'más de un millón de')+' nombres de toda España). Añade la parroquia, el concello o la provincia: «A Pena Baralla», «Villanueva Cuenca».';return}
+  st.textContent='Buscando…';
+  var r;try{r=await lugSearch(q)}catch(e){if(my===lugGen)st.textContent='No se pudo cargar la lista de lugares de tu zona. Ábrela una vez con conexión (o usa «Descargar España»).';return}
+  if(my!==lugGen)return;
+  var zona=lugNear(q).map(function(c){for(var i=0;i<LUGI.length;i++)if(LUGI[i].c===c)return LUGI[i].n;return c}).join(', ');
+  if(!r.length){lugAllEs(true);return}
+  lugShow(r,r.length?(r.length>=60?'Más de 60 resultados en '+zona+': añade la parroquia o el concello.':r.length+' resultado(s) en '+zona+'.')+(me?' Ordenados por cercanía.':'')+' ¿No es? Pulsa «Toda España».':'Nada en tu zona ('+zona+'). Pulsa «Toda España» o «Internet».');
+}
+async function lugAllEs(auto){
+  var q=$('lq').value.trim();if(lnorm(q).length<2){if(auto!==true)toast('Escribe el nombre del lugar');return}
+  var my=++lugGen;lugQ=q;
+  var r=await lugSearchAll(q,my);if(r===null||my!==lugGen)return;
+  lugShow(r,r.length?'Toda España: '+r.length+(r.length>=150?'+ (los mejores)':'')+' resultado(s)'+(me?', los más cercanos primero.':'.'):'No hay ningún lugar con ese nombre en España (o faltan provincias por descargar). Prueba «Internet».');
+}
+async function lugDownloadAll(){
+  try{await lugIndex()}catch(e){toast('Sin conexión');return}
+  var st=$('lst'),ok=0,tot=LUGI.length;
+  for(var i=0;i<tot;i++){if(st)st.textContent='Descargando España para usar sin conexión… '+Math.round(i*100/tot)+' %';
+    try{await lugFile(LUGI[i].c);ok++}catch(e){}}
+  if(st)st.textContent=ok===tot?'✅ Toda España descargada: el buscador funciona sin cobertura en cualquier sitio.':'Descargadas '+ok+' de '+tot+' provincias. Vuelve a pulsar con mejor conexión.';
+  try{localStorage.setItem('jichkm.lugall',ok===tot?'1':'')}catch(e){}
+}
+function lugOpen(){
+  var full=false;try{full=localStorage.getItem('jichkm.lugall')==='1'}catch(e){}
+  menu('🔎 Buscar lugar (toda España)','<input id="lq" placeholder="Aldea, lugar, barrio, parroquia… (ej.: Chavín Corgo)" autocomplete="off" autocapitalize="sentences" value="'+esc(lugQ)+'"><div id="lst" style="font-size:12.5px;color:var(--dim);margin:6px 0 8px"></div><div id="lres" style="max-height:48vh;overflow:auto"></div>',[
+    {t:'🇪🇸 Buscar en toda España (sin conexión)',c:'p',keep:true,f:function(){lugAllEs()}},
+    {t:'🌐 Buscar también en internet',keep:true,f:lugOnline},
+    {t:full?'✅ España descargada (volver a descargar)':'⬇️ Descargar toda España para usar sin cobertura (≈14 MB)',keep:true,f:lugDownloadAll},
+    {t:'Cerrar'}]);
+  var inp=$('lq'),tm=null;
+  inp.oninput=function(){clearTimeout(tm);tm=setTimeout(lugRender,250)};
+  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();inp.blur();lugRender()}};
+  lugIndex().then(lugRender).catch(function(){var st=$('lst');if(st)st.textContent='No se pudo cargar la lista de lugares. Abre la app una vez con conexión.'});
+  setTimeout(function(){try{inp.focus()}catch(e){}},250);
+}
+function lugNice(n){n=String(n||'').replace(/^(LUGAR|ALDEA|BARRIO|BARRIADA|CASERIO|CASERÍO|PARAJE|SITIO|DISEMINADO)\s+/,'').trim();
+  if(n!==n.toUpperCase())return n;
+  return n.toLowerCase().split(' ').map(function(w,i){return i&&LUG_STOP[w]?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')}
+function lugMatch(p,q){var hay=' '+lnorm(p.n)+' '+lnorm(p.par)+' '+lnorm(p.muni)+' ';return lnorm(q).split(' ').every(function(t){return !t||LUG_STOP[t]||hay.indexOf(' '+t+' ')>=0})}
+function wktCenter(g){if(!g)return null;var re=/(-?\d+\.\d+) (-?\d+\.\d+)/g,m,sx=0,sy=0,n=0;while((m=re.exec(g))&&n<400){sx+=+m[1];sy+=+m[2];n++}return n?[sx/n,sy/n]:null}
+async function lugOnline(){
+  var q=$('lq').value.trim();if(lnorm(q).length<2){toast('Escribe el nombre del lugar');return}
+  $('lst').textContent='Buscando en internet…';
+  var out=[];
+  try{
+    var r=await fetch('https://www.cartociudad.es/geocoder/api/geocoder/candidates?limit=12&q='+encodeURIComponent(q));var arr=await r.json(),finds=0;
+    for(var i=0;i<arr.length;i++){var o=arr[i],ty=o.type||'';
+      if(/^(portal|expendeduria|Codpost|refcatastral)$/.test(ty))continue;
+      var lat=o.lat||0,lng=o.lng||0;
+      if((!lat||!lng)&&finds<6){finds++;try{var f=await (await fetch('https://www.cartociudad.es/geocoder/api/geocoder/find?id='+encodeURIComponent(o.id)+'&type='+encodeURIComponent(ty))).json();lat=f.lat||0;lng=f.lng||0;if(!lat||!lng){var c=wktCenter(f.geom);if(c){lng=c[0];lat=c[1]}}}catch(e){}}
+      if(!lat||!lng)continue;
+      var a=o.address||'',n=lugNice(a.indexOf(',')>=0?a.slice(0,a.indexOf(',')).trim():a),pob=o.poblacion||'';
+      var p={n:n,par:lnorm(pob)===lnorm(n)?'':pob,muni:(o.muni||'')+(o.province?' ('+o.province+')':''),t:ty==='Municipio'?0:(ty==='ngbe'||ty==='toponimo')?4:1,lat:lat,lng:lng,src:'CartoCiudad'};
+      if(lugMatch(p,q))out.push(p);
+    }
+  }catch(e){}
+  try{
+    var vb=me?'&viewbox='+(me.lng-1).toFixed(4)+','+(me.lat+1).toFixed(4)+','+(me.lng+1).toFixed(4)+','+(me.lat-1).toFixed(4):'&viewbox=-8.1,43.8,-6.7,42.3';
+    var arr2=await (await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=es&limit=12&accept-language=es'+vb+'&q='+encodeURIComponent(q))).json();
+    arr2.forEach(function(o){var ad=o.address||{},n=o.name||String(o.display_name||'').split(',')[0];
+      var muni=ad.municipality||ad.town||ad.city||ad.village||'';if(muni===n)muni=ad.county||'';
+      var prov=ad.province||ad.state||'';if(prov&&muni.indexOf(prov)<0)muni=(muni?muni+' ':'')+'('+prov+')';
+      var par=ad.suburb||ad.quarter||ad.neighbourhood||'';
+      var ty=o.type||'';
+      var p={n:n,par:par===n?'':par,muni:muni,t:/^(hamlet|village|isolated_dwelling|locality|town)$/.test(ty)?1:/^(neighbourhood|suburb|quarter)$/.test(ty)?2:6,lat:+o.lat,lng:+o.lon,src:'OpenStreetMap'};
+      if(lugMatch(p,q))out.push(p)});
+  }catch(e){}
+  var uniq=[],local=lugShown.filter(function(p){return !p.src});
+  out.forEach(function(p){p.d=me?distM(me.lat,me.lng,p.lat,p.lng):-1;p.q=q;
+    if(uniq.concat(local).some(function(u){return lnorm(u.n)===lnorm(p.n)&&distM(u.lat,u.lng,p.lat,p.lng)<400}))return;uniq.push(p)});
+  if(me)uniq.sort(function(x,y){return x.d-y.d});
+  lugNet=lugNet.filter(function(p){return p.q!==q}).concat(uniq);
+  if(!$('lq'))return;
+  lugQ=q;lugShow(local,out.length?'':'Internet: sin resultados o sin conexión.');
+}
+function lugItem(p){
+  var ll=c6(p.lat)+','+c6(p.lng),w=lugWhere(p);
+  menu('📍 '+esc(p.n),esc(LUG_TIPO[p.t]||'Lugar')+(w?' · '+esc(w):'')+(p.d>=0?'<br>A '+desaDist(p.d)+' de ti':''),[
+    {t:'Ver en el mapa (con el km más cercano)',c:'p',f:function(){closeAll();lugTarget(p)}},
+    {t:'Ir con Google Maps',f:function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+ll}},
+    {t:'Ir con Apple Maps',f:function(){location.href='https://maps.apple.com/?daddr='+ll}},
+    {t:'Ir con MAPS.ME',f:function(){mme(p.lat,p.lng,p.n)}},
+    {t:'Compartir ubicación',f:function(){via='share';var q={lat:p.lat,lng:p.lng};sendText(signText('📍 '+p.n+(w?'\n'+w:'')+'\nCoordenadas: '+c6(p.lat)+', '+c6(p.lng)+'\nGoogle Maps: '+gm(q)+'\nWaze: '+wz(q)))}},
+    {t:'Guardar en Mis sitios',f:function(){closeAll();nameGen({lat:p.lat,lng:p.lng,nombre:p.n,dir:p.n,loc:w},true)}},
+    {t:'🏛 Catastro de este punto',f:function(){catQuery(p.lat,p.lng,p.n)}},
+    {t:'Volver',f:lugOpen}]);
+}
+async function lugTarget(p){
+  var f=null;try{f=await locate(p.lat,p.lng,NaN,0)}catch(e){}
+  if(!f)f={road:'📍 '+p.n,km:0,inc:NaN,onRoad:false,distM:0};
+  var dm=f.distM;
+  f.lat=p.lat;f.lng=p.lng;f.asc=null;
+  f.place=p.n+(lugWhere(p)?', '+lugWhere(p):'')+(dm>120?' · a '+meters(dm)+' de la vía':'');
+  setTarget(f);map.setView([p.lat,p.lng],15);
+  toast('📍 '+p.n);
+}
+$('blug').onclick=lugOpen;
+
+// ---------- 2.2.0: Catastro (datos públicos de la Sede Electrónica del Catastro; sin titulares) ----------
+var CAT_OVC='https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/',CAT_WMS='https://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx',catL=null;
+function catTag(x,t){var m=new RegExp('<'+t+'>([^<]*)</'+t+'>').exec(x);return m?m[1].trim().replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&'):''}
+function catTags(x,t){var re=new RegExp('<'+t+'>([\\s\\S]*?)</'+t+'>','g'),m,o=[];while((m=re.exec(x)))o.push(m[1]);return o}
+async function catGet(u){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},15000);try{var r=await fetch(u,{signal:ctl.signal});return await r.text()}finally{clearTimeout(tm)}}
+function catSede(rc){var r=rc.slice(0,14);return 'https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1='+r.slice(0,7)+'&rc2='+r.slice(7)}
+var CAT_MAPA='https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?buscar=S';
+async function catDetails(r){
+  try{var x=await catGet(CAT_OVC+'OVCCallejero.asmx/Consulta_DNPRC?Provincia=&Municipio=&RC='+encodeURIComponent(r.rc));
+    var l=catTags(x,'rcdnp');r.inm=[];
+    if(l.length)l.forEach(function(it){var rc=catTag(it,'pc1')+catTag(it,'pc2')+catTag(it,'car')+catTag(it,'cc1')+catTag(it,'cc2');var es=catTag(it,'es'),pt=catTag(it,'pt'),pu=catTag(it,'pu');if(rc.length>=14)r.inm.push(rc+(es?' Esc.'+es:'')+(pt?' Pl.'+pt:'')+(pu?' Pta.'+pu:''))});
+    else{if(!r.ldt)r.ldt=catTag(x,'ldt');r.uso=catTag(x,'luso');r.sfc=catTag(x,'sfc');r.ant=catTag(x,'ant');var car=catTag(x,'car');if(car)r.inm.push(r.rc+car+catTag(x,'cc1')+catTag(x,'cc2'))}
+  }catch(e){}
+}
+async function catByCoords(lat,lng){
+  var r={lat:lat,lng:lng,rc:'',ldt:'',dis:-1,inm:[]},X=lng.toFixed(7),Y=lat.toFixed(7);
+  try{
+    var x=await catGet(CAT_OVC+'OVCCoordenadas.asmx/Consulta_RCCOOR?SRS=EPSG:4326&Coordenada_X='+X+'&Coordenada_Y='+Y);
+    if(catTag(x,'pc1')){r.rc=catTag(x,'pc1')+catTag(x,'pc2');r.ldt=catTag(x,'ldt');r.dis=0}
+    else{
+      var x2=await catGet(CAT_OVC+'OVCCoordenadas.asmx/Consulta_RCCOOR_Distancia?SRS=EPSG:4326&Coordenada_X='+X+'&Coordenada_Y='+Y),best=1e9;
+      catTags(x2,'pcd').forEach(function(it){var d=parseFloat(catTag(it,'dis'));if(isNaN(d))d=1e8;if(catTag(it,'pc1')&&d<best){best=d;r.rc=catTag(it,'pc1')+catTag(it,'pc2');r.ldt=catTag(it,'ldt');r.dis=d}});
+      if(!r.rc)r.err=catTag(x,'des')||catTag(x2,'des')||'No hay ninguna parcela catastral en ese punto.';
+    }
+  }catch(e){r.net=true;r.err='No se pudo consultar el Catastro desde la app (sin cobertura o el Catastro no responde).'}
+  if(r.rc)await catDetails(r);
+  return r;
+}
+async function catByRc(rcIn){
+  var rc=String(rcIn||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase(),r={rc:'',ldt:'',dis:0,inm:[]};
+  if([14,18,20].indexOf(rc.length)<0){r.err='La referencia catastral tiene 14 o 20 caracteres.';return r}
+  try{var x=await catGet(CAT_OVC+'OVCCoordenadas.asmx/Consulta_CPMRC?Provincia=&Municipio=&SRS=EPSG:4326&RC='+rc.slice(0,14));
+    var xc=catTag(x,'xcen'),yc=catTag(x,'ycen');
+    if(!xc){r.err=catTag(x,'des')||'No se encontró esa referencia catastral.';return r}
+    r.lng=parseFloat(xc.replace(',','.'));r.lat=parseFloat(yc.replace(',','.'));r.rc=(catTag(x,'pc1')+catTag(x,'pc2'))||rc.slice(0,14);r.ldt=catTag(x,'ldt');
+  }catch(e){r.net=true;r.err='No se pudo consultar el Catastro desde la app (sin cobertura o el Catastro no responde).';r.rcq=rc;return r}
+  await catDetails(r);return r;
+}
+function catText(r,where){
+  var s='Referencia catastral:\n'+r.rc;
+  if(r.dis>0)s+='\n(parcela más cercana a '+(where||'ese punto')+', a '+Math.round(r.dis)+' m)';
+  if(r.ldt)s+='\n\n'+r.ldt;
+  if(r.uso)s+='\nUso: '+r.uso;if(r.sfc&&r.sfc!=='0')s+='\nSuperficie construida: '+r.sfc+' m²';if(r.ant)s+='\nAño de construcción: '+r.ant;
+  if(r.inm&&r.inm.length===1&&r.inm[0].length>=20)s+='\nInmueble: '+r.inm[0];
+  else if(r.inm&&r.inm.length>1){s+='\n\n'+r.inm.length+' inmuebles en la parcela:';r.inm.slice(0,12).forEach(function(i){s+='\n· '+i});if(r.inm.length>12)s+='\n…'}
+  return s;
+}
+function catWait(){menu('🏛 Catastro','Consultando el Catastro…',[{t:'Cerrar'}])}
+function catError(r){catIn=true;
+  var b=[];
+  if(r.net)b.push({t:'🏛 Abrir el mapa de la Sede del Catastro',c:'p',f:function(){location.href=r.rcq?'https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?refcat='+r.rcq.slice(0,14):CAT_MAPA}});
+  b.push({t:'Volver',f:catOpen});
+  menu('🏛 Catastro',esc(r.err),b);
+}
+async function catQuery(lat,lng,where){catWait();var r=await catByCoords(lat,lng);if(r.err)catError(r);else catResult(r,where)}
+// 2.2.4: las parcelas solo se ven dentro de Catastro; al cerrar su ventana, el mapa de los km de siempre
+var catIn=false;
+$('dgen').addEventListener('close',function(){if(catIn&&!catPickH){catIn=false;catLayer(false,true)}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!catPickH&&!$('dgen').open)catLayer(false,true)});
+function catResult(r,where){catIn=true;
+  var ll=c6(r.lat)+','+c6(r.lng),q={lat:r.lat,lng:r.lng};
+  menu('🏛 Catastro','<div class="rcbig">'+esc(r.rc)+'</div><div style="white-space:pre-line;font-size:14px">'+esc(catText(r,where).replace(/^Referencia catastral:\n[^\n]*\n?/,''))+'</div>',[
+    {t:'📋 Copiar la referencia',c:'p',keep:true,f:function(){try{navigator.clipboard.writeText(r.rc).then(function(){toast('Copiada: '+r.rc)},function(){toast(r.rc)})}catch(e){toast(r.rc)}}},
+    {t:'📤 Compartir',f:function(){via='share';sendText(signText('🏛 Catastro\n'+catText(r,where)+'\nCoordenadas: '+c6(r.lat)+', '+c6(r.lng)+'\nSede del Catastro: '+catSede(r.rc)+'\nGoogle Maps: '+gm(q)+'\nWaze: '+wz(q)))}},
+    {t:'🗺 Ver en el mapa',f:function(){closeAll();lugTarget({n:'Catastro '+r.rc,t:1,lat:r.lat,lng:r.lng,par:r.ldt,muni:''})}},
+    {t:'🏛 Abrir en la Sede del Catastro',f:function(){location.href=catSede(r.rc)}},
+    {t:'Google Maps',f:function(){location.href=gm(q)}},
+    {t:'MAPS.ME',f:function(){mme(r.lat,r.lng,'Catastro '+r.rc)}},
+    {t:'Cerrar'}]);
+}
+function catAskRc(){
+  menu('🔎 Referencia catastral','<input id="crc" placeholder="Ej.: 27031A12300045 o 9872023VH5797S0001WX" autocomplete="off" autocapitalize="characters">',[
+    {t:'Buscar',c:'p',f:async function(){var v=$('crc')?$('crc').value:'';catWait();var r=await catByRc(v);if(r.err)catError(r);else catResult(r,null)}},
+    {t:'Volver',f:catOpen}]);
+  setTimeout(function(){try{$('crc').focus()}catch(e){}},250);
+}
+function catLayer(on,quiet){
+  if(on&&!catL){catL=L.tileLayer.wms(CAT_WMS,{layers:'Catastro',format:'image/png',transparent:true,version:'1.1.1',maxZoom:20,opacity:.85,attribution:'Catastro'}).addTo(map);if(map.getZoom()<16)map.setZoom(17);toast('Parcelas del Catastro en el mapa (acércate para ver los números)')}
+  else if(!on&&catL){map.removeLayer(catL);catL=null;if(catPM){map.removeLayer(catPM);catPM=null}if(!quiet)toast('Parcelas quitadas del mapa')}
+}
+
+// 2.2.3: elegir la finca tocando el mapa (o centrándola bajo la cruz)
+var catPickH=null,catPM=null;
+function catPickEnd(){if(catPickH){map.off('click',catPickH);catPickH=null}var o=$('catpick');if(o)o.remove()}
+function catPick(){
+  closeAll();catPickEnd();if(!catL)catLayer(true);else if(map.getZoom()<17)map.setZoom(17);
+  var mp=map.getContainer(),ov=document.createElement('div');ov.id='catpick';
+  ov.innerHTML='<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;color:#E8C26A;text-shadow:0 0 6px #000;pointer-events:none">＋</div>'+
+    '<div style="position:absolute;left:6px;right:6px;top:6px;background:rgba(11,31,20,.93);border:2px solid #E8C26A;border-radius:12px;padding:5px 8px;color:#fff;font-size:13px;pointer-events:auto;display:flex;align-items:center;gap:6px">'+
+    '<span style="flex:1;line-height:1.25">🏛 Toca la finca en el mapa <span style="color:#cfe3d6;font-size:11.5px">o déjala bajo la cruz ＋</span></span>'+
+    '<button id="cpc" class="p" style="flex:none;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:6px 10px;font-size:13.5px;border-radius:9px">＋ Cruz</button><button id="cpx" style="flex:none;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:6px 10px;font-size:13.5px;border-radius:9px">✕</button></div>';
+  ov.style.cssText='position:absolute;inset:0;z-index:650;pointer-events:none';
+  mp.appendChild(ov);
+  L.DomEvent.disableClickPropagation(ov.lastChild);
+  $('cpx').onclick=function(e){e.stopPropagation();catPickEnd();catLayer(false,true)};
+  $('cpc').onclick=function(e){e.stopPropagation();var c=map.getCenter();catPickEnd();catQuery(c.lat,c.lng,'el centro del mapa')};
+  catPickH=function(e){if(catPM)map.removeLayer(catPM);catPM=L.circleMarker(e.latlng,{radius:9,color:'#FFFFFF',weight:3,fillColor:'#E8C26A',fillOpacity:1}).addTo(map);catPickEnd();catQuery(e.latlng.lat,e.latlng.lng,'el punto elegido')};
+  map.on('click',catPickH);
+}
+
+// ---------- 2.3.0: Codificado de infracciones de tráfico (fichero ARCI de la DGT) ----------
+// codificado.json va en la app (funciona sin cobertura) y se actualiza solo: con conexión se descarga la copia publicada más nueva.
+var COD=null,CODhay=null,codQ='',codMsg='';
+var COD_NORMA={LSV:'Ley de Tráfico (RDL 6/2015)',CIR:'Reglamento General de Circulación',CON:'Reglamento General de Conductores',VEH:'Reglamento General de Vehículos',SOA:'Seguro obligatorio',SDA:'Seguro de vehículos personales ligeros',EPC:'Escuelas particulares de conductores',CRC:'Centros de reconocimiento de conductores'};
+async function codLoad(){
+  var r=await fetch('codificado.json?h='+Math.floor(Date.now()/3600000));if(!r.ok)throw new Error('http');
+  var fresh=false;try{var d=new Date(r.headers.get('date'));fresh=!isNaN(d)&&Math.abs(Date.now()-d.getTime())<3*3600000}catch(e){}
+  var j=await r.json(),prev='';try{prev=localStorage.getItem('jichkm.codv')||''}catch(e){}
+  var hoy=new Date(),hs=('0'+hoy.getDate()).slice(-2)+'/'+('0'+(hoy.getMonth()+1)).slice(-2)+'/'+hoy.getFullYear();
+  if(fresh){try{localStorage.setItem('jichkm.codchk',hs);localStorage.setItem('jichkm.codv',j.fecha)}catch(e){}
+    codMsg=prev&&j.fecha>prev?'✅ Codificado actualizado ahora a la versión de la DGT del '+j.v+'.':'✓ Es la última versión publicada (comprobado hoy, '+hs+').'}
+  else{var last='';try{last=localStorage.getItem('jichkm.codchk')||''}catch(e){}codMsg='Sin conexión: no se ha podido comprobar si hay versión nueva'+(last?' (última comprobación: '+last+').':'.')}
+  COD=j;CODhay=j.x.map(function(o){return ' '+lnorm([o.c,o.a,o.h,o.ma,o.ob,o.g,o.r].join(' '))+' '});
+}
+function codFecha(){return COD?'📅 Actualizado a '+COD.vig+' (fichero DGT del '+COD.v+')':''}
+function codSearch(q){
+  var nq=lnorm(q);if(!nq)return COD.x.slice();
+  var toks=nq.split(' ').filter(function(t){return t&&!LUG_STOP[t]});if(!toks.length)toks=[nq];
+  var sc=[];
+  for(var i=0;i<COD.x.length;i++){var h=CODhay[i],ok=true;
+    for(var j=0;j<toks.length;j++)if(h.indexOf(' '+toks[j])<0){ok=false;break}
+    if(!ok)continue;
+    var o=COD.x[i],hm=' '+lnorm((o.h||'')+' '+(o.ma||''))+' ',s=0;
+    toks.forEach(function(t){s+=hm.indexOf(' '+t+' ')>=0?6:hm.indexOf(' '+t)>=0?3:h.indexOf(' '+t+' ')>=0?2:1});
+    sc.push([i,s])}
+  sc.sort(function(a,b){return b[1]-a[1]||a[0]-b[0]});
+  return sc.map(function(e){return COD.x[e[0]]});
+}
+function codLabel(o){var h=o.h||'';if(h.length>140)h=h.slice(0,137)+'…';
+  return '<b>'+esc(o.c)+'</b> · '+esc(o.g)+' · '+esc(String(o.m||'').replace(/\s*\(.*\)/,''))+(o.pt?' · '+o.pt+' pt':'')+'<small>'+esc(h)+'</small>'}
+function codDetail(o){
+  var s=(COD_NORMA[o.n]||o.n)+(o.a?', art. '+String(o.a).replace(/^0+/,''):'')+(o.p?', apdo. '+o.p:'')+', opción '+o.o;
+  s+='\n\n'+o.g+' · '+o.m+' · '+(o.pt?o.pt+' puntos':'sin puntos');
+  s+='\n\nHecho:\n'+o.h;if(o.ob)s+='\n\nObservaciones:\n'+o.ob;if(o.co)s+='\n\nComentario DGT:\n'+o.co;
+  if(o.r)s+='\n\nResponsable: '+o.r;if(o.ma)s+='\nMateria: '+o.ma;
+  return s+'\n\n'+codFecha();
+}
+var codShown=[];
+function codRender(){
+  var q=($('cq')||{}).value||'';codQ=q;var box=$('cres'),st=$('cst');if(!box||!COD)return;
+  var r=codSearch(q),lim=Math.min(300,r.length);codShown=r.slice(0,lim);
+  box.innerHTML=codShown.map(function(o,i){return '<button data-i="'+i+'">'+codLabel(o)+'</button>'}).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){codItem(codShown[+b.getAttribute('data-i')])}});
+  st.textContent=!q.trim()?COD.x.length+' infracciones. Escribe una palabra para buscar (todas las palabras deben aparecer).':r.length?r.length+' resultado(s)'+(r.length>lim?' (se muestran '+lim+')':'')+'.':'Nada con «'+q+'». Prueba con otra palabra (ej.: «cinturon», «neumatico», «ITV»).';
+}
+function codOpen(){
+  menu('⚖️ Codificado de infracciones','<div id="cbadge" style="background:#E8C26A;color:#04140B;font-weight:800;font-size:13px;border-radius:10px;padding:6px 10px">Cargando…</div><div id="cupd" style="font-size:12px;color:var(--dim);margin:4px 0 6px"></div><input id="cq" placeholder="Buscar: cinturón, ruedas, móvil, alcohol, 117…" autocomplete="off" value="'+esc(codQ)+'"><div id="cst" style="font-size:12.5px;color:var(--dim);margin:6px 0"></div><div id="cres" style="max-height:50vh;overflow:auto"></div>',[{t:'Cerrar'}]);
+  var inp=$('cq'),tm=null;inp.oninput=function(){clearTimeout(tm);tm=setTimeout(codRender,200)};
+  codLoad().then(function(){if(!$('cq'))return;$('cbadge').textContent=codFecha();$('cupd').textContent=codMsg;codRender()})
+    .catch(function(){var b=$('cbadge');if(b)b.textContent='No se pudo cargar el codificado. Abre la app una vez con conexión.'});
+}
+function codItem(o){
+  var txt=o.c+'\n'+codDetail(o);
+  menu('⚖️ '+esc(o.c),'<div style="white-space:pre-line;font-size:14px;user-select:text;-webkit-user-select:text">'+esc(codDetail(o))+'</div>',[
+    {t:'📋 Copiar',c:'p',keep:true,f:function(){try{navigator.clipboard.writeText(txt).then(function(){toast('Copiado')},function(){toast('No se pudo copiar')})}catch(e){}}},
+    {t:'📤 Compartir',f:function(){via='share';sendText('⚖️ '+txt)}},
+    {t:'Volver',f:codOpen}]);
+}
+function catOpen(){
+  var b=[{t:'📍 Finca o inmueble en mi posición',c:'p',f:function(){if(!me){toast('Aún no hay ubicación');startGeo();return}catQuery(me.lat,me.lng,'tu posición')}}];
+  if(target)b.push({t:'🎯 Finca en el punto marcado del mapa',f:function(){catQuery(target.lat,target.lng,'el punto marcado')}});
+  b.push({t:'👆 Elegir la finca en el mapa (tocándola)',f:catPick});
+  b.push({t:'🔎 Buscar por referencia catastral',f:catAskRc});
+  b.push({t:'Cerrar'});
+  menu('🏛 Catastro','Referencia catastral de fincas e inmuebles (datos públicos de la Sede Electrónica del Catastro). Necesita conexión.',b);
+}
+$('bcat').onclick=catOpen;
+$('bdesa').onclick=function(){desaList('')};
+
+// ---------- 1.9.1: metrónomo RCP (guías ERC 2025: 100-120/min, 5-6 cm) ----------
+var RCP={bpm:110,ctx:null,run:false,m302:false,count:0,cycles:0,start:0,next:0,timer:null,wake:null,pauseUntil:0};
+function rcpSay(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=1.1;speechSynthesis.speak(u)}catch(e){}}
+function rcpBeep(at,strong){
+  var c=RCP.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type='square';o.frequency.value=strong?1320:880;
+  g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.6,at+0.005);g.gain.exponentialRampToValueAtTime(0.0001,at+(strong?0.12:0.08));
+  o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+0.15);
+}
+function rcpMode(){$('rcpmode').textContent=RCP.m302?'Modo: 30 compresiones + 2 ventilaciones (cambiar)':'Modo: solo compresiones, sin parar (cambiar)'}
+function rcpOpen(){closeAll();rcpMode();$('rcpbig').textContent='110/min';$('rcpinfo').textContent='Pulsa EMPEZAR';$('rcptime').textContent='';$('rcpgo').textContent='▶ EMPEZAR';$('drcp').showModal()}
+function rcpUI(n,el){
+  $('rcpbig').textContent=String(n);
+  $('rcptime').textContent='Tiempo: '+Math.floor(el/60)+':'+pad(el%60)+' · '+(RCP.m302?'30:2':'solo compresiones');
+}
+function rcpLoop(){
+  if(!RCP.run)return;
+  var c=RCP.ctx,beat=60/RCP.bpm;
+  while(RCP.next<c.currentTime+0.25){
+    var at=RCP.next;
+    RCP.count++;
+    var n=RCP.count,strong=RCP.m302?(n===1||n===30):(n%10===1);
+    rcpBeep(at,strong);
+    (function(n,at){setTimeout(function(){
+      if(!RCP.run)return;
+      var el=Math.floor((Date.now()-RCP.start)/1000);
+      rcpUI(RCP.m302?n:((n-1)%100)+1,el);
+      if(RCP.m302&&n===1)$('rcpinfo').textContent='Comprime · 30';
+      var two=Math.floor(el/120);if(two>RCP.cycles){RCP.cycles=two;rcpSay('Dos minutos. Si hay otra persona, cambiad sin parar.')}
+    },Math.max(0,(at-c.currentTime)*1000))})(RCP.m302?n:n,at);
+    if(RCP.m302&&n>=30){
+      RCP.count=0;
+      (function(at){setTimeout(function(){if(!RCP.run)return;$('rcpinfo').textContent='💨 2 VENTILACIONES';rcpSay('Dos ventilaciones')},Math.max(0,(at-c.currentTime)*1000+150));
+        setTimeout(function(){if(!RCP.run)return;$('rcpinfo').textContent='Comprime · 30';rcpSay('Comprime')},Math.max(0,(at-c.currentTime)*1000+4300))})(at);
+      RCP.next=at+5;
+    }else RCP.next=at+beat;
+  }
+  RCP.timer=setTimeout(rcpLoop,50);
+}
+async function rcpStart(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!RCP.ctx){var AC=window.AudioContext||window.webkitAudioContext;RCP.ctx=new AC()}
+  try{await RCP.ctx.resume()}catch(e){}
+  try{if(navigator.wakeLock)RCP.wake=await navigator.wakeLock.request('screen')}catch(e){}
+  RCP.run=true;RCP.count=0;RCP.cycles=0;RCP.start=Date.now();
+  $('rcpgo').textContent='⏸ PARAR';$('rcpinfo').textContent='Llama al 112 · Comprime fuerte en el centro del pecho';
+  rcpSay('Llama al uno uno dos. Comprime fuerte en el centro del pecho, al ritmo del pitido.');
+  RCP.next=RCP.ctx.currentTime+2.5;
+  rcpLoop();
+}
+function rcpStop(){
+  RCP.run=false;clearTimeout(RCP.timer);
+  try{speechSynthesis.cancel()}catch(e){}
+  try{if(RCP.wake){RCP.wake.release();RCP.wake=null}}catch(e){}
+  try{if(RCP.ctx)RCP.ctx.suspend()}catch(e){}
+  $('rcpgo').textContent='▶ SEGUIR';$('rcpinfo').textContent='En pausa';
+}
+$('rcpgo').onclick=function(){if(RCP.run)rcpStop();else rcpStart()};
+$('rcpmode').onclick=function(){RCP.m302=!RCP.m302;RCP.count=0;rcpMode()};
+$('rcpclose').onclick=function(){rcpStop();$('drcp').close()};
+$('drcp').addEventListener('cancel',function(e){rcpStop()});
+$('drcp').addEventListener('close',function(){if(RCP.run)rcpStop()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&RCP.run&&RCP.wake===null){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){RCP.wake=w})}catch(e){}}});
+var _show3=show;
+show=function(f){
+  if(f&&f.desa){$('road').textContent='❤ '+f.desa.n;$('km').textContent='DESA';$('dir').innerHTML='&nbsp;';$('sub').textContent=desaWhere(f.desa)+(f.desa.t?' · '+f.desa.t:'');return}
+  _show3(f);
+};
+var _shareTarget3=shareTarget;
+shareTarget=function(){var f=target;if(f&&f.desa)return {lat:f.lat,lng:f.lng,label:'❤ DESA: '+f.desa.n+'\n'+desaWhere(f.desa)};return _shareTarget3()};
+
+// ---------- 1.8.3: «Mi pos.» con ubicación detallada ----------
+var SMALLW=['de','del','la','las','los','el','y','a','da','do','das','dos','e','o','en'];
+function nice(x){
+  x=String(x==null?'':x).trim();if(!x||x==='null')return '';
+  if(x!==x.toUpperCase())return x;
+  return x.toLowerCase().split(/\s+/).map(function(w,i){
+    if(w==='pq')return 'parroquia';
+    if(/^[a-z]{1,3}-[a-z0-9-]+$/.test(w)||/\d/.test(w))return w.toUpperCase();
+    if(i>0&&SMALLW.indexOf(w)>=0)return w;
+    return w.charAt(0).toUpperCase()+w.slice(1);
+  }).join(' ');
+}
+function distM(a1,o1,a2,o2){var r=6371000,t=Math.PI/180,dA=(a2-a1)*t,dO=(o2-o1)*t,h=Math.sin(dA/2)*Math.sin(dA/2)+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dO/2)*Math.sin(dO/2);return 2*r*Math.asin(Math.sqrt(h))}
+function osmKind(c,t){
+  var k=c+'='+t,m={'natural=wood':'Bosque / monte','landuse=forest':'Bosque / monte','natural=scrub':'Monte bajo','natural=heath':'Monte bajo',
+    'landuse=farmland':'Campo / finca','landuse=meadow':'Campo / finca','landuse=farmyard':'Campo / finca','highway=track':'Pista forestal o camino rural',
+    'highway=path':'Senda / camino','highway=footway':'Senda / camino','highway=bridleway':'Senda / camino','natural=water':'Río / agua','waterway=river':'Río / agua',
+    'waterway=stream':'Río / agua','natural=peak':'Cima','place=hamlet':'Aldea / lugar','place=isolated_dwelling':'Aldea / lugar','landuse=industrial':'Zona industrial',
+    'highway=motorway':'Carretera','highway=trunk':'Carretera','highway=primary':'Carretera','highway=secondary':'Carretera','highway=tertiary':'Carretera'};
+  if(m[k])return m[k];if(c==='highway')return 'Calle / vía';if(c==='building')return 'Edificio';return '';
+}
+function placeText(cc,osm,via,lat,lng,acc,when,loading){
+  var L=[];
+  if(cc&&cc.address){
+    var street=(nice(cc.tip_via)+' '+nice(cc.address)).trim(),num=cc.portalNumber>0?', '+cc.portalNumber:'';
+    var d=(cc.lat!=null&&cc.lng!=null)?distM(lat,lng,cc.lat,cc.lng):0;
+    L.push(d<=60?'Dirección: '+street+num:'Dirección más cercana: '+street+num+' (a '+(d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m')+')');
+    var pob=nice(cc.poblacion),mu=nice(cc.muni),pr=nice(cc.province),cp=cc.postalCode||'';
+    L.push('Localidad: '+(((pob&&pob.toLowerCase()!==mu.toLowerCase())?pob+' · ':'')+(cp?cp+' ':'')+mu+((pr&&pr.toLowerCase()!==mu.toLowerCase())?' ('+pr+')':'')).trim());
+  }
+  if(osm&&osm.address){
+    var ad=osm.address,k=osmKind(osm.category,osm.type),nm=osm.name||'';
+    if(k||nm)L.push('Sitio: '+(k?(nm?k+' — '+nm:k):nm));
+    if(!cc){
+      if(ad.road)L.push('Dirección: '+ad.road+(ad.house_number?', '+ad.house_number:''));
+      var town=ad.village||ad.town||ad.city||'',mun=ad.municipality||'';
+      var loc=((ad.hamlet?ad.hamlet+' · ':'')+town+(mun&&mun!==town?' · '+mun:'')+(ad.province?' ('+ad.province+')':'')).trim();
+      if(loc)L.push('Localidad: '+loc);
+    }
+    var par=ad.civil_parish||ad.suburb||'';
+    if(par&&L.join('\n').indexOf(par)<0)L.push('Zona / parroquia: '+par);
+  }
+  if(via)L.push('Vía: '+via);
+  L.push('Coordenadas: '+c6(lat)+', '+c6(lng)+(acc>0?' (±'+acc+' m)':''));
+  L.push('Hora: '+when);
+  var t=L.join('\n');
+  if(loading)t+='\n\nBuscando la dirección…';
+  else if(!cc&&!osm)t+='\n\nSin conexión: no se pudo consultar la dirección. Las coordenadas sí son válidas.';
+  return t;
+}
+async function getJSON(u){
+  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},10000);
+  try{var r=await fetch(u,{signal:ctl.signal,headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+  finally{clearTimeout(tm)}
+}
+async function showPlace(){
+  if(!me){menu('📍 Mi posición',geoDenied?esc(GEO_HELP):'Aún no hay señal GPS. Espera unos segundos, mejor al aire libre, y vuelve a pulsar «Mi pos.».<br><br>Si no llega nunca, revisa en el iPhone: Ajustes → Privacidad y seguridad → Localización → Sitios web de Safari → «Al usar la app».',[{t:'Reintentar',c:'p',f:function(){startGeo();toast('Buscando señal GPS…')}},{t:'Cerrar'}]);return}
+  var lat=me.lat,lng=me.lng,acc=Math.round(me.acc||0),when=nowText();
+  var rv=roadFix?roadFix.road+' km '+fmtKm(roadFix.km)+(roadFix.onRoad?'':' (a '+meters(roadFix.distM)+')'):'';
+  var text=placeText(null,null,rv,lat,lng,acc,when,true);
+  var draw=function(){var e=$('ptext');if(e)e.textContent=text};
+  menu('📍 Mi posición','<div id="ptext" style="white-space:pre-line;font-size:15px;line-height:1.45;color:var(--fg);user-select:text;-webkit-user-select:text"></div>',[
+    {t:'Compartir',c:'p',f:function(){via='share';sendText(signText('📍 Mi posición (Jich KM)\n'+text+'\nGoogle Maps: '+gm({lat:lat,lng:lng})+'\nWaze: '+wz({lat:lat,lng:lng})))}},
+    {t:'Cerrar'}]);
+  draw();
+  var res=await Promise.all([
+    getJSON('https://www.cartociudad.es/geocoder/api/geocoder/reverseGeocode?lon='+lng.toFixed(6)+'&lat='+lat.toFixed(6)).catch(function(){return null}),
+    getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat.toFixed(6)+'&lon='+lng.toFixed(6)+'&zoom=18&addressdetails=1&accept-language=es').catch(function(){return null})
+  ]);
+  text=placeText(res[0],res[1],rv,lat,lng,acc,when,false);draw();
+}
+
+// ---------- 1.8.0: Genéricos (nombre del sitio y ubicación) ----------
+var favTab='bio';
+function genSig(o){return Number(o.lat).toFixed(5)+'|'+Number(o.lng).toFixed(5)+'|'+norm(o.nombre)}
+function genName(o){return o.nombre||'(sin nombre)'}
+function setTab(t){
+  favTab=t;
+  $('tgen').className=t==='gen'?'on':'';$('tbio').className=t==='bio'?'on':'';
+  $('pgen').hidden=t!=='gen';$('pbio').hidden=t!=='bio';
+  if(t==='gen')renderGen();
+}
+$('tgen').onclick=function(){setTab('gen')};
+$('tbio').onclick=function(){requireViogen(function(){openFavs();setTab('bio')})};
+function genWhere(o){var l=[];if(o.dir)l.push(o.dir);if(o.loc)l.push(o.loc);if(o.via)l.push(o.via);if(!l.length)l.push(c6(o.lat)+', '+c6(o.lng));return l.join('\n')}
+function genDist(d){return d<0?'':d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m'}
+function renderGen(){
+  var a=S.gen||[];
+  $('gent').textContent=(CON_FAV?'📍 Genéricos':'★ Favoritos');
+  $('gsub').textContent=a.length?a.length+(a.length===1?' sitio guardado':' sitios guardados')+(me?' · los más cercanos primero':''):'Guarda sitios con un nombre para volver a ellos.';
+  $('tbio').textContent=S.dkKey?'★ Especiales':'★ Especiales 🔒';
+  $('gaddt').hidden=!(target&&!target.fav&&!target.gen&&!target.desa);
+  if(target&&$('gaddtsub'))$('gaddtsub').textContent=(target.road||'')+(target.km!=null&&target.road?' km '+fmtKm(target.km):'');
+  if(!a.length){$('glist').innerHTML='<div class="empty">Aún no hay sitios. Pulsa «＋ Mi posición» para guardar donde estás con un nombre.</div>';return}
+  var items=a.map(function(o){return {o:o,d:me?distM(me.lat,me.lng,o.lat,o.lng):-1}});
+  if(me)items.sort(function(x,y){return x.d-y.d});else items.reverse();
+  $('glist').innerHTML=items.map(function(it){
+    var o=it.o;
+    return '<button class="gcard" data-id="'+esc(o.id)+'"><span class="gt"><b>📍 '+esc(genName(o))+'</b><i>'+genDist(it.d)+'</i></span><span class="gw">'+esc(genWhere(o))+'</span><span class="gd">'+esc(o.fecha||'')+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('glist').querySelectorAll('.gcard'),function(b){b.onclick=function(){genItem(b.dataset.id)}});
+}
+async function genLookup(lat,lng){
+  var dir=null,loc=null;
+  try{
+    var cc=await getJSON('https://www.cartociudad.es/geocoder/api/geocoder/reverseGeocode?lon='+lng.toFixed(6)+'&lat='+lat.toFixed(6));
+    if(cc&&cc.address){
+      var street=(nice(cc.tip_via)+' '+nice(cc.address)).trim(),num=cc.portalNumber>0?', '+cc.portalNumber:'';
+      var d=(cc.lat!=null&&cc.lng!=null)?distM(lat,lng,cc.lat,cc.lng):0;
+      dir=d<=60?street+num:'Cerca de '+street+num+' (a '+genDist(d)+')';
+      var pob=nice(cc.poblacion),mu=nice(cc.muni),pr=nice(cc.province);
+      loc=(((pob&&pob.toLowerCase()!==mu.toLowerCase())?pob+' · ':'')+mu+((pr&&pr.toLowerCase()!==mu.toLowerCase())?' ('+pr+')':'')).trim();
+    }
+  }catch(e){}
+  if(!dir){
+    try{
+      var osm=await getJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat.toFixed(6)+'&lon='+lng.toFixed(6)+'&zoom=18&addressdetails=1&accept-language=es');
+      var ad=osm&&osm.address;
+      if(ad){if(ad.road)dir=ad.road+(ad.house_number?', '+ad.house_number:'');var tw=ad.village||ad.town||ad.city||'';if(tw)loc=tw+(ad.province?' ('+ad.province+')':'')}
+    }catch(e){}
+  }
+  return {dir:dir,loc:loc};
+}
+var _renderFavs2=renderFavs;
+renderFavs=function(){_renderFavs2();if($('pgen'))renderGen()};
+function nameGen(o,isNew){
+  var coords=function(){return c6(o.lat)+', '+c6(o.lng)+(o.acc>0?' (±'+Math.round(o.acc)+' m)':'')};
+  var known=!!(o.dir||o.loc);
+  menu(isNew?'Guardar sitio':'Cambiar nombre','<label class="lbl" for="gname">Nombre del sitio</label><input id="gname" placeholder="Ej.: Gasolinera del km 12" autocomplete="off" value="'+esc(o.nombre||'')+'"><div class="warn" id="gnw"></div><div id="gwhere" style="font-size:13.5px;color:#CFE3D7;white-space:pre-line;margin-top:6px"></div>',
+    [{t:'Guardar',c:'p',keep:true,f:function(){
+      var n=$('gname').value.trim();if(!n){$('gnw').textContent='Escribe el nombre del sitio';return}
+      o.nombre=n;
+      if(isNew){o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.fecha=nowText();S.gen.push(o)}
+      else S.gen=S.gen.map(function(x){return x.id===o.id?o:x});
+      persist('gen');$('dgen').close();toast('Sitio guardado');openFavs();setTab('gen');
+    }},{t:'Cancelar'}]);
+  var draw=function(extra){var e=$('gwhere');if(e)e.textContent='📍 '+genWhere(o)+'\n'+coords()+(extra||'')};
+  draw(known||!isNew?'':'\n\nBuscando la dirección exacta…');
+  if(!known&&isNew)genLookup(o.lat,o.lng).then(function(r){if(r.dir)o.dir=r.dir;if(r.loc)o.loc=r.loc;draw(!r.dir&&!r.loc?'\n\nSin conexión: se guarda con las coordenadas.':'')});
+  setTimeout(function(){try{$('gname').focus()}catch(e){}},200);
+}
+$('gadd').onclick=function(){
+  if(!me){toast('Aún no tengo señal GPS');return}
+  var o={lat:me.lat,lng:me.lng,acc:me.acc||0};
+  if(roadFix)o.via=roadFix.road+' km '+fmtKm(roadFix.km)+(roadFix.onRoad?'':' (a '+meters(roadFix.distM)+')');
+  nameGen(o,true);
+};
+$('gaddt').onclick=function(){
+  if(!target)return;
+  var o={lat:target.lat,lng:target.lng};
+  if(target.road)o.via=target.road+(target.km!=null?' km '+fmtKm(target.km):'');
+  nameGen(o,true);
+};
+// 2.4.5: añadir sitio por coordenadas o por dirección
+function parseLatLng(s){
+  if(!s)return null;s=String(s).trim().replace(/\n/g,' ');
+  var nums=s.split(/\s*[;,]\s*|\s+/).filter(Boolean).map(Number);
+  if(nums.length!==2||nums.some(isNaN)){
+    nums=[];var m,re=/[-+]?\d+,\d+/g;while((m=re.exec(s)))nums.push(parseFloat(m[0].replace(',','.')));
+  }
+  if(nums.length!==2){nums=[];var m2,re2=/[-+]?\d+(?:\.\d+)?/g;while((m2=re2.exec(s))&&nums.length<2)nums.push(parseFloat(m2[0]));}
+  if(nums.length!==2||nums.some(isNaN))return null;
+  var lat=nums[0],lng=nums[1];
+  if(Math.abs(lat)>90&&Math.abs(lng)<=90){var t=lat;lat=lng;lng=t;}
+  if(Math.abs(lat)>90||Math.abs(lng)>180)return null;
+  return {lat:lat,lng:lng};
+}
+$('gaddc').onclick=function(){
+  menu('🧭 Añadir por coordenadas','<label class="lbl" for="gcc">Latitud y longitud</label><input id="gcc" placeholder="Ej.: 43.0097, -7.5568" autocomplete="off"><div style="font-size:12.5px;color:var(--dim);margin-top:8px">Separadas por una coma o un espacio. Vale con punto o con coma decimal.</div>',
+    [{t:'Continuar',c:'p',keep:true,f:function(){var c=parseLatLng($('gcc').value);if(!c){toast('No entiendo esas coordenadas');return}nameGen({lat:c.lat,lng:c.lng},true);}},{t:'Cancelar'}]);
+  setTimeout(function(){try{$('gcc').focus()}catch(e){}},200);
+};
+async function geocode(q){
+  var out=[];
+  try{
+    var arr=await getJSON('https://www.cartociudad.es/geocoder/api/geocoder/candidates?limit=10&q='+encodeURIComponent(q)),finds=0;
+    for(var i=0;i<arr.length&&out.length<10;i++){var c=arr[i],ty=c.type||'';
+      if(ty==='Codpost'||ty==='expendeduria')continue;
+      var lat=c.lat||0,lng=c.lng||0;
+      if((!lat||!lng)&&finds<6){finds++;try{var f=await getJSON('https://www.cartociudad.es/geocoder/api/geocoder/find?id='+encodeURIComponent(c.id)+'&type='+encodeURIComponent(ty));lat=f.lat||0;lng=f.lng||0;}catch(e){}}
+      if(!lat||!lng)continue;
+      var mu=c.muni||'',pr=c.province||'';
+      out.push({lat:lat,lng:lng,dir:nice(c.address||''),loc:(mu+((pr&&pr.toLowerCase()!==mu.toLowerCase())?' ('+pr+')':'')).trim()});
+    }
+  }catch(e){}
+  if(!out.length){
+    try{
+      var arr2=await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&accept-language=es&q='+encodeURIComponent(q));
+      arr2.forEach(function(c){var ad=c.address||{},mu=ad.city||ad.town||ad.village||ad.municipality||'',pr=ad.province||ad.state||'';
+        out.push({lat:+c.lat,lng:+c.lon,dir:String(c.display_name||'').split(',')[0].trim(),loc:(mu+((pr&&pr.toLowerCase()!==mu.toLowerCase())?' ('+pr+')':'')).trim()});});
+    }catch(e){}
+  }
+  return out;
+}
+$('gadda').onclick=function(){
+  menu('🏠 Añadir por dirección','<label class="lbl" for="gaq">Dirección, pueblo o lugar</label><input id="gaq" placeholder="Ej.: Rúa Maior 10, Lugo" autocomplete="off"><div style="font-size:12.5px;color:var(--dim);margin-top:8px">Necesita conexión.</div>',
+    [{t:'Buscar',c:'p',f:async function(){
+      var q=($('gaq').value||'').trim();if(q.length<3){toast('Escribe la dirección');return}
+      menu('🏠 Buscando','Buscando «'+esc(q)+'»…',[{t:'Cerrar'}]);
+      var res=await geocode(q);
+      if(!res.length){menu('🏠 Sin resultados','No se encontró «'+esc(q)+'». Prueba con otra dirección o añade el pueblo o la provincia.',[{t:'Reintentar',c:'p',f:function(){$('gadda').onclick()}},{t:'Cerrar'}]);return;}
+      if(res.length===1){nameGen(res[0],true);return;}
+      menu('Elige el sitio ('+res.length+')','',res.map(function(o){return {t:'<b>'+esc(o.dir)+'</b>'+(o.loc?'<br><small style="color:var(--dim)">'+esc(o.loc)+'</small>':''),c:'tile',f:function(){nameGen(o,true)}}}).concat([{t:'Cancelar'}]));
+    }},{t:'Cancelar'}]);
+  setTimeout(function(){try{$('gaq').focus()}catch(e){}},200);
+};
+function tileBtn(icon,title,sub,color,f,extraClass){return {t:'<span class="ti">'+icon+'</span><span class="tt"><b>'+title+'</b><small>'+(sub||'')+'</small></span><span class="tc">›</span>',c:'tile'+(extraClass?' '+extraClass:''),s:'--c:'+color,f:f}}
+function genItem(id){
+  var o=null;S.gen.forEach(function(x){if(x.id===id)o=x});if(!o)return;
+  menu('📍 '+esc(genName(o)),'<div style="white-space:pre-line">'+esc(genWhere(o))+'</div>',[
+    tileBtn('🗺','Ver en el mapa','Marca el sitio en el mapa de Jich KM','#2FBF71',function(){closeAll();setTarget({lat:o.lat,lng:o.lng,road:'📍 '+genName(o),km:0,gen:o})}),
+    tileBtn('🧭','Ir con Google Maps','Navegación hasta el sitio','#4FA3FF',function(){location.href='https://www.google.com/maps/dir/?api=1&destination='+c6(o.lat)+','+c6(o.lng)}),
+    tileBtn('🍎','Ir con Apple Maps','Navegación hasta el sitio','#E8E8E8',function(){location.href='https://maps.apple.com/?daddr='+c6(o.lat)+','+c6(o.lng)}),
+    tileBtn('🗺','Ir con MAPS.ME','Abre el sitio en MAPS.ME (sin conexión)','#1FB58F',function(){mme(o.lat,o.lng,genName(o))}),
+    tileBtn('↗','Compartir','Nombre, dirección y enlaces de mapas','#B57BFF',function(){via='share';sendText(genShareText(o))}),
+    tileBtn('✏','Cambiar nombre',esc(genName(o)),'#9AA9A0',function(){nameGen(JSON.parse(JSON.stringify(o)),false)}),
+    tileBtn('🗑','Borrar','No se puede deshacer','#FF5A5F',function(){
+      menu('¿Borrar este sitio?',esc(genName(o))+'<br><br>No se puede deshacer.',[{t:'Borrar',c:'bad',f:function(){S.gen=S.gen.filter(function(x){return x.id!==id});persist('gen');toast('Sitio borrado');renderGen()}},{t:'Cancelar'}]);
+    }),
+    {t:'Volver'}]);
+}
+function genShareText(o){return '📍 '+genName(o)+'\n'+genWhere(o)+'\nCoordenadas: '+c6(o.lat)+', '+c6(o.lng)+'\nGoogle Maps: '+gm(o)+'\nApple Maps: https://maps.apple.com/?ll='+c6(o.lat)+','+c6(o.lng)+'\nWaze: '+wz(o)}
+$('gshare').onclick=function(){
+  if(!S.gen.length){toast('No hay sitios que compartir');return}
+  via='share';sendText('★ Sitios (Jich KM)\n\n'+S.gen.map(genShareText).join('\n\n'));
+};
+$('gbak').onclick=function(){
+  menu('💾 Copia de seguridad','Sitios guardados, en un archivo cifrado con contraseña. Sirve también para pasarlos entre iPhone y Android.',[
+    {t:'Exportar copia',c:'p',f:function(){
+      if(!S.gen.length){toast('No hay sitios que copiar');return}
+      menu('Exportar copia','<label class="lbl" for="gq1">Contraseña de la copia</label><input id="gq1" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><label class="lbl" for="gq2">Repite la contraseña</label><input id="gq2" type="password" autocomplete="new-password"><div class="warn" id="gqw"></div><div style="font-size:12px;color:var(--dim)">Se guardan '+S.gen.length+' sitios. Necesitarás la contraseña para recuperarlos.</div>',
+        [{t:'Crear copia',c:'p',keep:true,f:async function(){
+          var a1=$('gq1').value,a2=$('gq2').value;
+          if(a1.length<6){$('gqw').textContent='Mínimo 6 caracteres';return}
+          if(a1!==a2){$('gqw').textContent='Las contraseñas no coinciden';return}
+          $('dgen').close();
+          try{
+            var root={app:'Jich KM',v:1,fecha:nowText(),genericos:S.gen.map(function(g){var c=JSON.parse(JSON.stringify(g));delete c.id;return c})};
+            var bytes=await backupEncrypt(a1,TE.encode(JSON.stringify(root)));
+            var name='JichKM_sitios_'+new Date().toISOString().slice(0,10)+'.jkb';
+            var file=new File([bytes],name,{type:'application/octet-stream'});
+            if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});toast('Guárdala en Archivos o en tu ordenador');return}catch(e){if(e.name==='AbortError')return}}
+            var u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
+          }catch(e){toast('No se pudo crear la copia: '+e.message)}
+        }},{t:'Cancelar'}]);
+    }},
+    {t:'Importar copia',f:function(){$('gimp').click()}},
+    {t:'Volver'}]);
+};
+$('gimp').onchange=async function(e){
+  var f=e.target.files[0];e.target.value='';if(!f)return;
+  var bytes=new Uint8Array(await f.arrayBuffer());
+  if(bytes.length<48||TD.decode(bytes.subarray(0,4))!=='JKB1'){toast('Ese archivo no es una copia de Jich KM');return}
+  menu('Importar copia','<label class="lbl" for="gip2">Contraseña de la copia</label><input id="gip2" type="password" autocomplete="off"><div class="warn" id="giw2"></div>',
+    [{t:'Importar',c:'p',keep:true,f:async function(){
+      var pw=$('gip2').value;if(!pw)return;
+      try{
+        var root=JSON.parse(TD.decode(await backupDecrypt(pw,bytes)));
+        var gh={},gn=0;S.gen.forEach(function(x){gh[genSig(x)]=1});
+        (root.genericos||[]).forEach(function(o){if(!o||typeof o.lat!=='number')return;var k=genSig(o);if(gh[k])return;gh[k]=1;var c=JSON.parse(JSON.stringify(o));c.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6)+gn;S.gen.push(c);gn++});
+        if(gn)persist('gen');
+        $('dgen').close();toast(gn?'Importados '+gn+' sitios':'No había sitios nuevos en la copia');renderGen();
+      }catch(err){$('giw2').textContent=err&&err.name==='OperationError'?'Contraseña incorrecta':'La copia está dañada'}
+    }},{t:'Cancelar'}]);
+};
+var _show=show;
+show=function(f){
+  if(f&&f.gen){
+    $('road').textContent='📍 '+genName(f.gen);
+    $('km').textContent='Sitio';
+    $('dir').innerHTML='&nbsp;';
+    $('sub').textContent=[f.gen.via,f.gen.fecha].filter(Boolean).join(' · ');
+    return;
+  }
+  _show(f);
+};
+var _shareTarget2=shareTarget;
+shareTarget=function(){
+  var f=target;
+  if(f&&f.gen)return {lat:f.lat,lng:f.lng,label:'📍 '+genName(f.gen)+(f.gen.via?'\n'+f.gen.via:'')};
+  return _shareTarget2();
+};
+// 1.9.3: se entra directamente. Los genéricos se cargan con la clave del iPhone.
+(async function(){
+  if(!SUB||typeof CompressionStream==='undefined'){showLock();return}
+  try{S.gen=await devRead('gen2',[])}catch(e){S.gen=[]}
+  if($('dfav').open)renderGen();
+  if(pendingLink){var pl=pendingLink;pendingLink=null;requireViogen(function(){openReceived(pl)})}
+})();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+<div id="liclock" style="display:none;position:fixed;inset:0;z-index:2147483000;background:#06150D;color:#fff;overflow:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"></div>
+<script>
+(function(){
+  var PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJW5vLmeXmcoDIU7Sf/n9sguH3XOs2NEvnMlyOztISCk/oOWC38u04qWiqdMUbtQnj9OdVccQ5dSObDjvkERhWg==";
+  var AL="0123456789ABCDEFGHJKMNPQRSTVWXYZ", DAY=86400000, PREMIUM=0xFFFF;
+  function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function b32(bytes){var s="",buf=0,bits=0;for(var i=0;i<bytes.length;i++){buf=(buf<<8)|bytes[i];bits+=8;while(bits>=5){s+=AL[(buf>>(bits-5))&31];bits-=5;}}if(bits>0)s+=AL[(buf<<(5-bits))&31];return s;}
+  function unb32(s,n){var out=new Uint8Array(n),buf=0,bits=0,j=0;for(var i=0;i<s.length&&j<n;i++){var v=AL.indexOf(s[i]);if(v<0)return null;buf=(buf<<5)|v;bits+=5;if(bits>=8){out[j++]=(buf>>(bits-8))&0xff;bits-=8;}}return j===n?out:null;}
+  function clean(s){if(!s)return"";s=s.toUpperCase();var o="";for(var i=0;i<s.length;i++){var c=s[i];if(c==='O')c='0';if(c==='I'||c==='L')c='1';if(AL.indexOf(c)>=0)o+=c;}return o;}
+  function extract(t){if(!t)return"";var m,best="",re=/GC-([0-9A-Za-z\s-]{100,140})/gi;while((m=re.exec(t))){var c=clean(m[1]);if(c.length>best.length)best=c;}if(!best)best=clean(t.replace(/GC-/gi,""));return best.length>=108?best.substring(0,108):best;}
+  function days(ms){return Math.floor((ms-Date.UTC(2026,0,1))/DAY);}
+  function dayMs(d){return Date.UTC(2026,0,1)+d*DAY;}
+  function premium(e){return e===PREMIUM;}
+  async function sha256(bytes){return new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));}
+  function utf8(s){return new TextEncoder().encode(s);}
+  async function deviceCode(id){var h=await sha256(utf8("GCKM0|dev|"+id));return b32(h.slice(0,7)).substring(0,10);}
+  function pretty(d){d=clean(d);return d.length===10?d.substring(0,5)+"-"+d.substring(5):d;}
+  var _key=null;
+  async function pubKey(){if(_key)return _key;_key=await crypto.subtle.importKey("spki",b64d(PUB),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);return _key;}
+  async function verify(code,dev){try{var c=extract(code),p=unb32(c,67);if(!p||p[0]!==1)return -1;var exp=(p[1]<<8)|p[2];var sig=p.slice(3,67);var ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},await pubKey(),sig,utf8("GCKM0|"+clean(dev)+"|"+exp));return ok?exp:-1;}catch(e){return -1;}}
+  // --- id del dispositivo: localStorage + IndexedDB ---
+  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function idbGet(k){return new Promise(function(res){try{var q=indexedDB.open("gckm-lic",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var t=q.result.transaction("kv","readonly").objectStore("kv").get(k);t.onsuccess=function(){res(t.result||null)};t.onerror=function(){res(null)}}catch(e){res(null)}};q.onerror=function(){res(null)}}catch(e){res(null)}})}
+  function idbSet(k,v){return new Promise(function(res){try{var q=indexedDB.open("gckm-lic",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var t=q.result.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}}catch(e){res()}};q.onerror=function(){res()}}catch(e){res()}})}
+  async function devId(){
+    var id=lsGet("gckm.did");if(id)return id;
+    id=await idbGet("did");if(id){lsSet("gckm.did",id);return id;}
+    var r=crypto.getRandomValues(new Uint8Array(16));id="";for(var i=0;i<16;i++)id+=("0"+r[i].toString(16)).slice(-2);
+    lsSet("gckm.did",id);await idbSet("did",id);return id;
+  }
+  function maxTime(){var t=Date.now(),m=parseInt(lsGet("gckm.maxt")||"0",10);if(t>m){lsSet("gckm.maxt",""+t);return t;}return m;}
+  function fecha(e){if(premium(e))return"para siempre (Premium)";var d=new Date(dayMs(e));return("0"+d.getUTCDate()).slice(-2)+"/"+("0"+(d.getUTCMonth()+1)).slice(-2)+"/"+d.getUTCFullYear();}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var DEV="",DEVP="";
+  async function state(){var code=lsGet("gckm.lic");if(!code)return -1;var e=await verify(code,DEV);if(e<0)return -1;if(premium(e))return e;return days(maxTime())<=e?e:-2;}
+  function sendDev(){var txt="Hola, el código de mi móvil (iPhone) para activar GC KM0 es:\n\n"+DEVP;if(navigator.share){navigator.share({text:txt}).catch(function(){});}else{copy(txt);}}
+  function copy(t){try{navigator.clipboard.writeText(t).then(function(){toastL("Copiado")},function(){prompt("Copia esto:",t)})}catch(e){prompt("Copia esto:",t)}}
+  function toastL(m){var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:10px;z-index:2147483001;font-size:15px";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);}
+  function hide(){var o=document.getElementById("liclock");if(o)o.style.display="none";}
+  function showLock(expired){
+    var o=document.getElementById("liclock");
+    o.innerHTML=
+      '<div style="max-width:460px;margin:0 auto;padding:40px 22px 28px;text-align:center">'+
+      '<div style="width:120px;height:120px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#1FA85E,#064D27);border:5px solid #E8C26A;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#F5F3E6">GC</div>'+
+      '<div style="font-size:21px;font-weight:700">'+(expired?"🔑 Tu código de activación ha caducado":"🔑 Activa GC KM0 en este móvil")+'</div>'+
+      '<div style="font-size:15px;color:#CFE3D6;margin:12px 0;text-align:left">1. Envía el código de este móvil a quien te dio la app.<br>2. Te mandará un código de activación: pégalo abajo y pulsa «Activar».<br><br>El código solo sirve para este móvil.</div>'+
+      '<div style="font-size:13px;color:#8FB8A0;text-align:left">Código de este móvil</div>'+
+      '<div style="font-size:32px;font-weight:800;letter-spacing:1px;color:#E8C26A;font-family:ui-monospace,Menlo,monospace;margin:4px 0 10px;user-select:all;-webkit-user-select:all">'+esc(DEVP)+'</div>'+
+      '<div style="display:flex;gap:8px;margin-bottom:14px"><button id="licSend" style="flex:1.4;padding:14px;font-size:15px;font-weight:700;border:0;border-radius:12px;background:#E8C26A;color:#04140B">📤 Enviar mi código</button>'+
+      '<button id="licCopy" style="flex:1;padding:14px;font-size:15px;border:1px solid #B8892A;border-radius:12px;background:#13261B;color:#fff">📋 Copiar</button></div>'+
+      '<div style="font-size:13px;color:#8FB8A0;text-align:left">Código de activación (empieza por GC-)</div>'+
+      '<textarea id="licIn" rows="3" placeholder="Pega aquí el mensaje o el código" style="width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font-size:15px;border-radius:10px;border:1px solid #B8892A;background:#0B1F14;color:#fff"></textarea>'+
+      '<div style="display:flex;gap:8px;margin-top:8px"><button id="licPaste" style="flex:1;padding:14px;font-size:15px;border:1px solid #B8892A;border-radius:12px;background:#13261B;color:#fff">📋 Pegar</button>'+
+      '<button id="licAct" style="flex:1.4;padding:14px;font-size:15px;font-weight:700;border:0;border-radius:12px;background:#E8C26A;color:#04140B">✅ Activar</button></div>'+
+      '<div id="licMsg" style="font-size:14px;margin-top:12px;min-height:20px"></div></div>';
+    o.style.display="block";
+    document.getElementById("licSend").onclick=sendDev;
+    document.getElementById("licCopy").onclick=function(){copy(DEVP)};
+    document.getElementById("licPaste").onclick=async function(){try{var t=await navigator.clipboard.readText();document.getElementById("licIn").value=t;}catch(e){toastL("Pega manualmente")}};
+    document.getElementById("licAct").onclick=async function(){
+      var m=document.getElementById("licMsg"),code=extract(document.getElementById("licIn").value);
+      var e=await verify(code,DEV);
+      if(e<0){m.style.color="#FF8A80";m.innerHTML="❌ Ese código no vale para este móvil. Comprueba que lo has pegado entero y que se generó para "+esc(DEVP)+".";return;}
+      if(!premium(e)&&days(maxTime())>e){m.style.color="#FF8A80";m.innerHTML="❌ Ese código ya caducó el "+fecha(e)+". Pide uno nuevo.";return;}
+      lsSet("gckm.lic","GC-"+code);lsSet("gckm.aviso","");
+      hide();
+      m.innerHTML="";
+      setTimeout(function(){alert(premium(e)?"✅ GC KM0 activado en este móvil para siempre (Premium).":"✅ GC KM0 activado en este móvil hasta el "+fecha(e)+".")},100);
+    };
+  }
+  async function check(){
+    try{
+      if(!DEV){DEV=await deviceCode(await devId());DEVP=pretty(DEV);}
+      var st=await state();
+      if(st>=0){hide();
+        if(!premium(st)){var left=st-days(maxTime());var today=""+days(maxTime());if(left<=15&&lsGet("gckm.aviso")!==today){lsSet("gckm.aviso",today);setTimeout(function(){alert("🔑 Tu código de activación vale hasta el "+fecha(st)+" ("+Math.max(0,left)+" días).\n\nPide uno nuevo a quien te dio la app. El código de este móvil es:\n\n"+DEVP)},600);}}
+      } else showLock(st===-2);
+    }catch(e){/* si crypto falla, no bloquear */ hide();}
+  }
+  window.GCLIC={check:check,info:function(){return DEVP}};
+  if(document.readyState==="complete"||document.readyState==="interactive")check();else document.addEventListener("DOMContentLoaded",check);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)check();});
+})();
+</script>
+
+</body>
+</html>
