@@ -1,0 +1,2280 @@
+#M	Dehesa de Santiago	Cuarto del Madroño	El Franco	Aldovera	El Redegüelo	Los Baldios	Comunidad de la Pardina del Mercadal	Bardenas Reales	Comunidad de Sepúlveda y Riaza	Comunidad de Gete y Hacinas	Ledanía de Castrillo de la Reina, Hacinas y Salas de los Infantes	Ledanía de Hacinas y Salas de los Infantes	Comunidad de 09076, 09290, 09578 y 09822	Comunidad de 09076, 09290, 09578, 09606 y 09822	Comunidad de la Aynosa	Comunidad de Fuente Carazo	Soncarazo	Comunidad de Arauzo de Miel y Huerta del Rey	Monte de la Mata	Monte Revenga	Valle de las Venadas	Comunidad de Vilviestre del Pinar y Palacios de la Sierra	Comunidad de Canicosa de la Sierra y Casarejos	Comunidad de Palacios de la Sierra, Vilviestre del Pinar y San Leonardo de Yagüe	Dehesa de San Felices	San Bartolomé	Coto Mancomunado	Comunero de Ansó y Hecho	Facero de Aristregui	Facería de Aldape	Sierra de Aralar	Comunidad del Valle de Salazar	Facero de Uzamalarre	Parzoneria de Entzia	Parzonería general de Guipuzkoa y Araba/Álava	Mancomunidad de Nalda, Sorzano y Viguera	Sierra de Lokiz	Facería de Cogullo Alto, Cogullo Bajo, Sarmindieta y Chandivar	Monte Comunal de las Limitaciones de las Améscoas	Comunidad de la Sierra Brava de Badaya	Mancomunidad de Amezketa y Ordizia	Comunidad de Barbarín y Olejúa	Facería de Ayarza	Facería de Arambelza	Facería de Montejurra	Comunidad de Quintanilla del Agua y Tordueles y Puentedura	Comunidad de Covarrubias, Quintanilla del Coco y Retuerta	Comunidad de 09076, 09578, 09606 y 09822	Ledanía de Hacinas, Salas de los Infantes y Villanueva de Carazo	Cabeza Alta	Ledanía de 09162, 09290, 09412 y 09606	Comunidad de Tardajos y Las Quintanillas	Comunidad de Tardajos y Rabé de las Calzadas	Comunidad de 09314, 09374, 09356 y 09126	Comunidad de Vizcaínos y Jaramillo de la Fuente	Comunidad de Barbadillo del Pez y Jaramillo de la Fuente	Comunidad de Barbadillo del Pez y Riocavado de la Sierra	Comunidad de Barbadillo de Herreros y Vallejimeno (E.L.M.)	Comunidad de Cubillo del Campo y Hontoria de la Cantera	Comunidad de 09076, 09498 y 09578	Comunidad de Villoruebo y Torrelara	Comunidad de Revilla del Campo y Torrelara	Comunidad de Tinieblas de la Sierra y San Millán de Lara	Comunidad de 09076, 09150 y 09578	Foncabada	Mancomunidad de Villagatón y Quintana del Castillo	Comunidad de Campoo y Cabuérniga
+#P	
+Arroyofrío	1	3841576	-254622	0	-1
+Campillo	1	3842914	-257306	0	-1
+El Ventorrillo	1	4075484	-402156	5	-1
+Erremendia	1	4287909	-118451	31	-1
+Parrizón	1	3842610	-256747	0	-1
+Pedrosillo el Ralo	1	4106303	-554797	26	-1
+Puerto de Navacerrada	1	4078540	-400141	5	-1
+Abaro	4	4290430	-284711	39	-1
+Abilleta	4	4293249	-226190	34	-1
+Adamakur	4	4274213	-211719	36	-1
+Agiñaran lepoa	4	4290088	-226001	34	-1
+Aguarana	4	4279651	-214783	38	-1
+Aguasalada	4	4228131	-157520	7	-1
+Aguatea	4	4269208	-217560	36	-1
+Aintziriko ordeka	4	4300708	-204431	40	-1
+Aitzerlo	4	4302429	-205157	40	-1
+Aitziar	4	4298669	-199670	30	-1
+Aitzluze	4	4278992	-227972	33	-1
+Aizkaiztoko aldapa	4	4295587	-234381	34	-1
+Aizkorri	4	4278168	-208911	38	-1
+Aizkorribe	4	4274432	-221112	36	-1
+Aizkorritxo	4	4296948	-235290	34	-1
+Aizolatz	4	4301947	-205261	40	-1
+Aizpeargi	4	4297150	-198029	30	-1
+Aizpeillunzulo	4	4296973	-199390	30	-1
+Akarrate	4	4284351	-227899	33	-1
+Akuandi	4	4278931	-222668	38	-1
+Albia	4	4296667	-198901	30	-1
+Albibarnea	4	4296448	-199219	30	-1
+Aldaola	4	4293628	-229718	34	-1
+Aldaola erreka-zuloa	4	4292987	-230810	34	-1
+Aldarana	4	4280109	-227722	33	-1
+Aldatsa	4	4297510	-209589	40	-1
+Aldatze	4	4297510	-209589	40	-1
+Aldazbarreneta	4	4294592	-233899	34	-1
+Aldovera	4	4022669	-291339	3	-1
+Allaitzoste	4	4291069	-229373	34	-1
+Allapuiturri	4	4297949	-203589	30	-1
+Alotza	4	4300830	-208643	40	-1
+Alotzako bustinzuloa	4	4300269	-208020	40	-1
+Altibizarra	4	4269348	-215839	36	-1
+Alto de Canrubia	4	4128351	-354998	8	-1
+Altos de Mena	4	4279590	-226111	38	-1
+Altzania	4	4293988	-224902	34	-1
+Altzania	4	4293848	-233069	34	-1
+Altzolarats	4	4301947	-205261	40	-1
+Amabirjin Arria	4	4300391	-204730	40	-1
+Amabirjinarri	4	4300391	-204730	40	-1
+Ameskoate	4	4272589	-220380	36	-1
+Amurutxate	4	4297272	-197070	30	-1
+Anazkarra	4	4275787	-225970	36	-1
+Andorriaga	4	4214728	-154791	7	-1
+Andrepagunea	4	4296649	-199860	30	-1
+Andulain	4	4274188	-212659	36	-1
+Andulaina	4	4274732	-212958	36	-1
+Ansolosa	4	4270728	-218121	36	-1
+Antsomilaba	4	4274048	-222552	36	-1
+Antsurraga	4	4278851	-214258	38	-1
+Antzuzkar	4	4293347	-225781	34	-1
+Apagacandiles	4	4226672	-163538	7	-1
+Aparáin	4	4297351	-204730	30	-1
+Arakil	4	4298468	-200391	30	-1
+Aranago	4	4275989	-226300	36	-1
+Aranarriko txabola	4	4291553	-225750	34	-1
+Aranbeltz	4	4269012	-216778	36	-1
+Aranoz	4	4275531	-222461	36	-1
+Arantzaduia	4	4279791	-216608	38	-1
+Arbisoro	4	4297308	-204260	30	-1
+Arca Morril	4	4188812	-310602	20	-1
+Argaizto	4	4281970	-229150	33	-1
+Arikomendi	4	4274109	-219458	36	-1
+Arikomuno	4	4279150	-221252	38	-1
+Arkain	4	4293231	-226898	34	-1
+Arkaitza	4	4299512	-207410	40	-1
+Arkaun	4	4293231	-226898	34	-1
+Arlazuria	4	4285632	-117279	31	-1
+Armuño	4	4299249	-201929	30	-1
+Arno	4	4282929	-230353	33	-1
+Arnotegi	4	4278192	-223871	38	-1
+Arpea	4	4286890	-118500	31	-1
+Arpide	4	4301331	-204541	40	-1
+Arranuras	4	4269769	-215509	36	-1
+Arrasate	4	4281848	-225378	38	-1
+Arrastaransaroia	4	4299188	-210467	40	-1
+Arratarte	4	4273590	-214398	36	-1
+Arrate Gorri	4	4302191	-207788	40	-1
+Arratezabal	4	4298053	-206848	40	-1
+Arratoa	4	4290228	-286230	39	-1
+Arratola	4	4288690	-287531	39	-1
+Arratxeta	4	4279590	-236511	33	-1
+Arrazina	4	4275452	-210779	36	-1
+Arrebolado	4	4106488	-553931	26	-1
+Arriluce	4	4280029	-235730	33	-1
+Arripilla	4	4298547	-197699	30	-1
+Arrizuri	4	4281171	-228821	33	-1
+Arrizuri	4	4280432	-221820	38	-1
+Arrodantza	4	4279773	-227930	33	-1
+Arrola	4	4270453	-214929	36	-1
+Arropia	4	4274109	-220673	36	-1
+Arroyal	4	4218927	-362378	58	-1
+Arrubi lepoa	4	4301050	-207922	40	-1
+Arrudiaga	4	4274628	-219769	36	-1
+Artasubiela	4	4276428	-226758	36	-1
+Artatsueta	4	4274689	-223798	36	-1
+Artea	4	4278967	-225781	38	-1
+Artibia	4	4271130	-217230	36	-1
+Artola	4	4275708	-212909	36	-1
+Artxabal	4	4299628	-207428	40	-1
+Aseki	4	4279633	-211951	38	-1
+Askiolako iturria	4	4293671	-233880	34	-1
+Astilduia	4	4281152	-226288	38	-1
+Astonzulo	4	4294592	-235101	34	-1
+Ataba	4	4279511	-230182	33	-1
+Ataburu	4	4301050	-210071	40	-1
+Atallaurre	4	4298828	-200439	30	-1
+Atxiskarana	4	4273853	-218017	36	-1
+Auntz bide	4	4300848	-210779	40	-1
+Auntzizegi	4	4301508	-208679	40	-1
+Auza	4	4261871	-211389	37	-1
+Auzkue	4	4274231	-213501	36	-1
+Axkazarras	4	4285388	-118420	31	-1
+Ayarra	4	4261932	-209418	42	-1
+Azurze	4	4273889	-224322	36	-1
+Bagozabala	4	4274213	-226312	36	-1
+Baiarrate	4	4298328	-210101	40	-1
+Baiartza	4	4279669	-219971	38	-1
+Bailunbe	4	4275330	-224731	36	-1
+Bajada del Rey	4	4225189	-160059	7	-1
+Bajero de Pilaoz	4	4174353	-304853	25	-1
+Balcón de Pilatos	4	4214252	-147559	7	-1
+Balcón de la Cardosa	4	4309027	-424280	66	-1
+Balsa de Usasi	4	4278131	-236511	33	-1
+Baltsaldea	4	4288452	-119373	31	-1
+Barches	4	4022150	-292908	3	-1
+Bargazabal	4	4276093	-212219	36	-1
+Barluze	4	4278650	-222229	38	-1
+Barluze	4	4274432	-222559	36	-1
+Barranco Aldaola	4	4292987	-230810	34	-1
+Barranco Eskorripe	4	4278173	-232226	33	-1
+Barranco de Tudela	4	4209113	-150171	7	-1
+Barrancosalado	4	4225067	-162323	7	-1
+Basabe	4	4273712	-221081	36	-1
+Basaula	4	4275629	-212311	36	-1
+Basolo	4	4299371	-206311	40	-1
+Bea	4	4200427	-136090	7	-1
+Belabidea	4	4273608	-220673	36	-1
+Belatxingako ordeka	4	4298511	-209351	40	-1
+Belaztan	4	4296210	-198181	30	-1
+Beloki	4	4297968	-199463	30	-1
+Berbiste	4	4278272	-206268	38	-1
+Beunda	4	4293030	-227960	34	-1
+Bidarte	4	4299548	-208118	40	-1
+Bidekrutze	4	4279291	-208630	38	-1
+Bikunaitz	4	4292828	-225769	34	-1
+Biribil	4	4280530	-225091	38	-1
+Boca Cerrajón	4	4207233	-328430	59	-1
+Borda Txutxueta	4	4299034	-208866	40	-1
+Borrica	4	4208869	-141559	7	-1
+Borrokosko	4	4285107	-117969	31	-1
+Bosque Galardi	4	4293811	-222040	34	-1
+Bosque Maitzegi	4	4298309	-206299	40	-1
+Bosque Malpelobaso	4	4283358	-225934	33	-1
+Bosángel	4	4291071	-283771	39	-1
+Braquizuela	4	4190851	-309289	21	-1
+Braña Gustandrán	4	4308807	-427051	66	-1
+Braña Luenga	4	4313788	-431091	66	-1
+Braña de Bucierca	4	4312372	-431909	66	-1
+Braña de Ocejo	4	4309509	-427301	66	-1
+Brañas de Espina de Placencia	4	4310193	-424200	66	-1
+Brecha de Iturritxo	4	4281409	-228998	33	-1
+Bretxa	4	4283087	-228540	33	-1
+Budigarra	4	4271552	-214868	36	-1
+Burgalaitz	4	4294049	-234417	34	-1
+Burgalbago	4	4279273	-222821	38	-1
+Burukausku	4	4274909	-211560	36	-1
+Buruntzuzin	4	4302649	-204938	40	-1
+Cabaña Birote	4	4229150	-150629	7	-1
+Cabaña Emeterio	4	4228589	-149591	7	-1
+Cabaña Marta	4	4228589	-151581	7	-1
+Cabaña de Bartolo	4	4227069	-147919	7	-1
+Cabaña de Cebedio	4	4228509	-147369	7	-1
+Cabaña de Elicio	4	4228748	-148700	7	-1
+Cabaña de Mañas	4	4229748	-148151	7	-1
+Cabaña de Mendi	4	4229089	-149823	7	-1
+Cabaña de Zurique	4	4227869	-149091	7	-1
+Cabaña del Alto	4	4226172	-149780	7	-1
+Cabaña del Olivero	4	4227252	-146948	7	-1
+Cabaña del Pepo	4	4227533	-142828	7	-1
+Cabaña del Turco	4	4227411	-148963	7	-1
+Cabaña la Mariana	4	4227350	-151428	7	-1
+Cabañas del Bojacar	4	4225769	-148523	7	-1
+Cabecerrillo	4	4020850	-289111	3	-1
+Cabecico	4	4214673	-152680	7	-1
+Cabecico Maraca	4	4219647	-151331	7	-1
+Cabezaladrón	4	4202191	-136548	7	-1
+Cabezalbao	4	4203809	-321631	50	-1
+Cabezo de Matapiojos	4	4227173	-166571	7	-1
+Cabezochico el Hermoso	4	4213648	-149878	7	-1
+Cabezocórdoba	4	4206549	-140833	7	-1
+Cabezogancho	4	4209870	-145691	7	-1
+Cabezotinaja	4	4197931	-139270	7	-1
+Cabezotinaja	4	4207068	-139081	7	-1
+Cabiz Pelao	4	4230627	-149170	7	-1
+Calamocaiza	4	4262152	-207928	44	-1
+Calamocho	4	4224072	-160669	7	-1
+Calamorro	4	4127271	-342339	8	-1
+Callacarros	4	4129388	-350549	8	-1
+Calva	4	4232910	-257318	35	-1
+Camino Castro	4	4202008	-351630	46	-1
+Camino Quintanilla	4	4201630	-350030	46	-1
+Camino de Alquité	4	4132111	-344018	8	-1
+Camino de Cabezón	4	4195831	-325983	11	-1
+Camino de Rosillo	4	4187170	-333282	17	-1
+Camino de la Lana	4	4199310	-330121	11	-1
+Camino del Cuarto	4	4231128	-151318	7	-1
+Caminos Anchos	4	4202869	-327258	10	-1
+Campastro	4	4230328	-258099	35	-1
+Campillo Redondo	4	4205872	-326019	10	-1
+Campo Nuevo	4	4214893	-154022	7	-1
+Campo de la Cerrada	4	4196692	-327533	11	-1
+Campo de las Troches	4	4197888	-330750	12	-1
+Campo de los Pellejos	4	4285089	-287531	39	-1
+Campoancho	4	4286591	-286908	39	-1
+Campocollado	4	4215869	-337152	62	-1
+Campolargo	4	4207269	-325812	10	-1
+Campotomé	4	4204712	-332190	59	-1
+Cansaburros	4	4205310	-326038	10	-1
+Cantalaguna	4	4202148	-311810	10	-1
+Cantalé	4	4205109	-131970	7	-1
+Cantera Pichón	4	4227728	-145581	7	-1
+Cantera de Carbonera	4	4224213	-161859	7	-1
+Cantera de la Cobertera	4	4225769	-144428	7	-1
+Canto Pilanco	4	4312512	-428693	66	-1
+Cantón de Hacinas	4	4199933	-328558	10	-1
+Carbonera	4	4224548	-161481	7	-1
+Carracorte	4	4021613	-289081	3	-1
+Carralobos	4	4131909	-348388	8	-1
+Carrasquilla	4	4129712	-352679	8	-1
+Carrecubillo	4	4218268	-363049	58	-1
+Carrelatorre	4	4106073	-553638	26	-1
+Cascarilla	4	4256689	-511420	64	-1
+Castejón	4	4199573	-327319	10	-1
+Castillo de Peñaflor	4	4225067	-151599	7	-1
+Castra de la Braña	4	4312793	-432031	66	-1
+Cañada	4	4261169	-212128	37	-1
+Cañada Gitano	4	4020990	-290430	3	-1
+Cañada Juncal	4	4201270	-323511	10	-1
+Cañada Valdehuete	4	4023468	-286493	3	-1
+Cañada de la Cueva	4	4024909	-292657	3	-1
+Cañadas Altas	4	4114209	-98468	6	-1
+Cerca del Escribano	4	4068451	-391309	4	-1
+Cerrollano	4	4205011	-322522	10	-1
+Chanzonal	4	4284570	-69153	27	-1
+Chimorra	4	4214472	-146869	7	-1
+Chimorra	4	4215167	-152289	7	-1
+Chotorroyo	4	4207709	-136688	7	-1
+Choza de la Viuda	4	4024469	-292578	3	-1
+Cima Auntzizegi	4	4301508	-208679	40	-1
+Cima Burgalaitz	4	4294049	-234417	34	-1
+Cima Gañeta	4	4299811	-208423	40	-1
+Cima Kalparmuño	4	4295770	-235400	34	-1
+Cima Olamuño	4	4298572	-204468	40	-1
+Cima Salingain	4	4301388	-205858	40	-1
+Cima Urgoiti	4	4300989	-204010	40	-1
+Cogullo	4	4260107	-212707	37	-1
+Collaceo	4	4310828	-425861	66	-1
+Collado Arrubi	4	4301050	-207922	40	-1
+Collado Errejimenduko harratea	4	4299628	-203992	40	-1
+Collado de Lizaso	4	4300269	-206519	40	-1
+Collado de Trikuarri	4	4298767	-203601	40	-1
+Comunidad de Fuente Cerezo	4	4197168	-333490	15	-1
+Cornialto	4	4229810	-146362	7	-1
+Corral Nuevo	4	4216272	-153009	7	-1
+Corral Peluca	4	4231073	-150092	7	-1
+Corral de Vacas	4	4131171	-345812	8	-1
+Corrales Colgados	4	4202790	-136499	7	-1
+Corrales Nuevos	4	4022449	-292291	3	-1
+Corrales de Moruza	4	4203650	-309979	10	-1
+Corraliza de los Cantineros	4	4113373	-101312	6	-1
+Corretroncos	4	4205689	-135998	7	-1
+Cortachipi	4	4277509	-236041	33	-1
+Cotera la Fuente	4	4307129	-430249	66	-1
+Cruz Pollón	4	4020630	-291272	3	-1
+Cruz del Cincho	4	4131250	-352838	8	-1
+Cruz del Rayo	4	4024847	-291199	3	-1
+Cuarto del Madroño	4	3851727	-275738	1	-1
+Cuartones	4	4025067	-289600	3	-1
+Cuatrocaminos	4	4278809	-233148	33	-1
+Cuentas del Diablo	4	4306891	-430139	66	-1
+Cuesta Bermeja	4	4127228	-353009	8	-1
+Cuesta Grande	4	4132288	-351019	8	-1
+Cuesta Zekiña	4	4270728	-219372	36	-1
+Cuesta de Sartza	4	4269031	-221039	36	-1
+Cuestalomo	4	4201569	-324530	10	-1
+Cueva Garrido	4	4025348	-293030	3	-1
+Cueva de Amutxete	4	4297467	-196808	30	-1
+Cueva de la Mina	4	4208289	-342108	53	-1
+Cueva de la Presa	4	3842029	-256140	0	-1
+Cueva del Chorrón	4	4175671	-307251	25	-1
+Cueva del Gato	4	4226428	-149011	7	-1
+Debajo de la Negra	4	4206311	-134930	7	-1
+Debajo del Aguilar	4	4202332	-133911	7	-1
+Debata	4	4295428	-199109	30	-1
+Dehesa de San Felices	4	4195709	-323059	24	-1
+Dehesa de Santiago	4	3840613	-251721	0	-1
+Desamenditxiki	4	4297992	-202722	30	-1
+Desaue	4	4297510	-203058	30	-1
+Detrás del Monte	4	4261731	-208002	43	-1
+Dominikuzelaia	4	4293848	-232251	34	-1
+Dornaots	4	4297131	-198981	30	-1
+Dorronzear	4	4295831	-198480	30	-1
+Egileorreko saroia	4	4280548	-233948	33	-1
+Egurtza	4	4275769	-226508	36	-1
+Ekaiza	4	4278369	-206958	38	-1
+El Abedular	4	4307507	-432397	66	-1
+El Abejar	4	4204669	-137292	7	-1
+El Aguijón	4	4304968	-432330	66	-1
+El Aliagarón	4	4206873	-336908	63	-1
+El Alto de la Cañada	4	4272949	-217120	36	-1
+El Alto de las Tenadas	4	4206928	-329181	59	-1
+El Arenal	4	4130908	-352587	8	-1
+El Arroyal	4	4205408	-333130	59	-1
+El Arteche	4	4274268	-216009	36	-1
+El Avellano	4	4123950	-348480	8	-1
+El Barranco de Aguasalada	4	4228027	-158533	7	-1
+El Barranco de la Pez	4	4228809	-142639	7	-1
+El Belcho	4	4216913	-150910	7	-1
+El Berozal	4	4281928	-232788	33	-1
+El Biturri	4	4280090	-236621	33	-1
+El Bocajar	4	4225891	-147260	7	-1
+El Boj	4	4275488	-214410	36	-1
+El Boj	4	4279248	-211200	38	-1
+El Borrego	4	4021808	-288068	3	-1
+El Bosque	4	4308569	-424432	66	-1
+El Brecolar de Recubillo	4	4213788	-327539	55	-1
+El Burrero	4	4205511	-316528	50	-1
+El Cadreitano	4	4212653	-142871	7	-1
+El Caldero	4	4223389	-144440	7	-1
+El Calero	4	4200629	-329950	11	-1
+El Campillo	4	3842987	-256457	0	-1
+El Campo de las Fuentes	4	4204211	-330981	10	-1
+El Canchalón	4	4202588	-320093	50	-1
+El Cantar del Gallo	4	4209693	-149078	7	-1
+El Canto	4	4222211	-146430	7	-1
+El Cantón	4	4150067	-383209	18	-1
+El Carrascal	4	4216089	-361578	58	-1
+El Carril	4	4210828	-329810	54	-1
+El Castro	4	4203149	-327588	10	-1
+El Cañamar	4	4197052	-332483	15	-1
+El Cerechal	4	4186768	-334540	17	-1
+El Chacal	4	4233392	-258771	35	-1
+El Charcón	4	4125049	-350640	8	-1
+El Chocolatero	4	4210669	-143799	7	-1
+El Coborro	4	4132172	-352319	8	-1
+El Codillo	4	4124390	-352642	8	-1
+El Colmenar	4	4122772	-347137	8	-1
+El Colmenar de los Frailes	4	4175592	-306891	25	-1
+El Corral de Andueza	4	4280487	-220331	38	-1
+El Corral de los Boyeteros	4	4281848	-221741	38	-1
+El Coscojar	4	4209387	-142389	7	-1
+El Coto	4	4105908	-553589	26	-1
+El Cubilar	4	4225409	-140418	7	-1
+El Cubillito	4	4123993	-352661	8	-1
+El Cubillo	4	4123090	-351611	8	-1
+El Cubillo	4	4203650	-320551	50	-1
+El Cuevón	4	4223590	-151141	7	-1
+El Encinar	4	4205768	-326929	10	-1
+El Enebral	4	4205292	-339679	63	-1
+El Escorón	4	4205152	-130688	7	-1
+El Espinar	4	4128650	-353637	8	-1
+El Espolón de Cascajares	4	4205469	-340149	63	-1
+El Estepar	4	4151007	-380298	18	-1
+El Estrecho	4	4206989	-135638	7	-1
+El Fontarrón	4	4131293	-350488	8	-1
+El Franco	4	4090112	-92499	2	-1
+El Gamonar	4	4123828	-349420	8	-1
+El Ginebral	4	4278967	-208649	38	-1
+El Ginebral	4	4279730	-215961	38	-1
+El Ginebro	4	4262408	-207080	44	-1
+El Gollizo de Abajo	4	4229132	-148200	7	-1
+El Gordo	4	4105829	-553119	26	-1
+El Haya de la Teja	4	4271832	-216638	36	-1
+El Hocico	4	4271448	-218213	36	-1
+El Horcajo de la Vaqueriza	4	4216290	-328198	55	-1
+El Hornito	4	4197949	-319208	10	-1
+El Hoyo	4	4200653	-337811	49	-1
+El Hoyuelo	4	4203192	-310211	10	-1
+El Hurgadero	4	4273029	-219360	36	-1
+El Infierno	4	4310248	-429620	66	-1
+El Jardín	4	4104749	-553748	26	-1
+El Juncal	4	4104810	-553369	26	-1
+El Majadal	4	4201508	-349908	46	-1
+El Mallo Blanco	4	4284210	-64410	27	-1
+El Matón	4	4131488	-351299	8	-1
+El Medianil	4	4232812	-258710	35	-1
+El Mercadal	4	4112750	-100391	6	-1
+El Mingarro	4	4113153	-99109	6	-1
+El Molinillo	4	4130048	-352337	8	-1
+El Montazo	4	4214569	-322668	56	-1
+El Monte	4	4273669	-222082	36	-1
+El Monte	4	4269489	-218262	36	-1
+El Mortilano	4	4020972	-293573	3	-1
+El Navazo	4	4206909	-335779	59	-1
+El Nogal	4	4197510	-333099	15	-1
+El Olmo	4	4278693	-216229	38	-1
+El Ontañón	4	4220410	-348260	60	-1
+El Oterillo	4	4204291	-332611	59	-1
+El Pago de la Cuesta	4	4204230	-320563	50	-1
+El Paso	4	4230109	-141412	7	-1
+El Paulinar	4	4312152	-428870	66	-1
+El Peñascal	4	4198908	-330701	13	-1
+El Pinarcillo	4	4075128	-402850	5	-1
+El Piso	4	4225269	-141461	7	-1
+El Plano	4	4232111	-150079	7	-1
+El Plano	4	4231372	-153571	7	-1
+El Plano	4	4227447	-156128	7	-1
+El Quemadal	4	4200513	-350250	46	-1
+El Quemado	4	4206189	-132019	7	-1
+El Quemado	4	4269550	-219281	36	-1
+El Quemado	4	4275049	-219311	36	-1
+El Rallón	4	4220612	-142932	7	-1
+El Raposo	4	4265949	-213220	36	-1
+El Rasico de los Avellanos	4	4280133	-211340	38	-1
+El Raso	4	4272272	-218512	36	-1
+El Raso de Javiero	4	4218488	-150458	7	-1
+El Responso	4	4233191	-259930	35	-1
+El Rincón	4	3843469	-257141	0	-1
+El Rincón de Pela	4	4215570	-323480	56	-1
+El Robledo	4	4271491	-216858	36	-1
+El Rodillo	4	4197650	-334070	16	-1
+El Rosco	4	4105951	-554498	26	-1
+El Salinero	4	4226752	-140521	7	-1
+El Sierrón	4	4225293	-148108	7	-1
+El Sobaco	4	4200928	-346948	46	-1
+El Surgurín Chiquito	4	4274951	-218121	36	-1
+El Surgurín Grande	4	4274609	-218329	36	-1
+El Tablazo	4	4214868	-327441	55	-1
+El Tallar	4	4150592	-382068	18	-1
+El Tomillar	4	4197308	-332282	15	-1
+El Toril	4	4105591	-554920	26	-1
+El Trilluelo	4	4223352	-158850	7	-1
+El Truco	4	4223230	-146851	7	-1
+El Umbriazo	4	4204688	-320190	50	-1
+El Umbriazo	4	4206909	-334888	59	-1
+El Val	4	4212049	-146088	7	-1
+El Valladar	4	4204773	-316309	50	-1
+El Vallano	4	4112073	-100800	6	-1
+El Valle	4	4205847	-330969	59	-1
+El Valle	4	4206830	-321399	10	-1
+El Valle de Santa María	4	4200549	-321442	10	-1
+El Vallejo	4	4128870	-352868	8	-1
+El Vergal	4	4206049	-333258	59	-1
+El Vivero	4	4279211	-220300	38	-1
+El Yuso	4	4205353	-361713	45	-1
+El Águila	4	4225269	-145789	7	-1
+El Águila	4	4224829	-146759	7	-1
+Elkomuts	4	4299872	-202832	30	-1
+Eltxutxiki	4	4288892	-172949	28	-1
+Empudia	4	4203369	-318060	50	-1
+Entrada del Infierno	4	4307489	-430231	66	-1
+Entre Portillos	4	4025971	-287250	3	-1
+Erbillerri	4	4295587	-200269	30	-1
+Erenzaba	4	4275348	-222992	36	-1
+Errejimenduko harratea	4	4299628	-203992	40	-1
+Erremendia	4	4287175	-118400	31	-1
+Errenaga	4	4298450	-203491	30	-1
+Esape	4	4275232	-221899	36	-1
+Escudero	4	4216193	-140570	7	-1
+Eskaratza	4	4293408	-232428	34	-1
+Eskarretabaso	4	4280292	-230139	33	-1
+Eskorripe erreka-zuloa	4	4278173	-232226	33	-1
+Espartosa	4	4227972	-166541	7	-1
+Esparza	4	4023889	-291162	3	-1
+Etxandi	4	4276648	-235101	33	-1
+Etxeraduia	4	4281030	-232690	33	-1
+Etzabal zuloa	4	4299908	-204150	40	-1
+Etzantza	4	4298328	-198450	30	-1
+Eurlatz	4	4297009	-201538	30	-1
+Ezcárate	4	4212152	-144843	7	-1
+Ezelzietagaña	4	4295813	-197571	30	-1
+Ezkizubarrena	4	4298749	-208331	40	-1
+Ezpirri	4	4296948	-197632	30	-1
+Faldas de Alfarillo	4	4208832	-137549	7	-1
+Faldas de Cornialto	4	4228369	-145410	7	-1
+Faldas del Fraile	4	4200470	-137482	7	-1
+Farrique	4	4203992	-131958	7	-1
+Flakiturri	4	4280792	-229108	33	-1
+Flakiturri	4	4288928	-285870	39	-1
+Foncabada	4	4254053	-510791	64	-1
+Frailillas	4	4151428	-381811	18	-1
+Fuente Abeja	4	4215192	-327271	55	-1
+Fuente Amarguilla	4	4021973	-293890	3	-1
+Fuente Marco	4	4203247	-322711	10	-1
+Fuente Moral	4	4187653	-333179	17	-1
+Fuente Vítor	4	4200830	-323993	10	-1
+Fuente de Askiola	4	4293671	-233880	34	-1
+Fuente de Campo Lechar	4	4201947	-309991	10	-1
+Fuente de la Umbría	4	4200427	-314221	10	-1
+Fuente de los Curas	4	4126672	-349047	8	-1
+Fuente del Palo	4	4022669	-289618	3	-1
+Fuentequebrada	4	4024432	-286890	3	-1
+Fuentezarza	4	4202631	-324988	10	-1
+Galardi	4	4293811	-222040	34	-1
+Gallarín	4	4200568	-317529	10	-1
+Ganbara	4	4296729	-196930	30	-1
+Garagartza	4	4292908	-224920	34	-1
+Garagartza	4	4280908	-212738	38	-1
+Garagartzakoaitz	4	4292590	-225299	34	-1
+Garroz	4	4275653	-211133	36	-1
+Gartziaran	4	4274530	-212360	36	-1
+Gartziaran	4	4278088	-214758	38	-1
+Gatutarri	4	4273273	-219379	36	-1
+Gaztelamendi	4	4279688	-236023	33	-1
+Gaztelueta	4	4297589	-198993	30	-1
+Gazteluzarra	4	4273853	-220349	36	-1
+Gañeta	4	4299811	-208423	40	-1
+Gerriko	4	4300330	-205591	40	-1
+Gibelazagain	4	4275208	-214130	36	-1
+Gibelazgain	4	4274793	-214319	36	-1
+Gizonzabal	4	4294269	-225519	34	-1
+Gogorra	4	4267352	-214911	36	-1
+Goiko	4	4292371	-229309	34	-1
+Goldarafe	4	4279871	-225989	38	-1
+Gorostiaga	4	4299188	-203430	40	-1
+Gorozotxo	4	4292917	-231630	34	-1
+Gorragascón	4	4224091	-141632	7	-1
+Gradosa	4	4186932	-334070	17	-1
+Guarrinza	4	4284912	-69788	27	-1
+Haya Cruzada	4	4309668	-428259	66	-1
+Haya Markolatza	4	4278272	-236041	33	-1
+Hayaslargas	4	4279309	-229449	33	-1
+Haza Roble	4	4022211	-286652	3	-1
+Haza Santiago	4	4024750	-289032	3	-1
+Hazas Lenguas	4	4021149	-291589	3	-1
+Hilada Honda	4	4112952	-101489	6	-1
+Hilada de la Señora	4	4111291	-104028	6	-1
+Hombriyuela	4	4205548	-322290	10	-1
+Hondo de Espartosa	4	4227368	-168030	7	-1
+Hondo de Morante	4	4226489	-166919	7	-1
+Hornillos	4	4199390	-317822	10	-1
+Hoyo Carmona	4	4311328	-432489	66	-1
+Hoyo Etzabal	4	4299908	-204150	40	-1
+Hoyo García	4	4202411	-316553	50	-1
+Hoyo Komentsao	4	4301349	-207678	40	-1
+Hoyo Pensado	4	4196228	-326630	11	-1
+Hoyo Zealar	4	4300769	-206293	40	-1
+Hoyo de Alotza	4	4300269	-208020	40	-1
+Hoyo de Navahorcajo	4	4124750	-350939	8	-1
+Hoyo de la Casa	4	4150049	-380719	18	-1
+Hoyo de la Culebra	4	4230670	-151532	7	-1
+Hoyorredondo	4	4279028	-235999	33	-1
+Iara	4	4278931	-220630	38	-1
+Igaratza	4	4299011	-203778	40	-1
+Igorita	4	4282867	-226239	33	-1
+Iguaran	4	4283069	-227661	33	-1
+Ilarragorri	4	4279810	-233539	33	-1
+Ilartxeta	4	4281207	-223718	38	-1
+Inguitzi	4	4298187	-199738	30	-1
+Intsentsaro saroia	4	4299652	-210809	40	-1
+Intzazelai	4	4297229	-202362	30	-1
+Intzazelaia	4	4297571	-201721	30	-1
+Iramendi	4	4291168	-228338	34	-1
+Iramendiko	4	4291711	-227771	34	-1
+Iramendiko txabolak	4	4291711	-227081	34	-1
+Irazustako	4	4300338	-207359	40	-1
+Irigaña	4	4269513	-215442	36	-1
+Irigorri	4	4278809	-207550	38	-1
+Irristilleta	4	4299390	-203149	40	-1
+Iruerreketa	4	4298309	-208960	40	-1
+Iruiturrieta	4	4297168	-235119	34	-1
+Iruleze	4	4280328	-214642	38	-1
+Ispurta	4	4263013	-206818	44	-1
+Itaida	4	4281311	-227649	33	-1
+Itsasia	4	4275928	-213190	36	-1
+Iturbaltz	4	4282013	-230090	33	-1
+Iturbeltx	4	4298328	-202838	30	-1
+Iturgain	4	4290070	-226611	34	-1
+Iturla	4	4275372	-226599	36	-1
+Iturraldea	4	4280487	-232141	33	-1
+Iturriberri	4	4298651	-209991	40	-1
+Iturrigoitia	4	4289588	-286169	39	-1
+Iturriketa	4	4280048	-223639	38	-1
+Iturtx	4	4300708	-211310	40	-1
+Iturtxar	4	4296069	-197180	30	-1
+Iturzabal	4	4292633	-230218	34	-1
+Itxusandela	4	4273767	-215539	36	-1
+Izakoerreka	4	4282428	-224750	38	-1
+Izakorreka	4	4282428	-225470	33	-1
+Izkueta	4	4288507	-173792	28	-1
+Izurriaraín	4	4257568	-214539	41	-1
+Juan Obispo	4	4220111	-143610	7	-1
+Juego de Pelota	4	4203729	-133423	7	-1
+Junta del Monte Limitaciones de las Améscoas	4	4280328	-225238	38	-1
+Kalparmuño	4	4295770	-235400	34	-1
+Kanpantxo	4	4286591	-286908	39	-1
+Kapatar	4	4296429	-199829	30	-1
+Kargalekueta	4	4297711	-236328	34	-1
+Karkinsoro	4	4278388	-215149	38	-1
+Katarriko larrea	4	4281891	-228271	33	-1
+Katxine	4	4301190	-206708	40	-1
+Katxineko zuloa	4	4300952	-206958	40	-1
+Kauketa	4	4279590	-220410	38	-1
+Koarre	4	4300067	-210712	40	-1
+Komentsao zuloa	4	4301349	-207678	40	-1
+Kontrastako Saroia	4	4280689	-230359	33	-1
+Kortagaña	4	4276813	-234741	33	-1
+Kortatxipi	4	4277509	-236041	33	-1
+Kostailunpe	4	4274768	-219372	36	-1
+Kukuruku	4	4275067	-223993	36	-1
+La Abejarica	4	4208032	-137982	7	-1
+La Aceiterita	4	4105029	-554669	26	-1
+La Alcabala	4	4021869	-290039	3	-1
+La Argambela	4	4278088	-216663	38	-1
+La Aynosa	4	4188452	-375061	14	-1
+La Ballesta	4	4203430	-328449	10	-1
+La Bardenilla	4	4213092	-156488	7	-1
+La Barranca	4	4279388	-217468	38	-1
+La Barrera de Clemente	4	4204712	-136023	7	-1
+La Blanca	4	4215772	-144360	7	-1
+La Blanca	4	4216248	-149048	7	-1
+La Cabaña de Barillés	4	4224908	-162811	7	-1
+La Cabaña de Bonete	4	4223572	-149060	7	-1
+La Cabaña de Cancio	4	4229272	-142871	7	-1
+La Cabaña de Emilio Aguirre	4	4222553	-150250	7	-1
+La Cabaña de Enriqueta	4	4230450	-154089	7	-1
+La Cabaña de Esteban	4	4218549	-140369	7	-1
+La Cabaña de Goico	4	4229089	-143811	7	-1
+La Cabaña de Juanillo	4	4230310	-143378	7	-1
+La Cabaña de Mamerto	4	4211591	-143591	7	-1
+La Cabaña de Melchor	4	4230267	-145459	7	-1
+La Cabaña de Miqueleiz	4	4229730	-143292	7	-1
+La Cabaña de Roque	4	4210633	-147229	7	-1
+La Cabaña de Rota	4	4213990	-143439	7	-1
+La Cabaña de la Marta	4	4228809	-152380	7	-1
+La Cabaña de los Cristianos	4	4226727	-142450	7	-1
+La Cabaña del Barillés	4	4225427	-163519	7	-1
+La Calabacera	4	4227173	-144373	7	-1
+La Calera	4	4186371	-334729	17	-1
+La Calera	4	4232892	-149390	7	-1
+La Calera	4	4224689	-157440	7	-1
+La Calleja	4	4279968	-219440	38	-1
+La Canal del Hitón	4	4307971	-433758	66	-1
+La Cantalera	4	4285211	-69220	27	-1
+La Cantera	4	4200751	-348669	46	-1
+La Capilla	4	4022272	-289319	3	-1
+La Cerca	4	4196851	-300061	19	-1
+La Cerrada	4	4206689	-319788	50	-1
+La Chara	4	4279791	-215430	38	-1
+La Chimenea	4	4204572	-333063	59	-1
+La Cobertera	4	4226288	-144190	7	-1
+La Colladía	4	4304993	-430548	66	-1
+La Concilla de Abajo	4	4309692	-433429	66	-1
+La Cruceta	4	4217468	-140991	7	-1
+La Cruz	4	4195508	-328241	11	-1
+La Cruz del Muerto	4	4187742	-309260	23	-1
+La Cuesta	4	4130231	-354589	8	-1
+La Cuesta de Lucas	4	4222388	-151209	7	-1
+La Cueva del Col	4	4227533	-147662	7	-1
+La Curva	4	4228332	-143189	7	-1
+La Dehesa	4	4131488	-348711	8	-1
+La Dehesa de Hontoria	4	4218048	-362323	58	-1
+La Desuelta	4	4174847	-305573	25	-1
+La Disuelta	4	4175250	-305713	25	-1
+La Divisa	4	4129932	-354058	8	-1
+La Estroza	4	4224292	-149310	7	-1
+La Estroza	4	4226093	-150891	7	-1
+La Fresona	4	4312347	-426959	66	-1
+La Fuente Blanca	4	4218170	-361243	58	-1
+La Fuente del Ferial	4	4229413	-154962	7	-1
+La Futura	4	4208832	-149738	7	-1
+La Gorra	4	4224408	-142890	7	-1
+La Hayeda de Chanzonal	4	4284552	-66968	27	-1
+La Herramienta	4	4201709	-319263	10	-1
+La Honda	4	4186908	-375812	14	-1
+La Horca	4	4122949	-348498	8	-1
+La Horca	4	4200269	-327838	10	-1
+La Horcada	4	4305029	-435089	66	-1
+La Horcaja	4	4186212	-334259	17	-1
+La Hoya	4	4231671	-149463	7	-1
+La Iguariza	4	4199011	-315570	10	-1
+La Jana	4	4253992	-509888	64	-1
+La Junta	4	4223749	-147650	7	-1
+La Junta	4	4224329	-158862	7	-1
+La Laguna de los Ciervos	4	4201672	-320581	10	-1
+La Lagunilla	4	4206653	-325830	10	-1
+La Lastrilla	4	4205231	-324579	10	-1
+La Majada	4	4285669	-118072	31	-1
+La Majada de las Vacas de Eulate	4	4281250	-220599	38	-1
+La Mansa	4	4226672	-157501	7	-1
+La Marca	4	4223248	-141193	7	-1
+La Mata de Valdecanales	4	4214069	-326709	55	-1
+La Matota	4	4207208	-334253	59	-1
+La Mina	4	4200610	-324628	10	-1
+La Modorra	4	4198712	-138660	7	-1
+La Morra Grande	4	4175848	-305658	25	-1
+La Mosquera	4	4285992	-117999	31	-1
+La Muga de Valtierra	4	4223108	-159491	7	-1
+La Muñeca	4	4130090	-343047	8	-1
+La Narria	4	4206030	-316388	50	-1
+La Nasa	4	4215051	-139978	7	-1
+La Nasa	4	4226971	-156720	7	-1
+La Nava	4	4026233	-288702	3	-1
+La Negra	4	4206348	-136902	7	-1
+La Negra	4	4205768	-131909	7	-1
+La Oca	4	4290869	-283838	39	-1
+La Parrilla	4	4125409	-349371	8	-1
+La Patilla	4	4233411	-257300	35	-1
+La Peña de la Señorita	4	4125568	-348730	8	-1
+La Pica	4	4024268	-289282	3	-1
+La Plana	4	4212689	-145990	7	-1
+La Poza	4	4200409	-348181	46	-1
+La Pradera	4	4128607	-341888	8	-1
+La Praderona	4	4126209	-351202	8	-1
+La Punta del Olmo	4	4209210	-138098	7	-1
+La Quemada	4	4228229	-147040	7	-1
+La Quemada	4	4203528	-325049	10	-1
+La Ralla	4	4219629	-141028	7	-1
+La Rasa	4	4206030	-329401	59	-1
+La Rebollada	4	4201990	-315503	50	-1
+La Reina	4	4197333	-322137	10	-1
+La Retuerta	4	4123547	-352508	8	-1
+La Retuerta	4	4128967	-354602	8	-1
+La Retuerta	4	4206848	-321899	10	-1
+La Roncalesa	4	4196588	-137610	7	-1
+La Roncalesa	4	4230371	-147998	7	-1
+La Roncalesa	4	4227032	-151660	7	-1
+La Rufa	4	4112329	-104291	6	-1
+La Salve	4	4207971	-140729	7	-1
+La Sima	4	4021332	-290698	3	-1
+La Tejera	4	4211292	-141449	7	-1
+La Tejerilla	4	4129327	-351788	8	-1
+La Tenada de Tezuela	4	4217633	-361511	58	-1
+La Tenada del Tío Matías	4	4217651	-358160	58	-1
+La Tinajilla	4	4022309	-287482	3	-1
+La Torca	4	4212311	-328223	54	-1
+La Val de la Gallina	4	4226233	-140143	7	-1
+La Vega	4	4200708	-331012	48	-1
+Laberakunza	4	4278149	-215491	38	-1
+Ladera de Pinpil	4	4294208	-234881	34	-1
+Laderas de Riste	4	4285229	-66339	27	-1
+Lagartijas	4	4022888	-287659	3	-1
+Laguna Comunera	4	4195789	-302539	19	-1
+Laguna de Fuente de la Narria	4	4206708	-316418	50	-1
+Lakutxeta	4	4285122	-283787	39	-1
+Lanbieta	4	4295349	-234271	34	-1
+Landarregia	4	4215509	-153870	7	-1
+Landazuría	4	4224268	-157489	7	-1
+Langarika	4	4282349	-227911	33	-1
+Larluzegaña	4	4295831	-201532	30	-1
+Larraineta	4	4274811	-225360	36	-1
+Larramendikoarro	4	4279828	-224701	38	-1
+Larrandiluze	4	4278571	-223871	38	-1
+Larrandusain	4	4280951	-221850	38	-1
+Larrazabal	4	4281536	-227075	33	-1
+Larrazkondo	4	4294891	-221917	34	-1
+Larretxiki	4	4297791	-204718	30	-1
+Larrinkieta	4	4274847	-222449	36	-1
+Las Aleguitas	4	4198352	-319818	10	-1
+Las Altas	4	4105292	-553790	26	-1
+Las Argambelas	4	4278772	-223871	38	-1
+Las Barderas	4	4128912	-342559	8	-1
+Las Bodegas	4	4226428	-146051	7	-1
+Las Cabañas de Jiménez	4	4215412	-142139	7	-1
+Las Cabezadas	4	4205267	-330249	10	-1
+Las Cabezas	4	4208252	-344281	53	-1
+Las Calderas	4	4203113	-309338	10	-1
+Las Callejas	4	4202411	-325031	10	-1
+Las Camarillas	4	4207593	-323969	10	-1
+Las Capellanas	4	4105548	-552930	26	-1
+Las Carras	4	4312292	-425830	66	-1
+Las Carreteras	4	4112909	-103888	6	-1
+Las Cañadas	4	4132031	-351690	8	-1
+Las Cerradas	4	4131488	-343609	8	-1
+Las Conejeras	4	4204889	-323798	10	-1
+Las Corcadas	4	4253387	-509131	64	-1
+Las Cortinas	4	4219928	-150580	7	-1
+Las Cruces	4	4258789	-214441	37	-1
+Las Cuatro Cabañas	4	4208191	-138751	7	-1
+Las Cuevas de Oñate	4	4201569	-137732	7	-1
+Las Cumbres	4	4202710	-352521	46	-1
+Las Escalerillas	4	4200489	-353601	46	-1
+Las Gargantas	4	4202209	-308459	10	-1
+Las Gavilleras	4	4201831	-135718	7	-1
+Las Goteras	4	4174432	-305359	25	-1
+Las Hojasqueras	4	4253589	-510681	64	-1
+Las Hoyadas	4	4205908	-337500	63	-1
+Las Justas del Diablo	4	4309228	-429541	66	-1
+Las Limas	4	4214331	-155200	7	-1
+Las Llecas	4	4267688	-220282	36	-1
+Las Losillas	4	4173810	-303449	25	-1
+Las Majadillas	4	4127509	-350659	8	-1
+Las Matas Altas	4	4208411	-332690	59	-1
+Las Matillas	4	4194751	-328149	11	-1
+Las Matillas	4	4151288	-383533	18	-1
+Las Mesas	4	4228113	-167603	7	-1
+Las Minas	4	4124268	-350488	8	-1
+Las Ortigosas	4	4123853	-351751	8	-1
+Las Peñas	4	4199829	-312848	10	-1
+Las Picotas	4	4216272	-335150	62	-1
+Las Pilas	4	4212970	-144678	7	-1
+Las Praderas de los Oteruelos	4	4130512	-343359	8	-1
+Las Quiebras	4	4022650	-294531	3	-1
+Las Revueltas	4	4112048	-102631	6	-1
+Las Revueltas	4	4231329	-258490	35	-1
+Las Revueltillas	4	4208509	-142749	7	-1
+Las Rías	4	4021210	-287372	3	-1
+Las Saleras	4	4275830	-214850	36	-1
+Las Solanas	4	4203168	-319122	50	-1
+Las Talas	4	3840229	-251611	0	-1
+Las Tasugueras	4	4199390	-315668	10	-1
+Las Tres Cabañas	4	4200189	-136352	7	-1
+Las Tres Rayas	4	4188831	-304382	22	-1
+Las Umbrías	4	4026752	-288660	3	-1
+Las Vargas	4	4271411	-217621	36	-1
+Las Veguillas	4	4021991	-288849	3	-1
+Las Virulentas	4	4226489	-149890	7	-1
+Las Viñas	4	4217389	-360052	58	-1
+Las Zahurdillas	4	4203949	-330750	10	-1
+Laskaolatza	4	4295331	-235022	34	-1
+Laskaolatzako txabolak	4	4295331	-235022	34	-1
+Latosa	4	4301569	-204272	40	-1
+Laumendi	4	4275873	-224298	36	-1
+Leizarrate	4	4293292	-231451	34	-1
+Lekuona	4	4284210	-229791	33	-1
+Lentiscar	4	4228192	-153223	7	-1
+Leonillo	4	4025208	-290979	3	-1
+Leotaran	4	4292511	-228558	34	-1
+Leotarangoikoa	4	4292371	-229309	34	-1
+Letaindi	4	4292133	-224249	34	-1
+Lezautxipi	4	4275269	-223541	36	-1
+Lezeta	4	4297730	-206750	40	-1
+Licibarra	4	4262830	-206940	44	-1
+Limitaciones	4	4278351	-216711	38	-1
+Limitaciones	4	4279248	-209882	38	-1
+Linoso	4	4199549	-139929	7	-1
+Lisa	4	4273108	-212329	36	-1
+Lizasoko lepoa	4	4300269	-206519	40	-1
+Liztorra	4	4299792	-210162	40	-1
+Llanada de Uraska	4	4279828	-230878	33	-1
+Llano Castrillo	4	4306567	-431183	66	-1
+Llano de Aintziri	4	4300708	-204431	40	-1
+Llano de Belatxinga	4	4298511	-209351	40	-1
+Llano de Erremendia	4	4287689	-118719	31	-1
+Llano de Presamayor	4	4122589	-349469	8	-1
+Llano de Saltarri	4	4300671	-208990	40	-1
+Llano de la Junta	4	4220032	-148352	7	-1
+Llano de la Pernaliza	4	4020868	-293078	3	-1
+Loma de Ganalto	4	4291211	-285022	39	-1
+Loma de la Madera	4	4214331	-142493	7	-1
+Loma de la Reguera	4	4121912	-349780	8	-1
+Loma del Perdigón	4	4210370	-139771	7	-1
+Lomogato	4	4228931	-141492	7	-1
+Los Acebos	4	4287091	-285968	39	-1
+Los Aizulos	4	4278412	-208331	38	-1
+Los Angarillones	4	4222650	-141889	7	-1
+Los Aragoneses	4	4230328	-150379	7	-1
+Los Arenales	4	4284772	-285089	39	-1
+Los Asomaderos	4	4206830	-345898	53	-1
+Los Ateros	4	3851233	-273462	1	-1
+Los Baldíos	4	4075989	-401300	5	-1
+Los Baldíos	4	4075787	-402960	5	-1
+Los Bardales	4	4121832	-348120	8	-1
+Los Barrancales	4	4203607	-328510	10	-1
+Los Barranquillos	4	4130487	-350829	8	-1
+Los Barrigones	4	4199768	-320099	10	-1
+Los Cambrones	4	4221228	-144708	7	-1
+Los Campos	4	4197009	-330798	12	-1
+Los Campos	4	4199872	-315002	10	-1
+Los Cantos	4	4123212	-348388	8	-1
+Los Caracierzos	4	4274408	-226550	36	-1
+Los Carriles	4	4122668	-350958	8	-1
+Los Carriles	4	4216388	-362781	58	-1
+Los Cerrillos	4	4203290	-314191	50	-1
+Los Cerros	4	4112750	-99591	6	-1
+Los Chivitiles	4	4205487	-328131	10	-1
+Los Cirales	4	4123273	-347290	8	-1
+Los Coladillos	4	4124731	-352929	8	-1
+Los Collados	4	4214691	-324890	55	-1
+Los Cordalicos	4	4228027	-148108	7	-1
+Los Cuadros	4	4312830	-427759	66	-1
+Los Cubetos	4	4105890	-555341	26	-1
+Los Culeros	4	4306030	-429779	66	-1
+Los Enebrazos	4	4201349	-347839	46	-1
+Los Escobos	4	4024170	-288733	3	-1
+Los Forcajos	4	4227228	-158240	7	-1
+Los Gollizos	4	4214868	-322839	56	-1
+Los Helechares	4	4206207	-323682	10	-1
+Los Hermanos	4	4218292	-148273	7	-1
+Los Hinazares	4	4021509	-292383	3	-1
+Los Horcajitos	4	4200629	-319708	10	-1
+Los Horcajos	4	4208130	-333008	59	-1
+Los Horcajuelos	4	4204230	-329608	10	-1
+Los Huerticos	4	4273309	-213098	36	-1
+Los Lagunazos	4	4231128	-147101	7	-1
+Los Lavaderos	4	4126233	-348760	8	-1
+Los Lavaderos	4	4106653	-554389	26	-1
+Los Llanillos	4	4204791	-337811	63	-1
+Los Llanos	4	4126349	-349609	8	-1
+Los Llanos	4	4127911	-353167	8	-1
+Los Llanos	4	4130768	-344689	8	-1
+Los Llanos	4	4131708	-349340	8	-1
+Los Llanos	4	4207330	-333722	59	-1
+Los Narros	4	4189737	-309561	21	-1
+Los Palancares	4	4205469	-337878	63	-1
+Los Paúles	4	4214069	-322693	56	-1
+Los Picos	4	4232050	-261560	35	-1
+Los Portales	4	4213812	-152991	7	-1
+Los Portillos	4	4229230	-158270	7	-1
+Los Prados	4	4202948	-356818	46	-1
+Los Royales	4	4225769	-162872	7	-1
+Los Ríos	4	4199109	-325800	10	-1
+Los Sagretes	4	4021753	-291040	3	-1
+Los Senderos	4	4273352	-222449	36	-1
+Los Sestiles	4	4200293	-319629	10	-1
+Los Siete Robles	4	4274109	-216663	36	-1
+Los Sorianos	4	4213190	-141211	7	-1
+Los Terreros	4	4229993	-149121	7	-1
+Los Vados	4	4198132	-316351	10	-1
+Los Valles	4	4205090	-332501	59	-1
+Losado	4	4217969	-146088	7	-1
+Lugorrieta	4	4275732	-223541	36	-1
+Lugrumusu	4	4274872	-223608	36	-1
+Lurgorri	4	4295892	-200281	30	-1
+Lurriarana	4	4279529	-208191	38	-1
+Luzuriaga	4	4282031	-232098	33	-1
+Magdalena	4	4023767	-288159	3	-1
+Mainate	4	4200989	-139838	7	-1
+Maitzegi basoa	4	4298309	-206299	40	-1
+Maizolatz	4	4300891	-205841	40	-1
+Majada Intsentsaro	4	4299652	-210809	40	-1
+Majada Onraita	4	4279852	-236499	33	-1
+Majada Rebollar	4	4212488	-325989	55	-1
+Majada de Egileor	4	4280548	-233948	33	-1
+Majada de Kontrasta	4	4280689	-230359	33	-1
+Majada de Olategi	4	4275372	-214831	36	-1
+Majada de Peñarrostro	4	4227631	-141010	7	-1
+Majada de Sorlada	4	4273669	-224060	36	-1
+Majada de Sánchez	4	4228070	-142169	7	-1
+Majada de Ullibarri	4	4278430	-234521	33	-1
+Majada de la Gansa	4	4127728	-355078	8	-1
+Majada de las Peñas	4	4215509	-145789	7	-1
+Majada de las Vacas	4	4127533	-354937	8	-1
+Majada del Escribano	4	4275391	-216229	36	-1
+Majada del Juego de Pelota	4	4203632	-134161	7	-1
+Majada del Perro	4	4024609	-286139	3	-1
+Majadas de Allo	4	4280151	-215161	38	-1
+Majadas de Legaria	4	4268549	-219531	36	-1
+Malkorko	4	4298389	-199249	30	-1
+Malkorzuri	4	4296692	-200879	30	-1
+Malos Campos	4	4213330	-326361	55	-1
+Malpaso	4	4229651	-145221	7	-1
+Malpelobaso	4	4283358	-225934	33	-1
+Maltrapate	4	4210089	-139008	7	-1
+Mandabide	4	4294049	-232409	34	-1
+Mandabideta	4	4296771	-236261	34	-1
+Mandarrate	4	4297430	-203802	30	-1
+Manguilla	4	4233087	-382458	52	-1
+Manizaldaia	4	4276172	-213098	36	-1
+Mantsao	4	4298907	-201758	30	-1
+Mantxoa	4	4282813	-224200	38	-1
+Maraurte	4	4281848	-222528	38	-1
+Mariatsu	4	4275769	-222980	36	-1
+Marisestela	4	4279309	-219318	38	-1
+Martingarcía	4	4274310	-217358	36	-1
+Martín Gil	4	4204590	-330731	10	-1
+Masalobar	4	4217548	-150513	7	-1
+Mata de los Valladares	4	4201910	-323071	10	-1
+Matacetillo	4	4196210	-329541	11	-1
+Matalaguna	4	4200769	-322742	10	-1
+Matamargoso	4	4201288	-336951	49	-1
+Matapiojos	4	4223468	-157440	7	-1
+Matarredonda	4	4152307	-383411	18	-1
+Matón	4	4025568	-290820	3	-1
+Mazkargane	4	4301910	-206500	40	-1
+Mediajo de Carrezo	4	4310669	-432251	66	-1
+Meleras	4	4026611	-289691	3	-1
+Mendiaundi	4	4299072	-200970	30	-1
+Mendibel	4	4275049	-220679	36	-1
+Mendibela	4	4272229	-219800	36	-1
+Mendikarate	4	4298547	-163501	32	-1
+Mendilaz	4	4267853	-216101	36	-1
+Mendisugarra	4	4271210	-218481	36	-1
+Mendizorrotz	4	4274689	-220691	36	-1
+Mezkia	4	4281409	-229773	33	-1
+Mikeletetxea	4	4294629	-223089	34	-1
+Mina de Lápiz	4	4312170	-429950	66	-1
+Minetako Egutera	4	4298889	-202460	30	-1
+Mingote	4	4022730	-292370	3	-1
+Mojoncillo	4	4131567	-356091	8	-1
+Mojón Pardo	4	4200989	-331262	47	-1
+Mojón de los Soldados	4	4232568	-261188	35	-1
+Molingordo	4	4130908	-347289	8	-1
+Molinillo Cimero	4	4130328	-351507	8	-1
+Molinos	4	4280609	-228528	33	-1
+Monte Grande	4	4286090	-119360	31	-1
+Monte Majadal	4	4201831	-354138	46	-1
+Monte de Revenga	4	4196228	-300958	19	-1
+Monte de la Canal del Infierno	4	4307788	-431518	66	-1
+Monte de la Mata	4	4151251	-382471	18	-1
+Monteartea	4	4223169	-142920	7	-1
+Montenegro	4	4270252	-219379	36	-1
+Morico Judío	4	4224487	-143781	7	-1
+Morkuren	4	4274451	-214819	36	-1
+Morricojudío	4	4225812	-143060	7	-1
+Morros de San Pelayo	4	4201972	-355530	46	-1
+Moskordi	4	4296008	-199219	30	-1
+Mototxe	4	4293750	-223242	34	-1
+Muga de Balsaforada	4	4212207	-154230	7	-1
+Muga de Cabezo Moro	4	4212470	-155762	7	-1
+Muga de los Aguilares	4	4217450	-151019	7	-1
+Muga del Vedado	4	4224213	-156152	7	-1
+Mugablanca	4	4202149	-139038	7	-1
+Mugaluxeta	4	4279211	-207501	38	-1
+Mugardi	4	4297247	-200439	30	-1
+Munozabal	4	4298792	-210870	40	-1
+Munurdina	4	4274847	-221179	36	-1
+Narizganga	4	4215570	-153101	7	-1
+Nasa Baja	4	4212451	-140070	7	-1
+Navahorcajo	4	4125409	-352368	8	-1
+Navajerval	4	4217548	-360608	58	-1
+Navajo de los Robles	4	4128430	-351312	8	-1
+Navarredonda	4	4126068	-350378	8	-1
+Nebesola	4	4278131	-207642	38	-1
+Nicereta	4	4229413	-140930	7	-1
+Oako Arria	4	4302588	-204388	40	-1
+Oako Lepoa	4	4302032	-204388	40	-1
+Obeoneta	4	4298688	-202350	30	-1
+Ogurchizizama	4	4281073	-233758	33	-1
+Oiarbide	4	4297491	-198511	30	-1
+Oidoegi	4	4299054	-210028	40	-1
+Ojaola	4	4294208	-224408	34	-1
+Ojos de Legunbe	4	4285036	-223657	33	-1
+Okomendia	4	4274048	-226691	36	-1
+Olabakua	4	4268408	-220520	36	-1
+Olamuño	4	4298572	-204468	40	-1
+Olasoro	4	4298950	-206457	40	-1
+Olastizu	4	4275128	-225940	36	-1
+Olataguas	4	4273187	-215631	36	-1
+Olaz	4	4297113	-203668	30	-1
+Olla Madrón	4	4197870	-326489	10	-1
+Olmo del Pino	4	4023151	-293359	3	-1
+Olokuna	4	4279273	-224658	38	-1
+Oltza	4	4294928	-233709	34	-1
+Oltzipurdi	4	4295111	-233838	34	-1
+Ondarra	4	4299188	-211108	40	-1
+Oneta	4	4299152	-202692	30	-1
+Ontzanburu	4	4299432	-204761	40	-1
+Oregigaña	4	4297589	-204999	30	-1
+Orrate	4	4275372	-211609	36	-1
+Ortabaso	4	4277869	-219238	38	-1
+Ospezelaia	4	4282990	-222967	38	-1
+Otadi	4	4296228	-200879	30	-1
+Otadizulo	4	4299390	-205768	40	-1
+Otaduia	4	4275971	-214130	36	-1
+Otamendi	4	4280090	-226709	38	-1
+Otola	4	4302173	-207062	40	-1
+Otsaleize	4	4299469	-202600	30	-1
+Otsazuloeta	4	4290411	-224170	34	-1
+Otsoarrate	4	4298273	-204889	40	-1
+Otsosare	4	4296411	-201538	30	-1
+Pagaelortza	4	4290393	-226611	34	-1
+Pagaundi	4	4297333	-210059	40	-1
+Pagobakar	4	4295508	-233551	34	-1
+Pagobakoitza	4	4296112	-235101	34	-1
+Pagomakur	4	4294513	-234509	34	-1
+Pairón de Maravillidas	4	4111652	-104828	6	-1
+Pako de Morrón	4	4286548	-118048	31	-1
+Palazuelo	4	4203272	-311493	10	-1
+Paletón	4	4277893	-236829	33	-1
+Panchín	4	4211951	-140308	7	-1
+Pardarri	4	4299951	-205798	40	-1
+Pardina de Mercadal	4	4112592	-103149	6	-1
+Paredes de Onraita	4	4278833	-236481	33	-1
+Paso de Areta	4	4286951	-119611	31	-1
+Paso del Ciervo	4	4225708	-151611	7	-1
+Pecho del Jabalí	4	4275830	-225000	36	-1
+Pecilgues	4	4202509	-314142	50	-1
+Pedrizas	4	4205713	-321698	50	-1
+Pedroso	4	4202753	-311310	10	-1
+Pepe el Hornero	4	4212671	-147290	7	-1
+Pericopaulo	4	4271570	-219263	36	-1
+Perileku	4	4299213	-204138	40	-1
+Perusaroi	4	4294952	-235101	34	-1
+Peña Alta	4	4201453	-351861	46	-1
+Peña Ancha	4	4261627	-211981	37	-1
+Peña Blanca	4	4226172	-148309	7	-1
+Peña Esquilas	4	4201148	-350781	46	-1
+Peña Gallegos	4	4311969	-425989	66	-1
+Peña Pardarri	4	4299951	-205798	40	-1
+Peña Rodada	4	4212970	-319928	57	-1
+Peña Solana	4	4207373	-334619	59	-1
+Peña de la Greda	4	4022748	-293408	3	-1
+Peña de los Campos	4	4202631	-307428	10	-1
+Peñacaída	4	4200391	-324609	10	-1
+Peñacorrales	4	4196729	-326129	11	-1
+Peñalagua	4	4205908	-137201	7	-1
+Peñalrayo	4	4203833	-316418	50	-1
+Peñarrostro	4	4228027	-140320	7	-1
+Peñas de la Miel	4	4267889	-218231	36	-1
+Peñascal de Arriluzea	4	4279791	-235132	33	-1
+Peñautrina	4	4206787	-323608	10	-1
+Peñuquillo	4	4202533	-325922	10	-1
+Peñón de Gete	4	4195892	-329852	9	-1
+Picauren	4	4260553	-211749	37	-1
+Piedra Larga	4	4226788	-167700	7	-1
+Pieza Letona	4	4280267	-233081	33	-1
+Pieza de Tomás	4	4278992	-209381	38	-1
+Pieza de la Fermina	4	4274591	-217291	36	-1
+Pilonchiquito	4	4278912	-233789	33	-1
+Pimpollar	4	4195410	-302301	19	-1
+Pinar de Rada	4	4229993	-156598	7	-1
+Pinar de la Negra	4	4203028	-134991	7	-1
+Pinar de la Negra	4	4204749	-131610	7	-1
+Pinar de la Venta	4	4226990	-165521	7	-1
+Pinpil hegala	4	4294208	-234881	34	-1
+Piskerra	4	4222272	-144849	7	-1
+Plana de Alfarillo	4	4209772	-136719	7	-1
+Plana de Autol	4	4208252	-141150	7	-1
+Plana de Carbonera	4	4223792	-161560	7	-1
+Plana de Mesalobar	4	4217108	-149188	7	-1
+Plana de Pepe el Hornero	4	4213031	-146979	7	-1
+Plana de Sagasti	4	4214130	-145252	7	-1
+Plana de Sancho Abarca	4	4204108	-132068	7	-1
+Plana de la Bandera	4	4207868	-147638	7	-1
+Plana de la Culebra	4	4203833	-134997	7	-1
+Plana de la Gorra	4	4223651	-141248	7	-1
+Plana de la Negra	4	4206751	-134369	7	-1
+Plana de la Ralla	4	4220990	-142029	7	-1
+Plana del Belcho	4	4216809	-148609	7	-1
+Plana del Moreno	4	4204730	-134003	7	-1
+Plana del Rallón	4	4221393	-143018	7	-1
+Plana del Tete	4	4208368	-141821	7	-1
+Planas del Fraile	4	4200849	-138360	7	-1
+Planayeseras	4	4213568	-155371	7	-1
+Planta Alta	4	4215113	-144458	7	-1
+Pocillas	4	4284528	-287341	39	-1
+Ponpalarri	4	4278748	-214850	38	-1
+Portillo de Agiñaran	4	4290088	-226001	34	-1
+Portillo de Santa Margarita	4	4211188	-138263	7	-1
+Portillolobo	4	4226752	-149310	7	-1
+Portillolobo	4	4229571	-140210	7	-1
+Portillolobo	4	4206891	-140869	7	-1
+Portillovihuela	4	4208087	-144458	7	-1
+Portimayor	4	4206891	-143219	7	-1
+Portutxar	4	4274628	-226538	36	-1
+Postas	4	4281311	-230670	33	-1
+Poyar	4	4216492	-139758	7	-1
+Pozo Primo	4	4229730	-151379	7	-1
+Pozo Zarria	4	4024512	-291632	3	-1
+Pozo el Sepulcro	4	4202252	-320221	10	-1
+Pozoprimo	4	4229449	-152551	7	-1
+Pradera de Cavalmonte	4	4126648	-353839	8	-1
+Pradera de la Encina	4	4124811	-348968	8	-1
+Pradera de la Vaqueriza	4	4076727	-400970	5	-1
+Pradera del Labrado	4	4124329	-348309	8	-1
+Praderas de la Horca	4	4122333	-348230	8	-1
+Praderona	4	4125909	-352899	8	-1
+Prado Cerrado	4	4130512	-345800	8	-1
+Prado Perusaroi	4	4294952	-235101	34	-1
+Prado Santiago	4	4204511	-331641	10	-1
+Prado de los Robles	4	4129993	-349688	8	-1
+Puente del Diablo	4	4280310	-211249	38	-1
+Puente del Pozo del Amo	4	4310992	-429718	66	-1
+Puertas de Mahoma	4	4202808	-337518	49	-1
+Puerto Rico	4	4200330	-311591	10	-1
+Punta de la Negra	4	4205152	-138123	7	-1
+Punta del Aguilar	4	4202948	-133771	7	-1
+Puntal de Don Ángel	4	4022608	-293799	3	-1
+Putxondegi	4	4297491	-197791	30	-1
+Puy Águila	4	4227429	-139563	7	-1
+Raso Larregoiko	4	4277728	-215399	38	-1
+Raso de Airola	4	4279669	-208789	38	-1
+Raso de Aldarana	4	4279230	-226941	38	-1
+Raso de Aranbil	4	4281409	-222778	38	-1
+Raso de Arikomuno	4	4278809	-221161	38	-1
+Raso de Armendi	4	4279968	-210840	38	-1
+Raso de Artziarri	4	4279810	-222070	38	-1
+Raso de Biribil	4	4281628	-222778	38	-1
+Raso de Burandi	4	4280627	-226208	38	-1
+Raso de Ebiso	4	4280713	-220569	38	-1
+Raso de Espartosa	4	4226550	-164899	7	-1
+Raso de Itandurieta	4	4284650	-224109	33	-1
+Raso de Lizarrosta	4	4279071	-210278	38	-1
+Raso de Seminijuani	4	4279511	-209711	38	-1
+Raso de la Cañada	4	4277991	-215979	38	-1
+Raso de la Junta	4	4223090	-148511	7	-1
+Raso de las Ortigosas	4	4123370	-350659	8	-1
+Raso de los Mojones	4	4279950	-218268	38	-1
+Raso del Aguín	4	4273169	-216821	36	-1
+Raso del Puerto Viejo de Baquedano	4	4280591	-211841	38	-1
+Rasolegaire	4	4284509	-229883	33	-1
+Rasos de Cambio	4	4273749	-225238	36	-1
+Rasos de Ezpola	4	4278149	-219379	38	-1
+Rebedija	4	4199872	-331488	13	-1
+Reburdiajo	4	4308130	-428558	66	-1
+Requejo	4	4202948	-328101	10	-1
+Resellana	4	4203149	-324078	10	-1
+Restas de Nieva	4	4215930	-148859	7	-1
+Retamales	4	4023187	-290973	3	-1
+Revillancil	4	4187091	-376361	14	-1
+Ribazoblanco	4	4229871	-154932	7	-1
+Riberza	4	4209870	-141211	7	-1
+Ricote	4	4229010	-257483	35	-1
+Rincones	4	4260773	-211432	37	-1
+Rincón Gallego	4	4024188	-287469	3	-1
+Rincón de Cornialto	4	4228412	-148682	7	-1
+Rincón de San Antón	4	4210028	-137512	7	-1
+Rincón de las Canteras	4	4214868	-143488	7	-1
+Rincón del Bú	4	4214649	-145770	7	-1
+Rincón del Sabinar	4	4225128	-155029	7	-1
+Riscaila	4	4206049	-327698	10	-1
+Rivablanca	4	4219068	-144861	7	-1
+Robledo	4	4206427	-319043	50	-1
+Rompidos	4	4105609	-553589	26	-1
+Ruberdiajo	4	4308429	-428821	66	-1
+Rullana	4	4197913	-321667	10	-1
+Rutia	4	4210572	-149219	7	-1
+Saelices	4	4195868	-325171	10	-1
+Sagarmina	4	4282031	-223541	38	-1
+Sagasti	4	4214832	-144641	7	-1
+Sagastuia	4	4274292	-221869	36	-1
+Salgueros	4	4255749	-513068	64	-1
+Salingain	4	4301388	-205858	40	-1
+Salirun	4	4270227	-218579	36	-1
+Saltarriko ordeka	4	4300671	-208990	40	-1
+Salto del Caballo	4	4174652	-306190	25	-1
+Salto del Àguila	4	4224908	-144830	7	-1
+San Adrian aterpea	4	4293591	-230908	34	-1
+San Cristóbal	4	4216467	-324591	55	-1
+San Isidro	4	4022913	-286810	3	-1
+Sanchicorrota	4	4219550	-142371	7	-1
+Sanjuankruz	4	4279950	-221600	38	-1
+Santa Isabel	4	4278412	-222443	38	-1
+Santa Quiteria	4	4271692	-217230	36	-1
+Santorkariz	4	4284967	-284808	39	-1
+Sarda Alta	4	4225909	-161932	7	-1
+Sarda de Santiaguillo	4	4218891	-141889	7	-1
+Sarda de Valeriano	4	4227667	-144751	7	-1
+Sarda del Conde	4	4224573	-147321	7	-1
+Sardavilla	4	4225391	-161231	7	-1
+Sardazuría	4	4228448	-139990	7	-1
+Sardegi	4	4270148	-214838	36	-1
+Sarmako	4	4274768	-215839	36	-1
+Sartza la Alta	4	4270367	-216199	36	-1
+Sartza la Baja	4	4267987	-220050	36	-1
+Sartzaleta	4	4271887	-212750	36	-1
+Sendero del Brezal	4	4201367	-314191	10	-1
+Servar	4	4025610	-288013	3	-1
+Sestilejos	4	4211609	-328558	54	-1
+Siete Encinas	4	4132208	-349480	8	-1
+Sima de Zaldeta	4	4273608	-218671	36	-1
+Sima del Carlista	4	4175427	-306849	25	-1
+Sima del Pavor	4	4202789	-336902	49	-1
+Sima del Pico Barbadillo	4	4202728	-336682	49	-1
+Sima del Raso	4	4271991	-218799	36	-1
+Sisares	4	4199408	-141559	7	-1
+Solares	4	4205872	-333771	59	-1
+Soncarazo	4	4198993	-336450	16	-1
+Sorogorri	4	4268988	-218091	36	-1
+Suerte de la Doncarla	4	4068072	-392230	4	-1
+Sutoki	4	4293848	-233850	34	-1
+Suzabaleta	4	4274847	-216821	36	-1
+Tambuey	4	4311407	-424530	66	-1
+Taraigorri	4	4290308	-225128	34	-1
+Terreno Colorado	4	4202991	-312610	10	-1
+Terrerona	4	4131268	-347039	8	-1
+Terrillera	4	4194672	-328772	9	-1
+Tomar	4	4199890	-325769	10	-1
+Tomillares	4	4233551	-255200	35	-1
+Toral de Remallo	4	4310327	-432159	66	-1
+Torca del Carabo	4	4287549	-286450	39	-1
+Tordelubio	4	4201148	-321832	10	-1
+Torneros	4	4204370	-324011	10	-1
+Torquemado	4	4254889	-510229	64	-1
+Torre	4	4294611	-223401	34	-1
+Torretxulo	4	4294391	-223523	34	-1
+Trambosrios	4	4309668	-430048	66	-1
+Tres Hogueras	4	4131311	-354650	8	-1
+Tres Mojones	4	4213190	-327350	55	-1
+Tresmontes	4	4210169	-148120	7	-1
+Trikuarriko lepoa	4	4298767	-203601	40	-1
+Tripazul	4	4213690	-140009	7	-1
+Txabolatxo	4	4290833	-224737	34	-1
+Txameni	4	4297668	-200610	30	-1
+Txameniazpi	4	4297510	-201111	30	-1
+Txapardi	4	4288910	-173712	28	-1
+Txarabidura	4	4273853	-217041	36	-1
+Txikarana	4	4276251	-213580	36	-1
+Txindoki	4	4302069	-208820	40	-1
+Txingola	4	4298328	-200958	30	-1
+Txipidoia	4	4273389	-221240	36	-1
+Txirimendia	4	4231189	-143292	7	-1
+Txubizarra	4	4278449	-220611	38	-1
+Txutxueta borda	4	4299034	-208866	40	-1
+Ubaba	4	4280890	-213489	38	-1
+Ubidea	4	4282990	-229651	33	-1
+Ubier	4	4293372	-229931	34	-1
+Ubirin	4	4279529	-232611	33	-1
+Ukarrarana	4	4274268	-218518	36	-1
+Ullibarriko larrea	4	4278430	-234521	33	-1
+Ullonda del Bardal	4	4196808	-329889	11	-1
+Ultzama	4	4292590	-226080	34	-1
+Unaga	4	4298511	-201599	30	-1
+Urakolepoa	4	4302032	-204388	40	-1
+Uraska	4	4280689	-231268	33	-1
+Urbia	4	4296332	-234869	34	-1
+Urdabide	4	4295007	-234430	34	-1
+Urdaneta	4	4297931	-200128	30	-1
+Urdangone	4	4297552	-199933	30	-1
+Urdindo	4	4287909	-119110	31	-1
+Urgoiti tontorra	4	4300989	-204010	40	-1
+Urgunza	4	4279468	-207812	38	-1
+Urkibi	4	4281091	-227301	33	-1
+Urkidoia	4	4273169	-220380	36	-1
+Urkimakur	4	4283228	-224463	33	-1
+Urkimakur	4	4283612	-223450	38	-1
+Urkitxeta	4	4282269	-222278	38	-1
+Urkute	4	4300513	-204053	40	-1
+Urtamuts	4	4301727	-207050	40	-1
+Usalde	4	4299750	-203088	40	-1
+Ustalaza	4	4279547	-225171	38	-1
+Usustikoleicea	4	4299951	-208362	40	-1
+Usutikoleizea	4	4299951	-208362	40	-1
+Val del Rey	4	4232568	-147620	7	-1
+Valdavilla	4	4023749	-285608	3	-1
+Valdebragas	4	4207751	-333319	59	-1
+Valdecabrios	4	4128967	-350781	8	-1
+Valdecabríos	4	4131989	-350549	8	-1
+Valdecea	4	4174548	-305512	25	-1
+Valdecepo	4	4207453	-148138	7	-1
+Valdecorros	4	4215973	-362811	58	-1
+Valdecubillo	4	4205450	-332129	59	-1
+Valdehermosa	4	4218610	-361298	58	-1
+Valdehornos	4	4197992	-320581	10	-1
+Valdejaba	4	4202771	-323969	10	-1
+Valdejudíos	4	4255969	-511841	64	-1
+Valdejuve	4	4200409	-351099	46	-1
+Valdelacasa	4	4150232	-379962	18	-1
+Valdelafuente	4	4125769	-349401	8	-1
+Valdelafuente	4	4226233	-159900	7	-1
+Valdelamas	4	4261011	-609210	65	-1
+Valdelasyeguas	4	4204907	-330640	10	-1
+Valdelavaquera	4	4199390	-137811	7	-1
+Valdelombar	4	4227173	-159039	7	-1
+Valdelosgatos	4	4023511	-291992	3	-1
+Valdelozoya	4	4125391	-353558	8	-1
+Valdemijón	4	4204132	-328851	10	-1
+Valdenovillas	4	4200891	-136218	7	-1
+Valdeochoa	4	4226892	-153259	7	-1
+Valdeorillano	4	4127271	-354730	8	-1
+Valdepasión	4	4204968	-329681	10	-1
+Valdepedro	4	4201752	-350928	46	-1
+Valdepeligro	4	4202869	-355640	46	-1
+Valdeplumo	4	4206049	-330780	59	-1
+Valdepozo	4	4022449	-288141	3	-1
+Valderrocines	4	4130628	-353259	8	-1
+Valderrodrigo	4	4026349	-291949	3	-1
+Valdespinos	4	4196887	-327380	11	-1
+Valdestremero	4	4203967	-360571	45	-1
+Valdevalerio	4	4197571	-137500	7	-1
+Valgallego	4	4131348	-346447	8	-1
+Valladares	4	4204749	-312811	50	-1
+Valle Belaza	4	4187488	-376318	14	-1
+Valle Judío	4	4025092	-285901	3	-1
+Valle de las Venadas	4	4189252	-311920	20	-1
+Valle de los Cabezuelos	4	4217108	-359271	58	-1
+Valle el Judío	4	4021771	-287158	3	-1
+Vallecelada	4	4198370	-330878	12	-1
+Vallegonzalo	4	4203967	-331561	10	-1
+Vallehermoso	4	4024109	-286450	3	-1
+Vallejo de Ozcaba	4	4309430	-424152	66	-1
+Vallejo de las Carretas	4	4196948	-326459	11	-1
+Valles de Ura	4	4202710	-355768	46	-1
+Valliluengo	4	4202271	-355432	46	-1
+Valluengo	4	4252893	-509851	64	-1
+Valtrescarneros	4	4228571	-155841	7	-1
+Varga Mala	4	4273828	-221600	36	-1
+Vedado de Eguaras	4	4223969	-155841	7	-1
+Vedado de Eguarás	4	4225250	-151148	7	-1
+Vega de la Muñeca	4	4196570	-328510	11	-1
+Vegagete	4	4198969	-329993	11	-1
+Veguillas	4	4201630	-323608	10	-1
+Vercularruyo	4	4205450	-315350	50	-1
+Viloria	4	4229388	-257239	35	-1
+Zabalaitz	4	4293030	-224939	34	-1
+Zaldeta	4	4272748	-218469	36	-1
+Zaldiarrate	4	4301727	-207788	40	-1
+Zalduendo	4	4226428	-159381	7	-1
+Zapaliturri	4	4281653	-227917	33	-1
+Zapata	4	4216773	-142981	7	-1
+Zarate	4	4273669	-226208	36	-1
+Zealar zuloa	4	4300952	-206958	40	-1
+Zealar zuloa	4	4300769	-206293	40	-1
+Zelaibizkarra	4	4295384	-235038	34	-1
+Zepoteta	4	4274127	-223621	36	-1
+Zerkaundi	4	4298029	-206219	40	-1
+Zerkazar	4	4299908	-207343	40	-1
+Zezama	4	4281513	-231988	33	-1
+Zikilamendi	4	4272791	-221301	36	-1
+Zilarte	4	4274329	-225391	36	-1
+Zoileku	4	4295947	-234338	34	-1
+Zologorri	4	4271289	-213812	36	-1
+Zotaleta	4	4301453	-205359	40	-1
+Zotola	4	4279852	-225500	38	-1
+Zubarrieta	4	4296552	-197308	30	-1
+Zubileorreta	4	4292853	-223950	34	-1
+Zubiondo	4	4294330	-234948	34	-1
+Zulantzu	4	4280249	-228949	33	-1
+Zulonpo	4	4294409	-233441	34	-1
+Zulozarrene	4	4300391	-210199	40	-1
+Zuñerta	4	4293988	-193341	29	-1
+Aizkorritxo	5	4296953	-234620	34	-1
+Aiztontor	5	4294470	-232702	34	-1
+Akaitz	5	4298151	-207489	40	-1
+Akaiztxiki	5	4298187	-209808	40	-1
+Aldako lepoa	5	4276990	-234149	33	-1
+Aldaon	5	4300592	-203387	40	-1
+Alto Cabezas	5	4025751	-287268	3	-1
+Alto Pelón	5	4198492	-326129	10	-1
+Alto de Artzanesi	5	4294962	-235477	34	-1
+Alto de Bideta	5	4277869	-233478	33	-1
+Alto de Egiro	5	4278552	-217480	38	-1
+Alto de Iturrieta	5	4279388	-233618	33	-1
+Alto de Limeras	5	4204028	-324573	10	-1
+Alto de Santa Cruz	5	4203149	-324921	10	-1
+Alto de Solanillas	5	4204248	-328229	10	-1
+Alto de la Brecha	5	4278607	-218030	38	-1
+Alto de la Era	5	4175653	-306928	25	-1
+Alto de la Jazona	5	4312872	-432849	66	-1
+Alto de la Mangada	5	4207471	-344110	53	-1
+Alto de la Pedraja	5	4307330	-424878	66	-1
+Alto de las Cañas	5	4229730	-141528	7	-1
+Alto de los Corrales	5	4273810	-222668	36	-1
+Alto de los Tiles	5	4279248	-232068	33	-1
+Alto del Castillo	5	4253229	-510919	64	-1
+Alto del Chozo	5	4254327	-511261	64	-1
+Alto del Cuerno	5	4206488	-337811	63	-1
+Alto del Gurugú	5	4313110	-426770	66	-1
+Alto del Hoyo	5	4205133	-328320	10	-1
+Alto del Mojón	5	4280432	-227478	33	-1
+Alto del Navallo	5	4113330	-99249	6	-1
+Alto del Palancar	5	4201129	-337408	49	-1
+Alto del Picacho	5	4219952	-349451	61	-1
+Altos de Pedro	5	4025110	-287469	3	-1
+Andoingo lepoa	5	4284092	-226955	33	-1
+Aralar mendikatea	5	4300645	-203536	40	-1
+Arkaitz	5	4296948	-236560	34	-1
+Arrigorrista	5	4280768	-234589	33	-1
+Artzanesi gaina	5	4294962	-235477	34	-1
+Atabarrate	5	4290668	-229028	34	-1
+Atabarrate harratea	5	4290552	-229321	34	-1
+Atau lepoa	5	4284650	-230109	33	-1
+Badaia mendilerroa	5	4290051	-287720	39	-1
+Bagadoia	5	4287488	-119440	31	-1
+Bagoandi	5	4271991	-218280	36	-1
+Bajada de las Yeguas	5	4227771	-150000	7	-1
+Ballo	5	4284233	-230624	33	-1
+Baratzail lepoa	5	4300293	-203259	40	-1
+Beleku	5	4300427	-209509	40	-1
+Beturtzin	5	4294348	-221588	34	-1
+Bidetako tontorra	5	4277869	-233478	33	-1
+Bigate gailurra	5	4284833	-224835	33	-1
+Bustia tontorra	5	4299988	-209198	40	-1
+Cabeza Alta	5	4201630	-337128	49	-1
+Cabeza de Moraleda	5	3841309	-256182	0	-1
+Cabeza de San Vicente	5	4204211	-319940	50	-1
+Cabeza de la Dehesa	5	4197290	-326209	10	-1
+Cabezo Gancho	5	4213111	-142511	7	-1
+Cabezo Judío	5	4225610	-143158	7	-1
+Cabezo Portal	5	4213349	-153021	7	-1
+Cabezo de Malafé	5	4210968	-149719	7	-1
+Cabezo de Marijuán	5	4212689	-155560	7	-1
+Cabezo de Matute	5	4224609	-151111	7	-1
+Cabezo de Mugablanca	5	4202393	-137530	7	-1
+Cabezo de Piskerra	5	4222272	-143781	7	-1
+Cabezo de San Antón	5	4210993	-137610	7	-1
+Cabezo de la Atalaya	5	4210810	-148419	7	-1
+Cabezo de la Cruz del Pelotero	5	4214008	-147308	7	-1
+Cabezo de la Junta	5	4224609	-159479	7	-1
+Cabezo de la Viña	5	4225970	-164880	7	-1
+Cabezo de las Cortinillas	5	4220252	-150488	7	-1
+Cabezo de las Pilas	5	4210010	-148853	7	-1
+Cabezo de los Hermanos	5	4219269	-148749	7	-1
+Cabezo del Aguilar	5	4202289	-134570	7	-1
+Cabezo del Escobo	5	4201111	-315918	10	-1
+Cabezo del Rey	5	4213751	-153809	7	-1
+Cabezomorico	5	4210633	-143268	7	-1
+Cabezomoro	5	4210712	-142670	7	-1
+Cabezorrequebraza	5	4216571	-151489	7	-1
+Cerro Corto	5	4205231	-331421	59	-1
+Cerro Muerto	5	4215833	-324200	56	-1
+Cerro Pedregales	5	4112549	-100769	6	-1
+Cerro de la Atalaya	5	4023450	-288910	3	-1
+Cerro de la Hijosa	5	4024072	-293079	3	-1
+Cerro de la Serratilla	5	4206873	-315430	50	-1
+Cerro de la Tejada	5	4207312	-324170	10	-1
+Cerro de las Ruzuelas	5	4201093	-316699	10	-1
+Cerro de las Viñas	5	4199591	-328290	10	-1
+Cerro de los Molinos	5	4131610	-346557	8	-1
+Cima Akaitz	5	4298151	-207489	40	-1
+Cima Akaiztxiki	5	4298187	-209808	40	-1
+Cima Bigate	5	4284833	-224835	33	-1
+Cima Bustia	5	4299988	-209198	40	-1
+Cima Ganboatxiki	5	4300619	-206985	40	-1
+Cima Kitzolatz	5	4300957	-205581	40	-1
+Cima Mallagain	5	4298071	-208130	40	-1
+Cima Menditxiki	5	4300615	-205997	40	-1
+Cima Oaxkuru	5	4297945	-205123	40	-1
+Cima Pagoeta	5	4298548	-203851	40	-1
+Cima Peruaitz	5	4295209	-235040	34	-1
+Cima Surbe	5	4284949	-229730	33	-1
+Collado Andanero	5	4214587	-325580	55	-1
+Collado Muerto	5	4215948	-323309	56	-1
+Collado Portuzarra	5	4293329	-232861	34	-1
+Collado Rollo	5	4089911	-93280	2	-1
+Collado de Rumaceo	5	4305713	-428943	66	-1
+Collado de Sejos	5	4307812	-435040	66	-1
+Collado de las Lomas	5	4314050	-432800	66	-1
+Collado de los Emburriaderos	5	4077112	-400299	5	-1
+Collado de los Hoyales	5	4186591	-334320	17	-1
+Cuesta Alta	5	4208112	-345471	53	-1
+Cuesta Olivares	5	4023932	-290491	3	-1
+Cuesta de Lucas	5	4222430	-152271	7	-1
+Cuesta de la Iglesia	5	4198609	-140808	7	-1
+Cuesta la Caral	5	4227112	-150379	7	-1
+Cueto Iján	5	4305353	-433758	66	-1
+Cueto de Orbaneja	5	4307068	-428760	66	-1
+Cueto de la Concilla	5	4309271	-434338	66	-1
+Cueto de la Frechilla	5	4314551	-431201	66	-1
+El Cerro	5	4202649	-321881	10	-1
+El Hitón	5	4308612	-435290	66	-1
+El Picacho	5	4288989	-288129	39	-1
+El Risco	5	4225232	-149933	7	-1
+Elorritxu	5	4285923	-285860	39	-1
+Entzia mendilerroa	5	4284831	-230214	33	-1
+Eskibela	5	4278009	-231488	33	-1
+Galoren Koba	5	4297028	-203119	30	-1
+Ganboa mendia	5	4300508	-206384	40	-1
+Ganboatxiki tontorra	5	4300619	-206985	40	-1
+Gazteluberri	5	4293652	-223828	34	-1
+Gipuzkoarro	5	4276971	-235938	33	-1
+Ilarratxa	5	4277631	-231201	33	-1
+Kilixketa	5	4300732	-209759	40	-1
+Kitzolatz tontorra	5	4300957	-205581	40	-1
+Kobagaña	5	4300113	-203966	40	-1
+Kuebakoa	5	4300113	-203966	40	-1
+La Cuesta	5	4125409	-350659	8	-1
+La Cuesta	5	4129413	-342809	8	-1
+La Cuesta del Hierro	5	4208228	-150513	7	-1
+La Justicia	5	4293157	-232302	34	-1
+La Loma	5	4201849	-337799	49	-1
+La Umbría	5	4206909	-138098	7	-1
+Labaegiko punta	5	4300110	-204529	40	-1
+Labeongo Punta	5	4300110	-204529	40	-1
+Larrazkondo	5	4294470	-224572	34	-1
+Larredez	5	4280427	-236885	33	-1
+Las Eras	5	4278632	-231940	33	-1
+Lazkueta	5	4282685	-229186	33	-1
+Leizarrate harratea	5	4293157	-232302	34	-1
+Lokiz	5	4274292	-227270	36	-1
+Loma Blanca	5	4023291	-285321	3	-1
+Lomas de Valdequintanilla	5	4023651	-290729	3	-1
+Los Caleros	5	4281469	-231646	33	-1
+Los Tasugos tontorra	5	4280280	-232075	33	-1
+Maldako punta	5	4298853	-207233	40	-1
+Malkorri	5	4299707	-207928	40	-1
+Mallagain	5	4298071	-208130	40	-1
+Masatea	5	4279084	-229239	33	-1
+Menditxiki	5	4300615	-205997	40	-1
+Menditxusia	5	4286688	-117383	31	-1
+Mirutegi	5	4284628	-230840	33	-1
+Monte Ganboa	5	4300508	-206384	40	-1
+Monte Olivete	5	4208087	-150079	7	-1
+Monte la Canaleja	5	4026129	-289600	3	-1
+Montealto	5	4283683	-225088	33	-1
+Naparraitz	5	4292688	-224701	34	-1
+Oaxkuru tontorra	5	4297945	-205123	40	-1
+Orguchi	5	4279885	-232115	33	-1
+Oteros	5	4284589	-285999	39	-1
+Otsaurte mendetea	5	4293850	-225960	34	-1
+Pagoeta tontorra	5	4298548	-203851	40	-1
+Paso Atau	5	4284650	-230109	33	-1
+Paso de San Adrián	5	4293628	-231628	34	-1
+Peruaitz	5	4295209	-235040	34	-1
+Perusaroi	5	4294092	-223980	34	-1
+Peña Ancha	5	4278430	-225281	38	-1
+Peña Arkaitz	5	4296948	-236560	34	-1
+Peña Berraza	5	4208868	-344263	53	-1
+Peña Caballera	5	4195490	-326611	11	-1
+Peña Horcón	5	4076648	-400470	5	-1
+Peña Negra	5	4202033	-324829	10	-1
+Peña Ubiergo	5	4293146	-228217	34	-1
+Peña Zabalaitz	5	4295868	-235681	34	-1
+Peña de Ekalarbe	5	4277789	-217480	38	-1
+Peña del Fraile	5	4200373	-137561	7	-1
+Peña del Gato	5	4268768	-220691	36	-1
+Peñarroja	5	4282752	-232159	33	-1
+Peñas Crespas	5	4202753	-322998	10	-1
+Peñas de Mendaia	5	4268408	-219800	36	-1
+Peñas de la Miel	5	4268189	-219501	36	-1
+Pico Cordel	5	4304810	-432349	66	-1
+Pico Cordela	5	4304993	-434723	66	-1
+Pico de Laisa	5	4215552	-360651	58	-1
+Pikatxo Etxabarri	5	4288989	-288129	39	-1
+Portillo Atabarrate	5	4290552	-229321	34	-1
+Portillo de Atermina	5	4278473	-225378	38	-1
+Portillo de Azkarate	5	4284992	-287842	39	-1
+Portillo de Contín	5	4286169	-117920	31	-1
+Portillo de Eza	5	4288788	-287811	39	-1
+Portillo de los Lobos	5	4199652	-141791	7	-1
+Portuzarra lepoa	5	4293329	-232861	34	-1
+Prado Perusaroi	5	4294092	-223980	34	-1
+Puerto Munain	5	4282085	-232640	33	-1
+Puerto Nuevo del Baquedano	5	4279871	-212311	38	-1
+Puerto Viejo	5	4278351	-221759	38	-1
+Puerto de Alda	5	4276990	-234149	33	-1
+Puerto de Andoin	5	4284092	-226955	33	-1
+Puerto de Aramendía	5	4272528	-212012	36	-1
+Puerto de Gonea	5	4278369	-221283	38	-1
+Puerto de Iarate	5	4278473	-224359	38	-1
+Puerto de Koparazio	5	4278192	-220038	38	-1
+Puerto de Larraona	5	4278809	-226129	38	-1
+Puerto de Navacerrada	5	4078500	-400278	5	-1
+Puerto de Otsaurte	5	4293850	-225960	34	-1
+Punta de la Aguda	5	4206171	-134582	7	-1
+Punta de la Estroza	5	4225568	-149158	7	-1
+Putreaizko punta	5	4299872	-205591	40	-1
+Risco de los Emburriaderos	5	4077649	-399921	5	-1
+San Kristobal	5	4277631	-231201	33	-1
+Sierra Aralar	5	4300645	-203536	40	-1
+Sierra Brava de Badaia	5	4290051	-287720	39	-1
+Sierra de Entzia	5	4284831	-230214	33	-1
+Sierra del Cordel	5	4305688	-434308	66	-1
+Subida a las Yeguas	5	4226910	-149939	7	-1
+Surbe gailurra	5	4284949	-229730	33	-1
+Txurruko punta	5	4292029	-225012	34	-1
+Uarrain	5	4300110	-207581	40	-1
+Ubiergo haitza	5	4293146	-228217	34	-1
+Umandia	5	4290222	-229002	34	-1
+Unamuno	5	4292889	-226581	34	-1
+Uni	5	4302368	-204218	40	-1
+Untza	5	4285909	-287278	39	-1
+Urgutxi	5	4279885	-232115	33	-1
+Uzkuiti	5	4301679	-206362	40	-1
+Zabalaitz	5	4295868	-235681	34	-1
+Zalanportillo	5	4282750	-231878	33	-1
+Zerranportillo	5	4282750	-231878	33	-1
+Zumalerdi	5	4301129	-209619	40	-1
+Abejarica del Agua	6	4208209	-137372	7	-1
+Abejera del Marqués	6	4207971	-142090	7	-1
+Albergue de Revenga	6	4195752	-301428	19	-1
+Aldaola txabola	6	4293011	-228979	34	-1
+Aldaonets	6	4302209	-206531	40	-1
+Aralarko adiskideak aterpea	6	4298413	-204211	40	-1
+Arbelarko txabolak	6	4296008	-234021	34	-1
+Arbuztan	6	4301727	-204340	40	-1
+Arinate	6	4302429	-205841	40	-1
+Arranzao	6	4301050	-210992	40	-1
+Arratebeltza	6	4299292	-207080	40	-1
+Arritzaga	6	4301610	-204535	40	-1
+Astarte	6	4302148	-205121	40	-1
+Atxukoaldaiko txabola	6	4290790	-226129	34	-1
+Añate	6	4302252	-206598	40	-1
+Barrera	6	4227173	-152918	7	-1
+Barrericas de Calamocho	6	4224011	-159821	7	-1
+Barrio Otsaurte	6	4293872	-225677	34	-1
+Beaskin borda	6	4298669	-204968	40	-1
+Belingaratz borda	6	4301349	-208960	40	-1
+Beltzulegi	6	4301929	-208533	40	-1
+Beunda txabola	6	4293048	-227252	34	-1
+Borda Beaskin	6	4298669	-204968	40	-1
+Borda Belingaratz	6	4301349	-208960	40	-1
+Borda Doniturrietagaraikoa	6	4298950	-205432	40	-1
+Borda Doniturrietazpikoa	6	4298853	-206891	40	-1
+Borda Egurral	6	4301971	-208502	40	-1
+Borda Elutsetane	6	4301251	-209778	40	-1
+Borda Enirio	6	4298633	-209320	40	-1
+Borda Etitzegi	6	4302069	-207562	40	-1
+Borda Mugitza	6	4301971	-207989	40	-1
+Borda Pagabe	6	4299487	-207269	40	-1
+Borda Pardeluts	6	4300531	-205450	40	-1
+Borda Zirigarategoikoa	6	4301752	-208948	40	-1
+Borda de Belokiko Uxaldaren	6	4298090	-198828	30	-1
+Borda de Bustinza	6	4297412	-200122	30	-1
+Borda de Errazkin	6	4298328	-197638	30	-1
+Borda de Migel	6	4296588	-200153	30	-1
+Cabaña Baranda	6	4208228	-144849	7	-1
+Cabaña Blanca	6	4224390	-140808	7	-1
+Cabaña Fidal	6	4207209	-142273	7	-1
+Cabaña Mendi	6	4229053	-149182	7	-1
+Cabaña de Aicua	6	4227570	-157239	7	-1
+Cabaña de Albajes	6	4230713	-144232	7	-1
+Cabaña de Alfarillo	6	4209650	-136938	7	-1
+Cabaña de Alfonso Les	6	4219373	-142841	7	-1
+Cabaña de Caparrosino	6	4217908	-150879	7	-1
+Cabaña de Codín	6	4224548	-149890	7	-1
+Cabaña de Felipe Mateo	6	4210773	-138971	7	-1
+Cabaña de Filo	6	4210352	-139160	7	-1
+Cabaña de Floristán	6	4207208	-140222	7	-1
+Cabaña de Galindo	6	4211090	-138788	7	-1
+Cabaña de Gaya	6	4211768	-147968	7	-1
+Cabaña de Gregorio Lasheras	6	4214789	-146668	7	-1
+Cabaña de Gregorio Resa	6	4213910	-144531	7	-1
+Cabaña de Irigoyen	6	4231872	-148511	7	-1
+Cabaña de Javiero	6	4218189	-151251	7	-1
+Cabaña de Jesús	6	4230987	-151959	7	-1
+Cabaña de Jiménez	6	4229748	-155219	7	-1
+Cabaña de Jiménez	6	4215790	-141821	7	-1
+Cabaña de José María Pascual	6	4229932	-153699	7	-1
+Cabaña de Juan	6	4228290	-144629	7	-1
+Cabaña de Juan Manuel	6	4225409	-155811	7	-1
+Cabaña de Justo Vitas	6	4208313	-140381	7	-1
+Cabaña de Mamerto	6	4211829	-142761	7	-1
+Cabaña de Martín Alfaro	6	4229089	-140631	7	-1
+Cabaña de Martín Alonso	6	4212409	-146179	7	-1
+Cabaña de Matías	6	4214771	-146619	7	-1
+Cabaña de Melchor	6	4230487	-145581	7	-1
+Cabaña de Moracho	6	4211469	-139661	7	-1
+Cabaña de Moraz	6	4230371	-155188	7	-1
+Cabaña de Nieva	6	4213129	-154108	7	-1
+Cabaña de Pancho	6	4220129	-151611	7	-1
+Cabaña de Piskerra	6	4221912	-144519	7	-1
+Cabaña de Primitivo Mallé	6	4225830	-145673	7	-1
+Cabaña de Prudencio Ardanaz	6	4227509	-157031	7	-1
+Cabaña de Pío	6	4207727	-136011	7	-1
+Cabaña de Riazu	6	4211768	-146381	7	-1
+Cabaña de Roque	6	4210309	-146881	7	-1
+Cabaña de Rota	6	4213690	-142798	7	-1
+Cabaña de Santiaguillo	6	4227411	-154468	7	-1
+Cabaña de Venancio	6	4222528	-142359	7	-1
+Cabaña de Vicente Luquín	6	4228509	-157239	7	-1
+Cabaña de Zabala	6	4227612	-157971	7	-1
+Cabaña de la Caracola	6	4223468	-142761	7	-1
+Cabaña de la Ciscla	6	4225989	-145612	7	-1
+Cabaña de la Faustina	6	4211933	-142822	7	-1
+Cabaña de la Marta	6	4229053	-152020	7	-1
+Cabaña de la Pola	6	4209729	-147632	7	-1
+Cabaña de los Aguados	6	4212189	-143988	7	-1
+Cabaña de los Bartolos	6	4231769	-152338	7	-1
+Cabaña de los Capellanes	6	4210993	-143158	7	-1
+Cabaña de los Catalanes	6	4209131	-144598	7	-1
+Cabaña de los Gayarres	6	4208032	-142780	7	-1
+Cabaña de los Guardas	6	4229828	-150501	7	-1
+Cabaña de los Sierras	6	4211109	-146881	7	-1
+Cabaña del Beirejo	6	4226593	-152728	7	-1
+Cabaña del Cacho	6	4224792	-145453	7	-1
+Cabaña del Caldero	6	4223633	-144672	7	-1
+Cabaña del Estrecho	6	4206873	-136041	7	-1
+Cabaña del Guapo	6	4209027	-140479	7	-1
+Cabaña del Paso	6	4230511	-141742	7	-1
+Cabaña del Pepo	6	4227447	-142029	7	-1
+Cabaña del Portillo	6	4207428	-144751	7	-1
+Cabaña del Posadero	6	4226648	-156830	7	-1
+Cabaña del Raboso	6	4231769	-150189	7	-1
+Cabaña del Tubo	6	4212232	-140790	7	-1
+Cabaña del Turco	6	4209027	-147772	7	-1
+Cabaña del Zapatero	6	4226709	-152399	7	-1
+Cabañas de Baile	6	4214929	-148541	7	-1
+Cabañas de Cornialto	6	4228589	-145020	7	-1
+Cabañas de Farrique	6	4203589	-131940	7	-1
+Cabañas de Jerónimo Litago	6	4206391	-131702	7	-1
+Cabañas de Landazuría	6	4225153	-156360	7	-1
+Cabañas de Maga	6	4210572	-141229	7	-1
+Cabañas de Pericote	6	4209528	-143018	7	-1
+Cabañas de la Cruceta	6	4217291	-140851	7	-1
+Cabañas de la Salve	6	4207453	-140088	7	-1
+Cabañas de la Umbría	6	4207208	-139850	7	-1
+Cabañas del Cubilar	6	4225690	-141138	7	-1
+Cantera Alta	6	4216711	-362671	58	-1
+Cantera de los Lobos	6	4216913	-362762	58	-1
+Casa Mikeletetxea	6	4294690	-222540	34	-1
+Casa Mikeletetxea	6	4293732	-230670	34	-1
+Casa de Corono	6	4024371	-291919	3	-1
+Casa de Eusebio	6	4025610	-291809	3	-1
+Casa de la Alcabala	6	4022070	-289581	3	-1
+Casa de la Canaleja	6	4024829	-290179	3	-1
+Casa de las Mariposas	6	4075293	-402521	5	-1
+Casa del Ontinar	6	4205573	-134302	7	-1
+Casa del Tío Eusebillo	6	4025787	-290973	3	-1
+Casa del desagüe de fondo	6	4228632	-158698	7	-1
+Casas de San Isidro	6	4022827	-289221	3	-1
+Caseta	6	4279547	-214679	38	-1
+Caseta del Campanario	6	4307031	-431970	66	-1
+Chabola de Andrés	6	4279413	-221631	38	-1
+Chabola de Atxukoaldai	6	4290790	-226129	34	-1
+Chabola de Azpilicueta	6	4280829	-212079	38	-1
+Chabola de Bartolomé	6	4281171	-220648	38	-1
+Chabola de Emiliano	6	4280713	-213538	38	-1
+Chabola de Francisco	6	4279388	-218140	38	-1
+Chabola de Gregorio	6	4279468	-218481	38	-1
+Chabola de Mari	6	4279590	-221490	38	-1
+Chabola de Narciso	6	4280231	-212219	38	-1
+Chabola de Pedro Mari	6	4279273	-221490	38	-1
+Chabola de Rufino	6	4281708	-221088	38	-1
+Chabolas de Arbelar	6	4296008	-234021	34	-1
+Choza del Doncel	6	4271332	-217139	36	-1
+Corral Alto	6	4269428	-216449	36	-1
+Corral Artich	6	4229651	-149701	7	-1
+Corral Blanco	6	4229907	-151892	7	-1
+Corral Cuadrado	6	4275488	-220880	36	-1
+Corral Largo	6	4275311	-220691	36	-1
+Corral de Aguirre	6	4229248	-155151	7	-1
+Corral de Arranuras	6	4269928	-215033	36	-1
+Corral de Bados	6	4275427	-217462	36	-1
+Corral de Bandera	6	4228369	-155841	7	-1
+Corral de Barrena	6	4279309	-215131	38	-1
+Corral de Biloche	6	4230969	-143848	7	-1
+Corral de Burgos	6	4025311	-288098	3	-1
+Corral de Cabezomoro	6	4210608	-142651	7	-1
+Corral de Carbonera	6	4224469	-162293	7	-1
+Corral de Celestino	6	4280689	-212451	38	-1
+Corral de Chirivis	6	4024591	-293372	3	-1
+Corral de Conrado	6	4281012	-212048	38	-1
+Corral de Don Federico Soria	6	4022131	-292242	3	-1
+Corral de Esparza	6	4233807	-148480	7	-1
+Corral de Ezcárate	6	4211811	-145221	7	-1
+Corral de Felipe	6	4281329	-221649	38	-1
+Corral de Florencio Hernández	6	4228668	-155158	7	-1
+Corral de Garde	6	4231152	-144501	7	-1
+Corral de Gayarre	6	4224933	-149158	7	-1
+Corral de Gonzalo	6	4224371	-160132	7	-1
+Corral de Hermanos Indurain	6	4229352	-150171	7	-1
+Corral de Joaquín	6	4261212	-206280	43	-1
+Corral de José Domínguez	6	4228552	-152930	7	-1
+Corral de Juan Gurría	6	4219953	-143579	7	-1
+Corral de Lander	6	4272192	-217840	36	-1
+Corral de Lucrecia	6	4261108	-206927	43	-1
+Corral de Maltrapate	6	4209650	-139911	7	-1
+Corral de Manuel García	6	4224652	-158331	7	-1
+Corral de Manuel Hernández	6	4228509	-158209	7	-1
+Corral de Manzanero	6	4211048	-146021	7	-1
+Corral de Marino García	6	4224750	-158038	7	-1
+Corral de Mendigacha	6	4219647	-142029	7	-1
+Corral de Miguel Landa	6	4225970	-157459	7	-1
+Corral de Milagro	6	4226233	-164661	7	-1
+Corral de Ormazábal	6	4280652	-214239	38	-1
+Corral de Pocayerba	6	4228949	-154480	7	-1
+Corral de Portimayor	6	4206513	-141791	7	-1
+Corral de Pérez	6	4213410	-143439	7	-1
+Corral de Ramiro	6	4272992	-221399	36	-1
+Corral de Riberza	6	4209748	-140881	7	-1
+Corral de Román	6	4233191	-147900	7	-1
+Corral de Rueda	6	4210852	-140942	7	-1
+Corral de Sagasti	6	4214173	-144708	7	-1
+Corral de Soria	6	4229309	-155371	7	-1
+Corral de Tierra	6	4210431	-146240	7	-1
+Corral de Uribarri	6	4273547	-222638	36	-1
+Corral de Valdelombar	6	4226672	-159131	7	-1
+Corral de Varea	6	4232288	-152252	7	-1
+Corral de Victoria	6	4279053	-216608	38	-1
+Corral de Zapata	6	4216553	-143811	7	-1
+Corral de Zudaire	6	4275971	-215210	36	-1
+Corral de la Cruceta	6	4217407	-140741	7	-1
+Corral de la Dragona	6	4212049	-144660	7	-1
+Corral de la Futura	6	4208209	-149689	7	-1
+Corral de la Junta	6	4223212	-147479	7	-1
+Corral de la Plana	6	4212732	-145398	7	-1
+Corral de las Cortinillas	6	4221051	-150171	7	-1
+Corral de las Hombrías	6	4022028	-290478	3	-1
+Corral de las Revueltillas	6	4208808	-143543	7	-1
+Corral de las Vacas	6	4234888	-149439	7	-1
+Corral de los Hermanos	6	4219171	-148731	7	-1
+Corral de los Iriarte	6	4279370	-216528	38	-1
+Corral de los Trilluelos	6	4222791	-157990	7	-1
+Corral del Alto	6	4207428	-137640	7	-1
+Corral del Belcho	6	4217212	-149951	7	-1
+Corral del Belcho	6	4216608	-149811	7	-1
+Corral del Cantar del Gallo	6	4209210	-148889	7	-1
+Corral del Chocolatero	6	4210913	-144208	7	-1
+Corral del Cura	6	4232690	-152112	7	-1
+Corral del Escudero	6	4216571	-140320	7	-1
+Corral del Estrecho	6	4206708	-135889	7	-1
+Corral del Rincón	6	4233868	-149689	7	-1
+Corral del Salinero	6	4227148	-141449	7	-1
+Corral del Vallano	6	4111871	-101202	6	-1
+Corrales de Arriba	6	4273590	-224310	36	-1
+Corrales de Bardoitza	6	4280548	-211011	38	-1
+Corrales de Ecala	6	4275232	-217963	36	-1
+Corrales de Pepe el Hornero	6	4213788	-147888	7	-1
+Corrales de Urrilla	6	4231812	-257489	35	-1
+Corrales de los Novillares	6	4207569	-136200	7	-1
+Corrales del Viso	6	4207190	-136090	7	-1
+Cortijos del Capitán	6	3841590	-255059	0	-1
+Crómlech Uelagoena	6	4299573	-209851	40	-1
+Doniturrietagaraikoa borda	6	4298950	-205432	40	-1
+Doniturrietazpikoa borda	6	4298853	-206891	40	-1
+Egurral borda	6	4301971	-208502	40	-1
+Elordi	6	4302472	-206110	40	-1
+Elutsetane	6	4301251	-209778	40	-1
+Enirio borda	6	4298633	-209320	40	-1
+Ermita Templaria de San Bartolomé	6	4175171	-306830	25	-1
+Ermita Virgen de Gracia	6	4105512	-554858	26	-1
+Ermita de Nuestra Señora de Arantzazu de Urbia	6	4296228	-235589	34	-1
+Ermita de Nuestra Señora de Errenaga	6	4298230	-204028	40	-1
+Ermita de Nuestra Señora de Revenga	6	4195770	-301440	19	-1
+Ermita de San Adrián	6	4275409	-220813	36	-1
+Ermita de San Adrián Mártir	6	4293549	-231549	34	-1
+Ermita de San Benito	6	4121948	-346411	8	-1
+Ermita de San Benito	6	4278931	-226001	38	-1
+Ermita de San Lorenzo	6	4278430	-223181	38	-1
+Ermita de San Miguel	6	4111493	-103088	6	-1
+Ermita de San Pantaleón	6	4205627	-323169	10	-1
+Ermita de San Saturnino	6	4273871	-223230	36	-1
+Ermita de Santiago de Lokiz	6	4270673	-214911	36	-1
+Ermita de la Aynosa	6	4187872	-375732	14	-1
+Errenagako Andre Maria ermita	6	4298230	-204028	40	-1
+Estación de Riaza	6	4125732	-350579	8	-1
+Etise	6	4301727	-205389	40	-1
+Etitzegi borda	6	4302069	-207562	40	-1
+Goroskintxu	6	4300610	-211139	40	-1
+Gorostiaran	6	4296332	-235791	34	-1
+Granja de Iturrieta	6	4279511	-234479	33	-1
+Ikazteta	6	4302411	-204980	40	-1
+Iturrietako abeletxea	6	4279511	-234479	33	-1
+Kutisao	6	4299329	-208191	40	-1
+Kutisoro	6	4299329	-208191	40	-1
+La Cabaña de Bonete	6	4222931	-149738	7	-1
+La Cabaña de Cancio	6	4229309	-142011	7	-1
+La Cabaña de Juanillo	6	4230090	-142731	7	-1
+La Cabaña de Miqueleiz	6	4229950	-142828	7	-1
+La Casa del Pinar	6	4206690	-131689	7	-1
+La Estación	6	4200996	-329597	11	-1
+La Zalamela	6	4020929	-288537	3	-1
+Legaireko Txabolak	6	4283673	-227710	33	-1
+Lizarreta	6	4299390	-207489	40	-1
+Majada Sagastieta	6	4292212	-226159	34	-1
+Majada de Araia	6	4283673	-227710	33	-1
+Majadal de los Bolos	6	4202509	-134289	7	-1
+Matadero Comarcal	6	4203528	-327802	10	-1
+Menhires	6	4308533	-435229	66	-1
+Mikeletetxea	6	4294690	-222540	34	-1
+Mikeletetxea	6	4293732	-230670	34	-1
+Mina de Zestegi	6	4274933	-214740	36	-1
+Molino del Soto	6	4197607	-321411	10	-1
+Monasterio de Alveinte	6	4203247	-320868	50	-1
+Monumento al Pastor Bardenero	6	4230408	-141400	7	-1
+Mugitza borda	6	4301971	-207989	40	-1
+Napar	6	4298511	-210748	40	-1
+Oabiel	6	4300208	-211072	40	-1
+Ollantzu txabola	6	4295428	-235138	34	-1
+Otsaurte auzoa	6	4293872	-225677	34	-1
+Pagabe borda	6	4299487	-207269	40	-1
+Pardeluts borda	6	4300531	-205450	40	-1
+Parrizón	6	3842328	-255908	0	-1
+Polígono de tiro de Bardenas Reales	6	4219707	-146269	7	-1
+Puente de la Coruña	6	4125690	-350189	8	-1
+Ramonen txabola	6	4293390	-231891	34	-1
+Refugio Aralarko adiskideak	6	4298413	-204211	40	-1
+Refugio de Braña Espinas	6	4310492	-424591	66	-1
+Refugio de Bucierca	6	4311768	-431488	66	-1
+Refugio de la Mina	6	4285528	-68512	27	-1
+Refugio de la Punta del Olmo	6	4208991	-138599	7	-1
+Sagastieta saroia	6	4292212	-226159	34	-1
+San Adrian Martiriaren ermita	6	4293549	-231549	34	-1
+Sequerral	6	3840808	-254699	0	-1
+Tenada de Camarma	6	4202850	-325989	10	-1
+Tenada de Castrovido	6	4203192	-326160	10	-1
+Tenada de Fuenteseca	6	4195068	-327948	11	-1
+Tenada de Peñas Crespas	6	4202753	-322998	10	-1
+Tenada de Tomar	6	4200311	-325769	10	-1
+Tenada de Vegagete	6	4199109	-329791	11	-1
+Tenada de la Cañada	6	4205389	-321490	50	-1
+Tenada del Boche	6	4152069	-383050	18	-1
+Tenada del Convento	6	4203027	-320911	50	-1
+Tenada del Jardín	6	4202771	-324628	10	-1
+Tenadas Grandes	6	4194891	-327570	11	-1
+Tenadas de Bardalito	6	4203430	-319739	50	-1
+Tenadas de Castrillo	6	4202289	-322821	10	-1
+Tenadas de Corral Alto	6	4205933	-321179	50	-1
+Tenadas de Cuestalomo	6	4201148	-324591	10	-1
+Tenadas de Fuente Peral	6	4206427	-323273	10	-1
+Tenadas de Gustillo	6	4202808	-321509	10	-1
+Tenadas de Hoyalejos	6	4203809	-320502	50	-1
+Tenadas de Matamargoso	6	4201569	-336328	49	-1
+Tenadas de Resellana	6	4203308	-323743	10	-1
+Tenadas de Robledo	6	4206409	-319281	50	-1
+Tenadas de Valdecalibia	6	4203888	-330609	10	-1
+Tenadas de Valdemama	6	4197308	-324768	10	-1
+Tenadas de Valdequizán	6	4198389	-326508	10	-1
+Tenadas de Viajete	6	4200391	-329871	11	-1
+Tenadas de las Cabezas	6	4196332	-325153	10	-1
+Tenadas de las Tasugueras	6	4199310	-316711	10	-1
+Tenadas de las Zagurtas	6	4207770	-325378	10	-1
+Tenadas de los Charcos	6	4152570	-382123	18	-1
+Tenadas del Bardal	6	4196668	-329950	11	-1
+Tenadas del Cubillo	6	4203870	-321118	50	-1
+Tenadas del Hoyo	6	4204413	-328430	10	-1
+Torre de Leoz	6	4196631	-138489	7	-1
+Uelagoena harrespila	6	4299573	-209851	40	-1
+Urbiako Arantzazuko Andra Maria ermita	6	4296228	-235589	34	-1
+Urruzti	6	4299573	-209851	40	-1
+Villa Zapata	6	4217011	-144550	7	-1
+Villa la Pasa	6	4204450	-131262	7	-1
+Zirigarategoikoa borda	6	4301752	-208948	40	-1
+Área Recreativa de las Navas	6	4186090	-334839	17	-1
+Aldaiturri	7	4296728	-235071	34	-1
+Aljibe de la Hoya del Caballo	7	4232269	-148218	7	-1
+Aranarri erreka	7	4291669	-226190	34	-1
+Aranarri erreka	7	4293188	-228900	34	-1
+Arnate iturria	7	4291331	-285610	39	-1
+Arraska iturria	7	4299694	-207121	40	-1
+Arratola idoia	7	4288373	-287378	39	-1
+Arritzaga erreka	7	4300531	-205139	40	-1
+Arroyo Aranarri	7	4291669	-226190	34	-1
+Arroyo Aranarri	7	4293188	-228900	34	-1
+Arroyo Cambilla	7	4310889	-427850	66	-1
+Arroyo Cartagena	7	4131293	-354009	8	-1
+Arroyo Estafadores	7	3842932	-255950	0	-1
+Arroyo Gazapera	7	4198749	-316400	10	-1
+Arroyo Maizegierreka	7	4298633	-207532	40	-1
+Arroyo Salado	7	4259448	-214062	37	-1
+Arroyo Salero	7	3842011	-255010	0	-1
+Arroyo Salin	7	4301709	-205859	40	-1
+Arroyo Sequillo	7	3851208	-277222	1	-1
+Arroyo Valladares	7	4205011	-320831	50	-1
+Arroyo Vaquerizas	7	4204688	-323590	10	-1
+Arroyo de Casica Segura	7	3850909	-273541	1	-1
+Arroyo de Chavatín	7	4207770	-343610	53	-1
+Arroyo de Cubillo	7	4204749	-362512	45	-1
+Arroyo de Cuesta Alta	7	4207770	-345648	53	-1
+Arroyo de Fuente Abeja	7	4215948	-328192	55	-1
+Arroyo de Ocejo	7	4309430	-426642	66	-1
+Arroyo de Palazuelo	7	4201727	-315588	50	-1
+Arroyo de Risca los Hoyos	7	4200012	-326758	10	-1
+Arroyo de San Benito	7	4125531	-349798	8	-1
+Arroyo de San Isidro	7	4023187	-288330	3	-1
+Arroyo de Urbia	7	4296393	-235339	34	-1
+Arroyo de Urrilla	7	4231610	-257287	35	-1
+Arroyo de Valdelacasa	7	4188507	-376233	14	-1
+Arroyo de Valdelafragua	7	4125031	-350781	8	-1
+Arroyo de Valdelasfuentes	7	4150031	-382281	18	-1
+Arroyo de Valdemares	7	4216449	-336078	62	-1
+Arroyo de Veguillas	7	4201331	-323572	10	-1
+Arroyo de la Ballesta	7	4204053	-329041	10	-1
+Arroyo de la Corba	7	4306689	-432580	66	-1
+Arroyo de la Dehesa	7	4173712	-303132	25	-1
+Arroyo de la Dehesa	7	4200012	-331519	13	-1
+Arroyo de la Fraguilla	7	4076428	-401831	5	-1
+Arroyo de las Conejeras	7	4204608	-324481	10	-1
+Arroyo de las Ortigosas	7	4124512	-351647	8	-1
+Arroyo de los Campos	7	4200012	-329541	10	-1
+Arroyo del Campillo	7	3843109	-257031	0	-1
+Arroyo del Cubillo	7	4124847	-353601	8	-1
+Arroyo del Diablo	7	4305749	-435058	66	-1
+Arroyo del Hoyuelo	7	4203449	-310522	10	-1
+Arroyo del Juncar	7	4208270	-343250	53	-1
+Arroyo del Molinito	7	4206049	-327051	10	-1
+Arroyo del Prado	7	4200012	-329639	11	-1
+Arroyo del Quintanar	7	4201288	-312128	10	-1
+Arroyo del Retortillo	7	4207092	-334900	59	-1
+Arroyo del Tejar	7	4131812	-353869	8	-1
+Arroyo del Valle	7	4199768	-315820	10	-1
+Arroyo del Valle	7	4206311	-330591	59	-1
+Arroyo del Valle del Jabarín	7	4253473	-509930	64	-1
+Arroyo la Fuente	7	4284570	-287488	39	-1
+Bagaio erreka	7	4283087	-224463	33	-1
+Balsa Arratola	7	4288373	-287378	39	-1
+Balsa Grande	7	4272247	-213861	36	-1
+Balsa Nueva	7	4204248	-131280	7	-1
+Balsa Pozo Redondo	7	4279468	-236261	33	-1
+Balsa de Arana	7	4269891	-217151	36	-1
+Balsa de Chimorra	7	4215228	-148633	7	-1
+Balsa de Cornialto	7	4228088	-145001	7	-1
+Balsa de Escorón	7	4205329	-130841	7	-1
+Balsa de Iturbaltz	7	4281830	-230658	33	-1
+Balsa de Sansevera	7	4268927	-218140	36	-1
+Balsa de la Cañada	7	4272791	-217358	36	-1
+Balsa de la Cruz de Hierro	7	4271350	-216400	36	-1
+Balsa de la Cuesta del Plano	7	4225708	-156989	7	-1
+Balsa de la Nemesia	7	4213507	-142511	7	-1
+Balsa de las Cortinas	7	4220630	-150739	7	-1
+Balsa de los Cristianos	7	4226068	-142310	7	-1
+Balsa del Aguilar	7	4202490	-134942	7	-1
+Balsa del Corral de Arriba	7	4273529	-224188	36	-1
+Balsa del Corral de Rueda	7	4210730	-140991	7	-1
+Balsa del Cubilar	7	4225909	-141028	7	-1
+Balsa del Haya Mocha	7	4272308	-216131	36	-1
+Balsa del Lentiscar	7	4228332	-152649	7	-1
+Balsa del Val	7	4211811	-146320	7	-1
+Balsas de Cabezogancho	7	4210852	-145319	7	-1
+Balsas de Landazuría	7	4224127	-158472	7	-1
+Balsas de Maltrapate	7	4209369	-139728	7	-1
+Balsas de la Cruceta	7	4217212	-140778	7	-1
+Balsas del Paso	7	4230170	-141650	7	-1
+Barranco Aiguas Tuertas	7	4285467	-69269	27	-1
+Barranco Barcal	7	4283911	-65729	27	-1
+Barranco Hondo	7	4273212	-212958	36	-1
+Barranco Hondo	7	4275128	-217779	36	-1
+Barranco Lanietara	7	4283972	-66852	27	-1
+Barranco Modorra	7	4198090	-140210	7	-1
+Barranco Portillovihuela	7	4208710	-145490	7	-1
+Barranco Salado	7	4224951	-161682	7	-1
+Barranco Zapata	7	4217108	-145178	7	-1
+Barranco de Aizkorrobe	7	4275110	-220160	36	-1
+Barranco de Alegría	7	4211090	-142218	7	-1
+Barranco de Andorreguia	7	4216089	-151508	7	-1
+Barranco de Aranago	7	4275470	-226343	36	-1
+Barranco de Arratarte	7	4273810	-214160	36	-1
+Barranco de Arrudiaga	7	4275171	-219360	36	-1
+Barranco de Artatsueta	7	4275531	-224121	36	-1
+Barranco de Bajadas del Rey	7	4214130	-155518	7	-1
+Barranco de Cabezogancho	7	4209729	-144409	7	-1
+Barranco de Chimorra	7	4215613	-146472	7	-1
+Barranco de Chimorra	7	4215631	-152081	7	-1
+Barranco de Cornialto	7	4228168	-144269	7	-1
+Barranco de Cuesta Agujeros	7	4215112	-149689	7	-1
+Barranco de Gabelazgain	7	4274170	-213568	36	-1
+Barranco de Gil	7	4228992	-143939	7	-1
+Barranco de Jiménez	7	4216931	-146100	7	-1
+Barranco de Linoso	7	4199073	-140631	7	-1
+Barranco de Mainate	7	4201532	-139398	7	-1
+Barranco de Morico Judío	7	4225891	-142511	7	-1
+Barranco de Morkuren	7	4275128	-215649	36	-1
+Barranco de Olategi	7	4275671	-214691	36	-1
+Barranco de Rutia	7	4210370	-149103	7	-1
+Barranco de Santa Catalina	7	4211133	-146338	7	-1
+Barranco de Sel de San Martín	7	4312549	-431110	66	-1
+Barranco de Tarrata	7	4271613	-218518	36	-1
+Barranco de Tripazul	7	4215949	-141168	7	-1
+Barranco de Tudela	7	4210150	-140949	7	-1
+Barranco de Valdecepo	7	4208692	-149341	7	-1
+Barranco de Valdegorrión	7	4205628	-135339	7	-1
+Barranco de Valdelázaro	7	4203290	-135431	7	-1
+Barranco de Valdenovillas	7	4202808	-136261	7	-1
+Barranco de Valfondo	7	4215131	-147351	7	-1
+Barranco de Zamilaran	7	4275250	-217108	36	-1
+Barranco de Zestegi	7	4275232	-215509	36	-1
+Barranco de la Calzada	7	4175330	-306641	25	-1
+Barranco de la Cotera de la Fuente	7	4305530	-430371	66	-1
+Barranco de la Covatilla	7	4175012	-305768	25	-1
+Barranco de la Cruceta	7	4216950	-142590	7	-1
+Barranco de la Cruz	7	4273608	-213751	36	-1
+Barranco de la Espina	7	4309711	-424609	66	-1
+Barranco de la Estroza	7	4224213	-149939	7	-1
+Barranco de la Loma	7	4283350	-63599	27	-1
+Barranco de la Majada de Sánchez	7	4228387	-142359	7	-1
+Barranco de la Mina	7	4275311	-215820	36	-1
+Barranco de la Nasa	7	4215149	-141089	7	-1
+Barranco de la Pez	7	4228888	-142493	7	-1
+Barranco de la Poza	7	4275531	-212250	36	-1
+Barranco de la Sobradera	7	4208588	-140649	7	-1
+Barranco de la Torre de Leoz	7	4198310	-137329	7	-1
+Barranco de la Val del Rey	7	4233710	-149048	7	-1
+Barranco de las Bodegas	7	4226508	-145270	7	-1
+Barranco de las Contaderas	7	4225891	-142511	7	-1
+Barranco de las Cortinas	7	4221332	-151331	7	-1
+Barranco de las Cruces	7	4209149	-139868	7	-1
+Barranco de las Quiebras	7	4022168	-294671	3	-1
+Barranco de las Revueltas	7	4275171	-220758	36	-1
+Barranco de los Hermanos	7	4216828	-148279	7	-1
+Barranco de los Sorianos	7	4214948	-141522	7	-1
+Barranco de los Yesares	7	4213049	-156018	7	-1
+Barranco del Abejar	7	4204328	-136359	7	-1
+Barranco del Caldero	7	4223529	-144940	7	-1
+Barranco del Chocolatero	7	4210132	-145032	7	-1
+Barranco del Cuvilar	7	4225269	-141150	7	-1
+Barranco del Fraile	7	4200531	-140448	7	-1
+Barranco del Mallo Blanco	7	4284332	-64612	27	-1
+Barranco del Pozo de Agua	7	4308850	-425659	66	-1
+Barranco del Serrador	7	4199152	-139520	7	-1
+Barranco del Vedado	7	4220471	-151978	7	-1
+Barranco del Águila	7	4224847	-145160	7	-1
+Barranco el Tubo	7	4211829	-144440	7	-1
+Barranco la Junquilla	7	4208753	-144519	7	-1
+Barranco los Cambrones	7	4216669	-146350	7	-1
+Bildotserrekea	7	4291211	-227118	34	-1
+Bildotserrekea	7	4292249	-228491	34	-1
+Canal de la Costanilla	7	4311371	-430688	66	-1
+Canal del Infierno	7	4305530	-430371	66	-1
+Canal del Infierno	7	4308911	-429602	66	-1
+Casa de la Sierra iturria	7	4280713	-232483	33	-1
+Charco de Ubidarra	7	4271430	-215069	36	-1
+Embalse de Castrovido	7	4204238	-324236	10	-1
+Embalse de Castrovido cola	7	4199728	-318220	10	-1
+Embalse de Castrovido principal	7	4204238	-324236	10	-1
+Embalse de Laredo	7	4297607	-211212	40	-1
+Embalse de Los Vados	7	4199728	-318220	10	-1
+Embalse de Zapata	7	4217108	-143811	7	-1
+Embalse del Ferial	7	4228967	-157800	7	-1
+Ezki iturria	7	4298993	-209021	40	-1
+Flakiturri putzua	7	4289349	-284851	39	-1
+Fuente Arnate	7	4291331	-285610	39	-1
+Fuente Arriturri	7	4281293	-226739	38	-1
+Fuente Buena	7	4206268	-330951	59	-1
+Fuente Casa de la Sierra	7	4280713	-232483	33	-1
+Fuente Esnarrieta	7	4298212	-203351	30	-1
+Fuente Ezki	7	4298993	-209021	40	-1
+Fuente Inurriturri	7	4278931	-221283	38	-1
+Fuente Itruzleai	7	4279230	-227319	33	-1
+Fuente Iturbeltz	7	4299030	-207178	40	-1
+Fuente Lavaculo	7	4206189	-331012	59	-1
+Fuente Liztorra	7	4299811	-210760	40	-1
+Fuente Marco	7	4203387	-323389	10	-1
+Fuente Mayares	7	4205450	-322430	10	-1
+Fuente Murube	7	4278870	-227899	33	-1
+Fuente Oliturri	7	4281049	-228491	33	-1
+Fuente Pasión	7	4205212	-329260	10	-1
+Fuente Peral	7	4206329	-323132	10	-1
+Fuente Porciana	7	4206049	-321368	50	-1
+Fuente Torrogoitia	7	4289788	-286681	39	-1
+Fuente de Calamocho	7	4223969	-159741	7	-1
+Fuente de Cubillo	7	4205548	-332459	59	-1
+Fuente de Iturribiozna	7	4298053	-197461	30	-1
+Fuente de Iturtxameni	7	4298010	-201111	30	-1
+Fuente de Itxarretabarrena	7	4281329	-222778	38	-1
+Fuente de Jordana	7	4268610	-219781	36	-1
+Fuente de Kanpantxo	7	4286170	-286450	39	-1
+Fuente de Leganitos	7	4024109	-291919	3	-1
+Fuente de Matarruya	7	4194788	-329150	9	-1
+Fuente de San Clemente	7	4203851	-361481	45	-1
+Fuente de San Pantaleón	7	4263269	-206531	44	-1
+Fuente de Zulo	7	4279511	-218030	38	-1
+Fuente de la Matota	7	4207611	-334229	59	-1
+Fuente de la Narria	7	4206207	-316852	50	-1
+Fuente de la Pieza de Blas	7	4273492	-217981	36	-1
+Fuente de la Tejera	7	4204688	-333130	59	-1
+Fuente de la Zapatera	7	4269251	-220331	36	-1
+Fuente de los Baldíos	7	4075873	-401330	5	-1
+Fuente de los Geólogos	7	4077588	-400610	5	-1
+Fuente del Campustro	7	4207233	-316809	50	-1
+Fuente del Cubillo de la Tejada	7	4204352	-330389	10	-1
+Fuente del Ferial	7	4229071	-154932	7	-1
+Fuente del Jabarín	7	4253693	-510010	64	-1
+Fuente del Mercadal	7	4111353	-103271	6	-1
+Fuente del Miercol	7	4021588	-290759	3	-1
+Fuente del Ontañón	7	4220068	-348102	60	-1
+Fuente del Regajo	7	4206512	-330072	59	-1
+Fuente del Rostrillo	7	4210327	-330109	54	-1
+Fuente del Santo	7	4253192	-509741	64	-1
+Fuente del Saz	7	4234027	-257098	35	-1
+Fuentenueva	7	4288672	-286542	39	-1
+Gako	7	4298529	-205792	40	-1
+Garaiko iturria	7	4298529	-205792	40	-1
+Iturbaltzeko baltsa	7	4281830	-230658	33	-1
+Iturbeltz	7	4299030	-207178	40	-1
+Iturgoeneta	7	4297290	-236249	34	-1
+Iturraldea	7	4280249	-231488	33	-1
+Iturrigoitia	7	4289788	-286681	39	-1
+Laguna Sedana	7	4255231	-510748	64	-1
+Laredoko urtegia	7	4297607	-211212	40	-1
+Legaire erreka	7	4282875	-226723	33	-1
+Liztorra iturria	7	4299811	-210760	40	-1
+Maizegierreka	7	4298090	-204572	40	-1
+Maizegierreka	7	4298633	-207532	40	-1
+Manantial Barrero	7	4235089	-384650	51	-1
+Manantial Gramaruelos	7	4204773	-320789	50	-1
+Manantial Urgutxi	7	4281470	-231262	33	-1
+Manantial de Katarri	7	4282068	-228601	33	-1
+Nacedero del Urederra	7	4280512	-213660	38	-1
+Pocillas	7	4284772	-287231	39	-1
+Pozo Flakiturri	7	4289349	-284851	39	-1
+Pozo de Unaga	7	4298492	-201221	30	-1
+Pozobarri	7	4290112	-284338	39	-1
+Pozonuevo idoia	7	4286170	-286450	39	-1
+Pozorredondo	7	4285413	-286420	39	-1
+Presa Vertedera	7	4284131	-65210	27	-1
+Regajo de los Baldíos	7	4075952	-402081	5	-1
+Regata Unaga	7	4298431	-202789	30	-1
+Regata Usula	7	4298273	-201349	30	-1
+Reguera del Molino	7	4234070	-255878	35	-1
+Río Bagaio	7	4283087	-224463	33	-1
+Río Frío	7	3841712	-254687	0	-1
+Río Guariza	7	4307031	-433429	66	-1
+Río Legaire	7	4282875	-226723	33	-1
+Río Lobos	7	4174908	-306458	25	-1
+Río Pedroso	7	4204511	-337238	63	-1
+Río Torralba	7	4195367	-302081	19	-1
+Río Uiarra	7	4275708	-215887	36	-1
+Río Valseco	7	4125751	-354071	8	-1
+Río Zatoya	7	4288452	-119659	31	-1
+Río de las Limas	7	4212732	-156488	7	-1
+Sagastieta erreka	7	4291211	-227118	34	-1
+Salin erreka	7	4301709	-205859	40	-1
+Txalburu	7	4298749	-205499	40	-1
+Ugari	7	4300808	-205036	40	-1
+Urbiako erreka	7	4296393	-235339	34	-1
+Val de la Fuente del Ferial	7	4229108	-154761	7	-1
+Zamiola erreka	7	4298090	-204572	40	-1
